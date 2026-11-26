@@ -937,7 +937,7 @@ async function loadResources(
         );
 
         // ====================================================
-        // SAVE RESOURCES TO CACHE
+        // SAVE RESOURCES TO CACHE (non-empty only)
         // ====================================================
 
         if (resources.length) {
@@ -946,6 +946,35 @@ async function loadResources(
                 resourceCacheKey,
                 resources
             );
+
+        }
+
+        // ====================================================
+        // If backend returned empty (no fallback in response),
+        // try fetching scraped downloads as a last resort
+        // ====================================================
+
+        if (
+            resources.length === 0 &&
+            !data.fallback
+        ) {
+
+            const scraped = await fetchScraperFallback(
+                courseId,
+                tab
+            );
+
+            if (scraped && scraped.length) {
+
+                renderResources(
+                    scraped,
+                    list,
+                    null
+                );
+
+                return;
+
+            }
 
         }
 
@@ -1029,9 +1058,22 @@ function renderResources(
         !resources.length
     ) {
 
+        // Show "coming soon" message with contribute CTA
+        const tab = list.closest("[data-tab-panel]")?.dataset?.tabPanel || "";
+        const tabLabel = tab === "papers" ? "Final Board Papers" : tab === "syllabus" ? "Syllabus" : "Notes";
+
         list.innerHTML = `
-            <div class="loading">
-                No resources available.
+            <div class="loading" style="text-align:center;padding:2rem 1rem;">
+                <div style="font-size:2rem;margin-bottom:0.5rem;">📂</div>
+                <strong>${escapeHTML(tabLabel)} not yet available</strong>
+                <p style="margin:0.5rem 0 0;color:#64748b;font-size:0.85rem;">
+                    ${tab === "notes"
+                        ? "No notes uploaded yet. Help your batch by contributing notes via the Contribute section."
+                        : tab === "papers"
+                        ? "No board papers uploaded yet. Check back later or contribute if you have them."
+                        : "Syllabus document not found in database."
+                    }
+                </p>
             </div>
         `;
 
@@ -1310,9 +1352,22 @@ function loadViewer(
 
     }
 
-    iframe.src =
-        file +
-        "#toolbar=1&navpanes=0&scrollbar=1";
+    // Route external PDF links through the site's viewer
+    // (portal.tu.edu.np etc. block direct iframing)
+    if (
+        file.startsWith("http://") ||
+        file.startsWith("https://")
+    ) {
+        const viewerUrl =
+            "viewer.html" +
+            "?file=" + encodeURIComponent(file) +
+            "&title=" + encodeURIComponent(title || "");
+        iframe.src = viewerUrl;
+    } else {
+        iframe.src =
+            file +
+            "#toolbar=1&navpanes=0&scrollbar=1";
+    }
 }
 
 
@@ -1441,6 +1496,88 @@ function escapeHTML(value) {
         );
 }
 
+
+
+
+// ============================================================
+// FETCH SCRAPER FALLBACK
+// When /api/resources/filter returns 0 results even from
+// fallback service, hit /api/scraper/downloads and filter
+// by courseId keywords to show course-level PDFs.
+// ============================================================
+
+async function fetchScraperFallback(courseId, type) {
+
+    const COURSE_KEYWORDS = {
+        "6a9c5de22ed8ff337fc68994": ["csit", "bsc csit", "b.sc. csit"],
+        "6a9c5de22ed8ff337fc68995": ["bit", "bachelor in information technology"],
+        "6a9c5de22ed8ff337fc68996": ["b.sc.", "bsc"],
+        "6a9c5de22ed8ff337fc68999": ["food technology", "b.tech"]
+    };
+
+    const keywords = COURSE_KEYWORDS[courseId] || [];
+
+    // Only meaningful for syllabus and papers
+    if (type === "notes") {
+        return [];
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE}/scraper/downloads`,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            return [];
+        }
+
+        const data = await response.json();
+
+        const all = Array.isArray(data.downloads)
+            ? data.downloads
+            : (Array.isArray(data) ? data : []);
+
+        // Filter by keyword match in title
+        let matched = all.filter(d => {
+            const t = (d.title || "").toLowerCase();
+            if (keywords.length) {
+                return keywords.some(kw => t.includes(kw));
+            }
+            return true;
+        });
+
+        // Further filter category by type
+        if (type === "papers") {
+            matched = matched.filter(d =>
+                (d.category || "").toLowerCase().includes("model")
+            );
+        } else {
+            matched = matched.filter(d =>
+                (d.category || "").toLowerCase().includes("curriculum") ||
+                (d.category || "").toLowerCase().includes("syllabus")
+            );
+        }
+
+        return matched.map(d => ({
+            _id:       d.fileName || Math.random().toString(36).slice(2),
+            title:     d.title    || "TU Official Document",
+            filePath:  d.fileUrl  || "",
+            type:      type,
+            status:    "active",
+            source:    "TU Official",
+            fallback:  true,
+            createdAt: d.scrapedAt || null
+        }));
+
+    } catch (err) {
+
+        console.error("fetchScraperFallback ERROR:", err);
+        return [];
+
+    }
+}
 
 // ============================================================
 // BROWSER CACHE
