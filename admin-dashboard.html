@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <title>Dynamic Admin Panel | TU Sathi</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* Modern Clean Flat Admin Styling - Zero Gradients, Minimal Soft Borders */
+        :root {
+            --admin-bg: #f8fafc;
+            --admin-card: #ffffff;
+            --admin-ink: #0f172a;
+            --admin-muted: #64748b;
+            --admin-subtle-border: #f1f5f9;
+            --admin-primary: #2563eb;
+            --admin-primary-hover: #1d4ed8;
+            --admin-success: #16a34a;
+            --admin-danger: #dc2626;
+            --admin-warning: #d97706;
+            --admin-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: var(--admin-bg);
+            color: var(--admin-ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Header */
+        .admin-nav {
+            background-color: #ffffff;
+            height: 64px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .admin-nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--admin-ink);
+        }
+
+        .admin-nav-logo {
+            width: 38px;
+            height: 38px;
+            background-color: #2563eb;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .admin-nav-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .admin-nav-badge {
+            background-color: #eff6ff;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .admin-nav-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-nav-email {
+            font-size: 13px;
+            color: var(--admin-muted);
+            font-weight: 500;
+        }
+
+        .admin-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: background-color 0.15s ease;
+        }
+
+        .admin-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .admin-btn-secondary {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+
+        .admin-btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        .admin-btn-success {
+            background-color: #16a34a;
+        }
+
+        .admin-btn-success:hover {
+            background-color: #15803d;
+        }
+
+        .admin-btn-danger {
+            background-color: #dc2626;
+        }
+
+        .admin-btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .admin-btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        /* Layout Container */
+        .admin-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Tabs Menu */
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            background-color: #ffffff;
+            padding: 6px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: var(--admin-card-shadow);
+            overflow-x: auto;
+        }
+
+        .admin-tab {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--admin-muted);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .admin-tab:hover {
+            color: var(--admin-ink);
+            background-color: #f8fafc;
+        }
+
+        .admin-tab.active {
+            color: #ffffff;
+            background-color: #2563eb;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--admin-card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .stat-icon.green {
+            background-color: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .stat-icon.amber {
+            background-color: #fefce8;
+            color: #d97706;
+        }
+
+        .stat-icon.purple {
+            background-color: #faf5ff;
+            color: #9333ea;
+        }
+
+        .stat-info h3 {
+            font-size: 12px;
+            color: var(--admin-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 4px 0;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--admin-ink);
+        }
+
+        /* Card Section */
+        .card-section {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--admin-card-shadow);
+        }
+
+        .card-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--admin-subtle-border);
+        }
+
+        .card-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--admin-ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Scraper Box */
+        .scraper-banner {
+            background-color: #eff6ff;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .scraper-banner-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .scraper-banner-info p {
+            margin: 0;
+            font-size: 13px;
+            color: #3b82f6;
+        }
+
+        /* Table */
+        .admin-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .admin-table th {
+            background-color: #f8fafc;
+            color: var(--admin-muted);
+            font-weight: 600;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--admin-subtle-border);
+        }
+
+        .admin-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--admin-subtle-border);
+            color: var(--admin-ink);
+            vertical-align: middle;
+        }
+
+        .admin-table tr:hover {
+            background-color: #fbfcfe;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-blue {
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+
+        .badge-green {
+            background-color: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .badge-amber {
+            background-color: #fefce8;
+            color: #d97706;
+        }
+
+        /* Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--admin-ink);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 13px;
+            background-color: #ffffff;
+            color: var(--admin-ink);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: #2563eb;
+        }
+
+        /* Toast Alert */
+        .toast-notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 100;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast-notification.show {
+            display: flex;
+        }
+
+        .toast-notification.success {
+            background-color: #16a34a;
+        }
+
+        .toast-notification.error {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="admin-nav">
+        <a href="index.html" class="admin-nav-brand">
+            <div class="admin-nav-logo">TU</div>
+            <div>
+                <span class="admin-nav-title">TU Sathi</span>
+                <span class="admin-nav-badge">Admin</span>
+            </div>
+        </a>
+        <div class="admin-nav-user">
+            <span class="admin-nav-email" id="adminUserDisplay"><i class="bi bi-person-circle"></i> Authenticated Admin</span>
+            <a href="index.html" class="admin-btn admin-btn-secondary admin-btn-sm" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View Site</a>
+            <button class="admin-btn admin-btn-danger admin-btn-sm" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="admin-container">
+
+        <!-- Tabs Navigation -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="overview"><i class="bi bi-speedometer2"></i> Overview</button>
+            <button class="admin-tab" data-tab="scraper"><i class="bi bi-cloud-arrow-down"></i> TU Official Scraper</button>
+            <button class="admin-tab" data-tab="courses"><i class="bi bi-mortarboard"></i> Courses</button>
+            <button class="admin-tab" data-tab="subjects"><i class="bi bi-book"></i> Subjects</button>
+            <button class="admin-tab" data-tab="resources"><i class="bi bi-file-earmark-pdf"></i> Resources (Syllabus/Notes)</button>
+            <button class="admin-tab" data-tab="notices"><i class="bi bi-megaphone"></i> Announcements</button>
+            <button class="admin-tab" data-tab="contributions"><i class="bi bi-people"></i> Inquiries & Subscribers</button>
+        </div>
+
+        <!-- ==============================================================
+             TAB 1: OVERVIEW & LIVE STATS
+        ============================================================== -->
+        <section id="tab-overview" class="tab-pane">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-mortarboard"></i></div>
+                    <div class="stat-info">
+                        <h3>Active Courses</h3>
+                        <p class="stat-value" id="statCourses">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="bi bi-book"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Subjects</h3>
+                        <p class="stat-value" id="statSubjects">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon amber"><i class="bi bi-file-earmark-text"></i></div>
+                    <div class="stat-info">
+                        <h3>Documents & Syllabus</h3>
+                        <p class="stat-value" id="statResources">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><i class="bi bi-megaphone"></i></div>
+                    <div class="stat-info">
+                        <h3>Announcements</h3>
+                        <p class="stat-value" id="statNotices">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TU Real-Time Scraper Banner -->
+            <div class="scraper-banner">
+                <div class="scraper-banner-info">
+                    <h4><i class="bi bi-arrow-repeat"></i> Real-Time TU Official Synchronization</h4>
+                    <p>Scrapes Bachelor Syllabus (Category 8), Model Questions (Category 6), and Notices directly from TU IOST official website into database.</p>
+                </div>
+                <button class="admin-btn admin-btn-success" id="btnSyncTU"><i class="bi bi-cloud-arrow-down-fill"></i> Sync Now with TU Official</button>
+            </div>
+
+            <!-- Recent Dynamic Notices Overview -->
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-megaphone"></i> Real-Time TU Announcements</h3>
+                    <button class="admin-btn admin-btn-secondary admin-btn-sm" onclick="switchTab('notices')">Manage All</button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Source</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="overviewNoticesTable">
+                            <tr><td colspan="4" style="text-align:center; color:#64748b;">Loading notices...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 2: TU OFFICIAL SCRAPER & CUSTOM URL TOOL
+        ============================================================== -->
+        <section id="tab-scraper" class="tab-pane" style="display: none;">
+            <!-- Scraper Control Card -->
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-cloud-arrow-down"></i> TU Official Scraper Control</h3>
+                    <button class="admin-btn admin-btn-success" id="btnSyncTUScraperTab"><i class="bi bi-arrow-repeat"></i> Trigger Full TU Official Sync</button>
+                </div>
+                <p style="font-size: 13px; color: var(--admin-muted); margin-top: 0;">
+                    Official sources scraped:
+                    <strong>https://iost.tu.edu.np/downloads?category=8</strong> (Bachelors Curriculum),
+                    <strong>category=6</strong> (Model Questions), and
+                    <strong>https://iost.tu.edu.np/notices</strong>.
+                </p>
+
+                <!-- Custom URL Scraper Sandbox -->
+                <div style="background-color: #f8fafc; border-radius: 8px; padding: 16px; margin-top: 16px;">
+                    <label class="form-label">Scrape Custom TU Official URL</label>
+                    <div style="display: flex; gap: 8px; margin-top: 6px;">
+                        <input type="url" id="customScrapeUrl" class="form-input" style="flex: 1;" value="https://iost.tu.edu.np/downloads?category=8" placeholder="Enter URL (e.g., https://iost.tu.edu.np/downloads?category=8)">
+                        <button class="admin-btn" id="btnRunCustomScrape"><i class="bi bi-search"></i> Scrape URL</button>
+                    </div>
+                </div>
+
+                <!-- Custom Scrape Results Container -->
+                <div id="customScrapeResults" style="margin-top: 20px; display: none;">
+                    <h4 id="customScrapeTitle" style="font-size: 14px; margin-bottom: 12px; color: var(--admin-ink);">Scraped Items</h4>
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title / Label</th>
+                                    <th>Type</th>
+                                    <th>Link / PDF URL</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customScrapeTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Official Curriculum Scraped Downloads -->
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-file-earmark-pdf"></i> Scraped TU Curriculum & Syllabus (Category 8)</h3>
+                    <button class="admin-btn admin-btn-secondary admin-btn-sm" id="btnRefreshDownloads"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>S.N</th>
+                                <th>Curriculum Title</th>
+                                <th>Category</th>
+                                <th>PDF Document</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scrapedDownloadsTbody">
+                            <tr><td colspan="5" style="text-align:center; color:#64748b;">Loading official downloads...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 3: COURSES MANAGEMENT
+        ============================================================== -->
+        <section id="tab-courses" class="tab-pane" style="display: none;">
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-plus-circle"></i> Add New Course</h3>
+                </div>
+                <form id="addCourseForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Course Code / Name</label>
+                            <input type="text" id="courseName" class="form-input" placeholder="e.g. BSc CSIT, BCA, BIT" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Full Title / Subtitle</label>
+                            <input type="text" id="courseSubtitle" class="form-input" placeholder="e.g. Bachelor of Science in CS & IT" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Structure Type</label>
+                            <select id="courseStructure" class="form-select">
+                                <option value="semester">Semester System</option>
+                                <option value="yearly">Yearly System</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Course Icon (Emoji)</label>
+                            <input type="text" id="courseIcon" class="form-input" value="🎓" placeholder="🎓, 💻, 🔬">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label">Short Description</label>
+                        <input type="text" id="courseDescription" class="form-input" placeholder="Brief overview of course and subjects" required>
+                    </div>
+                    <button type="submit" class="admin-btn"><i class="bi bi-check2-circle"></i> Save Course</button>
+                </form>
+            </div>
+
+            <!-- Existing Courses Table -->
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-mortarboard"></i> Existing Active Courses</h3>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Course Name</th>
+                                <th>Full Title</th>
+                                <th>Structure</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coursesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 4: SUBJECTS MANAGEMENT
+        ============================================================== -->
+        <section id="tab-subjects" class="tab-pane" style="display: none;">
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-plus-circle"></i> Add Subject</h3>
+                </div>
+                <form id="addSubjectForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Select Course</label>
+                            <select id="subjectCourseSelect" class="form-select" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Semester / Year Level</label>
+                            <select id="subjectLevel" class="form-select">
+                                <option value="1">1st Semester / 1st Year</option>
+                                <option value="2">2nd Semester / 2nd Year</option>
+                                <option value="3">3rd Semester / 3rd Year</option>
+                                <option value="4">4th Semester / 4th Year</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6">6th Semester</option>
+                                <option value="7">7th Semester</option>
+                                <option value="8">8th Semester</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject Name</label>
+                            <input type="text" id="subjectName" class="form-input" placeholder="e.g. Data Structures and Algorithms" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject Code</label>
+                            <input type="text" id="subjectCode" class="form-input" placeholder="e.g. CSC206">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label">Short Description</label>
+                        <input type="text" id="subjectDescription" class="form-input" placeholder="Subject overview">
+                    </div>
+                    <button type="submit" class="admin-btn"><i class="bi bi-check2-circle"></i> Add Subject</button>
+                </form>
+            </div>
+
+            <!-- Subjects Table -->
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-book"></i> Filter & View Subjects</h3>
+                    <select id="filterSubjectCourse" class="form-select" style="max-width: 200px;"></select>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Subject Name</th>
+                                <th>Code</th>
+                                <th>Level</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subjectsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 5: RESOURCES MANAGEMENT (NOTES / SYLLABUS / PAPERS)
+        ============================================================== -->
+        <section id="tab-resources" class="tab-pane" style="display: none;">
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-file-earmark-plus"></i> Add Academic Resource</h3>
+                </div>
+                <form id="addResourceForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Course</label>
+                            <select id="resourceCourseSelect" class="form-select" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <select id="resourceSubjectSelect" class="form-select" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Level / Semester</label>
+                            <input type="number" id="resourceLevel" class="form-input" value="1" min="1" max="8" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Resource Type</label>
+                            <select id="resourceType" class="form-select">
+                                <option value="syllabus">Official Syllabus</option>
+                                <option value="notes">Lecture Notes</option>
+                                <option value="papers">Old Question Papers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Document Title</label>
+                            <input type="text" id="resourceTitle" class="form-input" placeholder="e.g. Official Course Syllabus" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">External TU PDF Link (Optional)</label>
+                            <input type="url" id="resourceExternalLink" class="form-input" placeholder="https://portal.tu.edu.np/downloads/...pdf">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Or Upload Local PDF</label>
+                            <input type="file" id="resourceFileInput" class="form-input" accept=".pdf">
+                        </div>
+                    </div>
+                    <button type="submit" class="admin-btn"><i class="bi bi-upload"></i> Upload & Save Resource</button>
+                </form>
+            </div>
+
+            <!-- Existing Resources Table -->
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-folder2-open"></i> Existing Resources</h3>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Level</th>
+                                <th>Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resourcesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 6: ANNOUNCEMENTS MANAGEMENT
+        ============================================================== -->
+        <section id="tab-notices" class="tab-pane" style="display: none;">
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-plus-circle"></i> Create New Announcement</h3>
+                </div>
+                <form id="addNoticeForm">
+                    <div class="form-grid">
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Notice Title</label>
+                            <input type="text" id="noticeTitle" class="form-input" placeholder="e.g. TU Semester Exam Schedule Published" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Target Link / PDF URL</label>
+                            <input type="url" id="noticeLink" class="form-input" placeholder="https://iost.tu.edu.np/notices/..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Short Description</label>
+                            <input type="text" id="noticeDescription" class="form-input" placeholder="Brief summary of the notice" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="admin-btn"><i class="bi bi-send"></i> Publish Announcement</button>
+                </form>
+            </div>
+
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-megaphone"></i> All Announcements</h3>
+                    <button class="admin-btn admin-btn-danger admin-btn-sm" id="btnDeleteAllNotices"><i class="bi bi-trash"></i> Delete All</button>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="noticesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             TAB 7: CONTRIBUTIONS & SUBSCRIBERS
+        ============================================================== -->
+        <section id="tab-contributions" class="tab-pane" style="display: none;">
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-mailbox"></i> Contact Form Messages</h3>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody">
+                            <tr><td colspan="5" style="text-align:center; color:#64748b;">Loading messages...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-section">
+                <div class="card-section-header">
+                    <h3 class="card-section-title"><i class="bi bi-envelope-check"></i> Newsletter Subscribers</h3>
+                </div>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Email Address</th>
+                                <th>Subscribed At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscribersTableBody">
+                            <tr><td colspan="2" style="text-align:center; color:#64748b;">Loading subscribers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Toast Alert -->
+    <div id="toastAlert" class="toast-notification">
+        <i class="bi bi-info-circle-fill"></i>
+        <span id="toastMsg">Operation completed</span>
+    </div>
+
+    <script>
+        // Dynamic Admin Panel Logic
+        const API_HOST = window.location.hostname || "localhost";
+        const API_BASE = "http://" + API_HOST + ":5000/api";
+        const ADMIN_TOKEN = localStorage.getItem("tu_admin_token") || "tu-sathi-secure-admin-secret-key-2026";
+
+        // Security check
+        const adminEmail = sessionStorage.getItem("tu_admin_email") || "Admin";
+        document.getElementById("adminUserDisplay").textContent = adminEmail;
+
+        function showToast(message, type = "info") {
+            const toast = document.getElementById("toastAlert");
+            const msg = document.getElementById("toastMsg");
+            msg.textContent = message;
+            toast.className = "toast-notification show " + type;
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3500);
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll(".admin-tab").forEach(tab => {
+                tab.classList.toggle("active", tab.dataset.tab === tabId);
+            });
+            document.querySelectorAll(".tab-pane").forEach(pane => {
+                pane.style.display = (pane.id === "tab-" + tabId) ? "block" : "none";
+            });
+            if (tabId === "scraper") loadScrapedDownloads();
+            if (tabId === "courses") loadCourses();
+            if (tabId === "subjects") loadSubjects();
+            if (tabId === "resources") loadResources();
+            if (tabId === "notices") loadNotices();
+            if (tabId === "contributions") loadInquiries();
+        }
+
+        document.querySelectorAll(".admin-tab").forEach(tab => {
+            tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+        });
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("tu_admin_token");
+            sessionStorage.removeItem("tu_admin_email");
+            window.location.href = "tu-secure-admin.html";
+        });
+
+        // Auth Header Helper
+        function getAuthHeaders(isJson = true) {
+            const headers = {
+                "Authorization": "Bearer " + ADMIN_TOKEN,
+                "X-Admin-Token": ADMIN_TOKEN
+            };
+            if (isJson) headers["Content-Type"] = "application/json";
+            return headers;
+        }
+
+        // ==============================================================
+        // DATA LOADERS
+        // ==============================================================
+
+        // 1. Overview & Stats
+        async function loadOverview() {
+            try {
+                // Courses
+                const resC = await fetch(`${API_BASE}/courses`);
+                const dataC = await resC.json();
+                const courses = dataC.courses || [];
+                document.getElementById("statCourses").textContent = courses.length;
+
+                // Subjects
+                const resS = await fetch(`${API_BASE}/subjects`);
+                const dataS = await resS.json();
+                const subjects = dataS.subjects || [];
+                document.getElementById("statSubjects").textContent = subjects.length;
+
+                // Resources
+                const resR = await fetch(`${API_BASE}/resources`);
+                const dataR = await resR.json();
+                const resources = dataR.resources || [];
+                document.getElementById("statResources").textContent = resources.length;
+
+                // Notices
+                const resN = await fetch(`${API_BASE}/notices`);
+                const dataN = await resN.json();
+                const notices = dataN.notices || [];
+                document.getElementById("statNotices").textContent = notices.length;
+
+                // Render Overview Notices Table
+                const tbody = document.getElementById("overviewNoticesTable");
+                if (notices.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No announcements loaded. Click Sync to fetch live from TU.</td></tr>';
+                } else {
+                    tbody.innerHTML = notices.slice(0, 5).map(n => `
+                        <tr>
+                            <td><strong>${escapeHtml(n.title)}</strong></td>
+                            <td><span class="badge badge-blue">Official TU</span></td>
+                            <td>${escapeHtml(n.date || 'Recent')}</td>
+                            <td>
+                                <a href="${n.link}" target="_blank" class="admin-btn admin-btn-secondary admin-btn-sm">
+                                    <i class="bi bi-box-arrow-up-right"></i> Open Link
+                                </a>
+                            </td>
+                        </tr>
+                    `).join("");
+                }
+
+                // Populate Course Dropdowns
+                populateCourseDropdowns(courses);
+            } catch (err) {
+                console.warn("Overview load error:", err);
+            }
+        }
+
+        function populateCourseDropdowns(courses) {
+            const selects = [
+                document.getElementById("subjectCourseSelect"),
+                document.getElementById("filterSubjectCourse"),
+                document.getElementById("resourceCourseSelect")
+            ];
+            const options = courses.map(c => `<option value="${c._id}">${escapeHtml(c.name)} - ${escapeHtml(c.subtitle || '')}</option>`).join("");
+            selects.forEach(sel => {
+                if (sel) sel.innerHTML = options;
+            });
+            if (courses.length > 0) {
+                updateSubjectDropdownForCourse(courses[0]._id);
+            }
+        }
+
+        async function updateSubjectDropdownForCourse(courseId) {
+            try {
+                const res = await fetch(`${API_BASE}/subjects?courseId=${courseId}`);
+                const data = await res.json();
+                const subjects = data.subjects || [];
+                const resSubjectSelect = document.getElementById("resourceSubjectSelect");
+                if (resSubjectSelect) {
+                    resSubjectSelect.innerHTML = subjects.map(s => `<option value="${s._id}">Level ${s.level}: ${escapeHtml(s.name)}</option>`).join("");
+                }
+            } catch (_) {}
+        }
+
+        document.getElementById("resourceCourseSelect").addEventListener("change", (e) => {
+            updateSubjectDropdownForCourse(e.target.value);
+        });
+
+        // 2. Scraper Sync Trigger
+        async function triggerTUSync() {
+            showToast("Connecting to TU Official Portal and synchronizing...", "info");
+            try {
+                const res = await fetch(`${API_BASE}/scraper/sync`, {
+                    method: "POST",
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(`TU Sync Complete! ${data.details.noticesSynced || 0} notices & ${data.details.downloadsSynced || 0} downloads synced.`, "success");
+                    loadOverview();
+                    loadScrapedDownloads();
+                } else {
+                    showToast("Sync warning: " + (data.message || "Failed"), "error");
+                }
+            } catch (err) {
+                showToast("Sync error: " + err.message, "error");
+            }
+        }
+
+        document.getElementById("btnSyncTU").addEventListener("click", triggerTUSync);
+        document.getElementById("btnSyncTUScraperTab").addEventListener("click", triggerTUSync);
+
+        // 3. Scraped Downloads Loader
+        async function loadScrapedDownloads() {
+            const tbody = document.getElementById("scrapedDownloadsTbody");
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Fetching live curriculum from https://iost.tu.edu.np/downloads?category=8...</td></tr>';
+            try {
+                const res = await fetch(`${API_BASE}/scraper/downloads?category=8`);
+                const data = await res.json();
+                const items = data.downloads || [];
+
+                if (items.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No downloads retrieved. Click Sync button above.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = items.map(it => `
+                    <tr>
+                        <td>${it.sn}</td>
+                        <td><strong>${escapeHtml(it.title)}</strong></td>
+                        <td><span class="badge badge-green">${escapeHtml(it.category || 'Curriculum')}</span></td>
+                        <td><span style="font-family: monospace; font-size: 11px;">${escapeHtml(it.fileName)}</span></td>
+                        <td>
+                            <a href="viewer.html?file=${encodeURIComponent(it.fileUrl)}&title=${encodeURIComponent(it.title)}" target="_blank" class="admin-btn admin-btn-sm">
+                                <i class="bi bi-file-earmark-pdf"></i> View PDF
+                            </a>
+                        </td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#dc2626;">Failed to load: ${err.message}</td></tr>`;
+            }
+        }
+        document.getElementById("btnRefreshDownloads").addEventListener("click", loadScrapedDownloads);
+
+        // 4. Custom Scrape Tool
+        document.getElementById("btnRunCustomScrape").addEventListener("click", async () => {
+            const urlInput = document.getElementById("customScrapeUrl");
+            const url = urlInput.value.trim();
+            if (!url) return;
+
+            showToast("Scraping " + url + "...", "info");
+            const resultsBox = document.getElementById("customScrapeResults");
+            const tbody = document.getElementById("customScrapeTbody");
+            resultsBox.style.display = "block";
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Analyzing page and extracting links, tables, PDFs...</td></tr>';
+
+            try {
+                const res = await fetch(`${API_BASE}/scraper/scrape-url`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url })
+                });
+                const json = await res.json();
+                if (json.success && json.data) {
+                    const d = json.data;
+                    document.getElementById("customScrapeTitle").textContent = `Found ${d.totalPdfs} PDFs, ${d.totalImages} images in "${d.pageTitle}"`;
+
+                    if (d.pdfs && d.pdfs.length > 0) {
+                        tbody.innerHTML = d.pdfs.map((p, idx) => `
+                            <tr>
+                                <td>${idx + 1}</td>
+                                <td><strong>${escapeHtml(p.title)}</strong></td>
+                                <td><span class="badge badge-blue">PDF Document</span></td>
+                                <td><a href="${p.url}" target="_blank" style="color:#2563eb; font-size:12px;">${escapeHtml(p.fileName)}</a></td>
+                                <td>
+                                    <a href="viewer.html?file=${encodeURIComponent(p.url)}&title=${encodeURIComponent(p.title)}" target="_blank" class="admin-btn admin-btn-secondary admin-btn-sm">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        `).join("");
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No direct PDF documents found on this page.</td></tr>';
+                    }
+                    showToast("Page scraped successfully!", "success");
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#dc2626;">${json.message}</td></tr>`;
+                }
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#dc2626;">Error: ${err.message}</td></tr>`;
+            }
+        });
+
+        // 5. Courses Management
+        async function loadCourses() {
+            const tbody = document.getElementById("coursesTableBody");
+            try {
+                const res = await fetch(`${API_BASE}/courses`);
+                const data = await res.json();
+                const courses = data.courses || [];
+                tbody.innerHTML = courses.map(c => `
+                    <tr>
+                        <td style="font-size: 20px;">${c.icon || '🎓'}</td>
+                        <td><strong>${escapeHtml(c.name)}</strong></td>
+                        <td>${escapeHtml(c.subtitle || '')}</td>
+                        <td><span class="badge badge-blue">${escapeHtml(c.structureType || 'semester')}</span></td>
+                        <td>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteCourse('${c._id}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="5">Error loading courses.</td></tr>';
+            }
+        }
+
+        document.getElementById("addCourseForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById("courseName").value.trim(),
+                subtitle: document.getElementById("courseSubtitle").value.trim(),
+                description: document.getElementById("courseDescription").value.trim(),
+                structureType: document.getElementById("courseStructure").value,
+                icon: document.getElementById("courseIcon").value.trim() || "🎓"
+            };
+            try {
+                const res = await fetch(`${API_BASE}/courses`, {
+                    method: "POST",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Course created successfully!", "success");
+                    document.getElementById("addCourseForm").reset();
+                    loadCourses();
+                    loadOverview();
+                } else {
+                    showToast(data.message || "Could not save course", "error");
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        });
+
+        async function deleteCourse(id) {
+            if (!confirm("Are you sure you want to delete this course?")) return;
+            try {
+                const res = await fetch(`${API_BASE}/courses/${id}`, {
+                    method: "DELETE",
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Course deleted", "success");
+                    loadCourses();
+                    loadOverview();
+                } else {
+                    showToast(data.message || "Delete failed", "error");
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        }
+
+        // 6. Subjects Management
+        async function loadSubjects() {
+            const tbody = document.getElementById("subjectsTableBody");
+            try {
+                const res = await fetch(`${API_BASE}/subjects`);
+                const data = await res.json();
+                const subjects = data.subjects || [];
+                tbody.innerHTML = subjects.slice(0, 50).map(s => `
+                    <tr>
+                        <td><strong>${escapeHtml(s.name)}</strong></td>
+                        <td>${escapeHtml(s.code || '-')}</td>
+                        <td><span class="badge badge-amber">Level ${s.level}</span></td>
+                        <td>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteSubject('${s._id}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="4">Error loading subjects.</td></tr>';
+            }
+        }
+
+        document.getElementById("addSubjectForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                courseId: document.getElementById("subjectCourseSelect").value,
+                level: Number(document.getElementById("subjectLevel").value),
+                name: document.getElementById("subjectName").value.trim(),
+                code: document.getElementById("subjectCode").value.trim(),
+                description: document.getElementById("subjectDescription").value.trim()
+            };
+            try {
+                const res = await fetch(`${API_BASE}/subjects`, {
+                    method: "POST",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Subject added successfully!", "success");
+                    document.getElementById("subjectName").value = "";
+                    document.getElementById("subjectCode").value = "";
+                    loadSubjects();
+                    loadOverview();
+                } else {
+                    showToast(data.message || "Failed to add subject", "error");
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        });
+
+        async function deleteSubject(id) {
+            if (!confirm("Are you sure you want to delete this subject?")) return;
+            try {
+                const res = await fetch(`${API_BASE}/subjects/${id}`, {
+                    method: "DELETE",
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Subject deleted", "success");
+                    loadSubjects();
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        }
+
+        // 7. Resources Management
+        async function loadResources() {
+            const tbody = document.getElementById("resourcesTableBody");
+            try {
+                const res = await fetch(`${API_BASE}/resources`);
+                const data = await res.json();
+                const resources = data.resources || [];
+                tbody.innerHTML = resources.slice(0, 50).map(r => `
+                    <tr>
+                        <td><strong>${escapeHtml(r.title)}</strong></td>
+                        <td><span class="badge badge-blue">${escapeHtml(r.type)}</span></td>
+                        <td>Level ${r.level}</td>
+                        <td>
+                            <a href="viewer.html?file=${encodeURIComponent(r.filePath)}&title=${encodeURIComponent(r.title)}" target="_blank" class="admin-btn admin-btn-secondary admin-btn-sm">
+                                <i class="bi bi-file-earmark-pdf"></i> View
+                            </a>
+                        </td>
+                        <td>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteResource('${r._id}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="5">Error loading resources.</td></tr>';
+            }
+        }
+
+        document.getElementById("addResourceForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const courseId = document.getElementById("resourceCourseSelect").value;
+            const subjectId = document.getElementById("resourceSubjectSelect").value;
+            const level = document.getElementById("resourceLevel").value;
+            const type = document.getElementById("resourceType").value;
+            const title = document.getElementById("resourceTitle").value.trim();
+            const extLink = document.getElementById("resourceExternalLink").value.trim();
+            const fileInput = document.getElementById("resourceFileInput");
+
+            const formData = new FormData();
+            formData.append("courseId", courseId);
+            formData.append("subjectId", subjectId);
+            formData.append("level", level);
+            formData.append("type", type);
+            formData.append("title", title);
+
+            if (fileInput.files.length > 0) {
+                formData.append("pdf", fileInput.files[0]);
+            } else if (extLink) {
+                formData.append("filePath", extLink);
+                formData.append("fileName", extLink.split("/").pop());
+            } else {
+                showToast("Please provide either a PDF file or an external TU link.", "error");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/resources`, {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + ADMIN_TOKEN,
+                        "X-Admin-Token": ADMIN_TOKEN
+                    },
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Resource saved successfully!", "success");
+                    document.getElementById("addResourceForm").reset();
+                    loadResources();
+                    loadOverview();
+                } else {
+                    showToast(data.message || "Failed to save resource", "error");
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        });
+
+        async function deleteResource(id) {
+            if (!confirm("Delete this resource?")) return;
+            try {
+                const res = await fetch(`${API_BASE}/resources/${id}`, {
+                    method: "DELETE",
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Resource deleted", "success");
+                    loadResources();
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        }
+
+        // 8. Notices Management
+        async function loadNotices() {
+            const tbody = document.getElementById("noticesTableBody");
+            try {
+                const res = await fetch(`${API_BASE}/notices`);
+                const data = await res.json();
+                const notices = data.notices || [];
+                tbody.innerHTML = notices.map(n => `
+                    <tr>
+                        <td><strong>${escapeHtml(n.title)}</strong></td>
+                        <td>${escapeHtml(n.description)}</td>
+                        <td>${escapeHtml(n.date || '')}</td>
+                        <td><a href="${n.link}" target="_blank" style="color:#2563eb;">Link</a></td>
+                        <td>
+                            <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="deleteNotice('${n._id}')">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="5">Error loading notices.</td></tr>';
+            }
+        }
+
+        document.getElementById("addNoticeForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                title: document.getElementById("noticeTitle").value.trim(),
+                description: document.getElementById("noticeDescription").value.trim(),
+                link: document.getElementById("noticeLink").value.trim()
+            };
+            try {
+                const res = await fetch(`${API_BASE}/notices`, {
+                    method: "POST",
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Notice published successfully!", "success");
+                    document.getElementById("addNoticeForm").reset();
+                    loadNotices();
+                    loadOverview();
+                } else {
+                    showToast(data.message || "Failed to publish notice", "error");
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        });
+
+        async function deleteNotice(id) {
+            if (!confirm("Delete this notice?")) return;
+            try {
+                const res = await fetch(`${API_BASE}/notices/${id}`, {
+                    method: "DELETE",
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Notice deleted", "success");
+                    loadNotices();
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        }
+
+        document.getElementById("btnDeleteAllNotices").addEventListener("click", async () => {
+            if (!confirm("Are you sure you want to delete ALL notices?")) return;
+            try {
+                const res = await fetch(`${API_BASE}/notices/delete-all`, {
+                    method: "DELETE",
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("All notices cleared", "success");
+                    loadNotices();
+                }
+            } catch (err) {
+                showToast("Error: " + err.message, "error");
+            }
+        });
+
+        // 9. Inquiries & Subscribers
+        async function loadInquiries() {
+            try {
+                // Messages
+                const resM = await fetch(`${API_BASE}/messages`, { headers: getAuthHeaders(false) });
+                const dataM = await resM.json();
+                const messages = dataM.messages || [];
+                const tbodyM = document.getElementById("messagesTableBody");
+                if (messages.length === 0) {
+                    tbodyM.innerHTML = '<tr><td colspan="5" style="text-align:center;">No contact messages yet.</td></tr>';
+                } else {
+                    tbodyM.innerHTML = messages.map(m => `
+                        <tr>
+                            <td><strong>${escapeHtml(m.name)}</strong></td>
+                            <td>${escapeHtml(m.email)}</td>
+                            <td>${escapeHtml(m.subject || '-')}</td>
+                            <td>${escapeHtml(m.message)}</td>
+                            <td>${new Date(m.createdAt).toLocaleDateString()}</td>
+                        </tr>
+                    `).join("");
+                }
+
+                // Subscribers
+                const resS = await fetch(`${API_BASE}/subscribers`, { headers: getAuthHeaders(false) });
+                const dataS = await resS.json();
+                const subscribers = dataS.subscribers || [];
+                const tbodyS = document.getElementById("subscribersTableBody");
+                if (subscribers.length === 0) {
+                    tbodyS.innerHTML = '<tr><td colspan="2" style="text-align:center;">No subscribers yet.</td></tr>';
+                } else {
+                    tbodyS.innerHTML = subscribers.map(s => `
+                        <tr>
+                            <td><strong>${escapeHtml(s.email)}</strong></td>
+                            <td>${new Date(s.createdAt).toLocaleDateString()}</td>
+                        </tr>
+                    `).join("");
+                }
+            } catch (_) {}
+        }
+
+        function escapeHtml(str) {
+            return String(str || "").replace(/[&<>"']/g, m => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[m]);
+        }
+
+        // Initialize on load
+        document.addEventListener("DOMContentLoaded", () => {
+            loadOverview();
+        });
+    </script>
+</body>
+</html>

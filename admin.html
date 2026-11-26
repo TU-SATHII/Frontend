@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <title>Redirecting | TU Sathi</title>
+    <meta http-equiv="refresh" content="0; url=index.html">
+    <script>
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            if (localStorage.getItem('tu_admin_token')) {
+                window.location.replace('admin-dashboard.html');
+            } else if (params.get('key') === 'tusathi' || params.get('secret') === 'admin' || params.has('admin')) {
+                window.location.replace('tu-secure-admin.html');
+            } else {
+                window.location.replace('tu-secure-admin.html');
+            }
+        })();
+    </script>
+</head>
+<body style="font-family:sans-serif; text-align:center; padding:50px; background:#f8fafc; color:#475569;">
+    <noscript>
+        <p>This page has moved. <a href="index.html" style="color:#2563eb;">Click here to return to Home</a></p>
+    </noscript>
+</body>
+</html>
