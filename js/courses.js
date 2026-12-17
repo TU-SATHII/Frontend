@@ -4,8 +4,7 @@
 // WITH LOCAL STORAGE FALLBACK
 // ======================================================
 
-const API_HOST = (typeof window !== "undefined" && window.location && window.location.hostname) ? window.location.hostname : "localhost";
-const COURSES_API_URL = "http://" + API_HOST + ":5000/api/courses";
+const COURSES_API_URL = "https://backend-8imn.onrender.com/api/courses";
 
 // Browser मा courses save गर्ने key
 const COURSES_CACHE_KEY = "tu-sathi-courses-cache";

@@ -1,5 +1,4 @@
-const API_HOST = (typeof window !== "undefined" && window.location && window.location.hostname) ? window.location.hostname : "localhost";
-const API_BASE = "http://" + API_HOST + ":5000/api";
+const API_BASE = "https://backend-8imn.onrender.com/api";
 
 function makeSlug(value) {
     return String(value ?? "")

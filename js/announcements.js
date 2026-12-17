@@ -50,9 +50,8 @@ async function loadAnnouncements() {
     let notices = [];
 
     try {
-        const apiHost = (typeof window !== "undefined" && window.location && window.location.hostname) ? window.location.hostname : "localhost";
         const response = await fetch(
-            "http://" + apiHost + ":5000/api/notices",
+            "https://backend-8imn.onrender.com/api/notices",
             {
                 method: "GET",
                 cache: "no-store"

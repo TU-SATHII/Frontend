@@ -19,6 +19,7 @@ function isSafePdfUrl(urlStr) {
         const allowedHosts = [
             'localhost',
             '127.0.0.1',
+            'backend-8imn.onrender.com',
             'portal.tu.edu.np',
             'iost.tu.edu.np',
             'tu.edu.np',

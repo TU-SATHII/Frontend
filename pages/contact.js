@@ -2,8 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
 
-  const apiHost = (typeof window !== "undefined" && window.location && window.location.hostname) ? window.location.hostname : "localhost";
-  const API_URL = "http://" + apiHost + ":5000/api/messages";
+  const API_URL = "https://backend-8imn.onrender.com/api/messages";
 
   const subjectLabels = {
     general: "General Question",

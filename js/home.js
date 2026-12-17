@@ -3,9 +3,8 @@
 // MONGODB API + LOCAL STORAGE FALLBACK
 // ======================================================
 
-const API_HOST = (typeof window !== "undefined" && window.location && window.location.hostname) ? window.location.hostname : "localhost";
 const HOME_COURSES_API_URL =
-    "http://" + API_HOST + ":5000/api/courses";
+    "https://backend-8imn.onrender.com/api/courses";
 
 const HOME_COURSES_CACHE_KEY =
     "tu-sathi-home-courses-cache";
@@ -510,7 +509,7 @@ async function loadHomeNotice() {
 
     try {
         const response = await fetch(
-            "http://" + API_HOST + ":5000/api/notices",
+            "https://backend-8imn.onrender.com/api/notices",
             {
                 method: "GET",
                 cache: "no-store"
