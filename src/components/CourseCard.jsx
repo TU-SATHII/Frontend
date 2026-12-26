@@ -3,20 +3,28 @@ import { slugify } from "@/lib/config";
 
 export default function CourseCard({ course }) {
     const courseSlug = course.slug || slugify(course.name) || course._id;
-    let periodText = "Academic Program";
-    if (course.structureType === "semester") periodText = "Semester Program";
-    else if (course.structureType === "yearly" || course.structureType === "year") periodText = "Yearly Program";
+    const isYearly = course.structureType === "yearly" || course.structureType === "year";
+    const systemBadge = isYearly ? "4 Years" : "8 Semesters";
 
     return (
-        <Link href={`/courses/${encodeURIComponent(courseSlug)}`} className="course-card panel clickable-card">
-            <div className="course-top">
-                <span className="icon">{course.icon || "🎓"}</span>
-                <span>
-                    <h3>{course.name}</h3>
-                    <p>{periodText}</p>
-                </span>
+        <Link href={`/courses/${encodeURIComponent(courseSlug)}`} className="course-card">
+            <div>
+                <div className="course-top">
+                    <span className="icon" aria-hidden="true">{course.icon || "🎓"}</span>
+                    <div>
+                        <h3>{course.name}</h3>
+                        <p>{course.subtitle || (isYearly ? "Yearly Program" : "Semester Program")}</p>
+                    </div>
+                </div>
+                {course.description && (
+                    <p className="course-card-desc">{course.description}</p>
+                )}
             </div>
-            <span className="course-link">View Course →</span>
+
+            <div className="course-card-foot">
+                <span className="course-badge">{systemBadge}</span>
+                <span className="course-link">Explore →</span>
+            </div>
         </Link>
     );
 }

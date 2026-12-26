@@ -8,10 +8,26 @@ const NAV_ITEMS = [
     { href: "/", label: "Home" },
     { href: "/courses", label: "Courses" },
     { href: "/announcements", label: "TU News" },
-    { href: "/contribute", label: "Contribute Notes" },
-    { href: "/about", label: "About Us" },
-    { href: "/contact", label: "Contact Us" }
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" }
 ];
+
+function SunIcon() {
+    return (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+    );
+}
+
+function MoonIcon() {
+    return (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+    );
+}
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -37,7 +53,6 @@ export default function Navbar() {
         localStorage.setItem("studyhub-theme", next ? "dark" : "light");
     }
 
-    // Hide navbar inside PDF-only viewer
     if (pathname === "/viewer") return null;
 
     return (
@@ -48,7 +63,7 @@ export default function Navbar() {
                         <img className="brand-mark" src="/assets/logo/logo.png" alt="TU Sathi Logo" />
                         <span>
                             <strong>TU Sathi <span>Nepal</span></strong>
-                            <small>Your Study Partner</small>
+                            <small>Your Academic Companion</small>
                         </span>
                     </Link>
 
@@ -68,17 +83,26 @@ export default function Navbar() {
                                 </Link>
                             );
                         })}
+                        {menuOpen && (
+                            <Link href="/contribute" className={pathname?.startsWith("/contribute") ? "active" : ""}>
+                                ＋ Contribute Notes
+                            </Link>
+                        )}
                     </div>
 
                     <div className="nav-actions">
+                        <Link href="/contribute" className="nav-cta">
+                            ＋ Contribute Notes
+                        </Link>
+
                         <button
                             type="button"
                             className="mode"
                             onClick={toggleTheme}
-                            aria-label="Toggle colour mode"
-                            style={{ cursor: "pointer" }}
+                            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                            title={isDark ? "Light mode" : "Dark mode"}
                         >
-                            <span className="theme-icon">{isDark ? "☀" : "☾"}</span>
+                            {isDark ? <SunIcon /> : <MoonIcon />}
                         </button>
 
                         <button

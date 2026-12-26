@@ -1,1 +1,149 @@
-:root{--navy:#3d5869;--ink:#314654;--muted:#71808c;--blue:#607e96;--blue-2:#e9eef2;--line:#d9dfe1;--surface:#faf9f7;--bg:#f1eeea;--green:#688e80;--orange:#b78a55;--purple:#78889a;--shadow:0 8px 24px rgba(52,67,75,.09);--radius:12px}body.dark{--navy:#161512;--ink:#F4F1EB;--muted:#A29B90;--blue:#3F6FD9;--blue-2:#2D2A26;--line:#35322E;--surface:#25231F;--bg:#1B1A17;--green:#5A9D73;--orange:#D39A48;--purple:#8F82AF;--shadow:0 10px 35px rgba(0,0,0,.18);--radius:18px}
+/* =====================================================================
+   TU SATHI — "TU SCHOLAR" DESIGN SYSTEM TOKENS
+   Single source of truth for Light Mode & Dark Mode
+   WCAG AA/AAA contrast tuned for extended student reading
+   ===================================================================== */
+
+:root {
+    /* Surfaces (Warm Academic Paper) */
+    --bg: #F6F8F7;
+    --bg-subtle: #EEF2F0;
+    --surface: #FFFFFF;
+    --surface-elevated: #F2F5F3;
+    --surface-inset: #E8EEEC;
+
+    /* Ink & Typography */
+    --ink: #0F211B;
+    --ink-secondary: #324740;
+    --text: #0F211B;
+    --muted: #5A6F68;
+    --subtle: #788C85;
+
+    /* Borders */
+    --line: #DAE3DF;
+    --line-strong: #C2CFC9;
+
+    /* Brand Primary — Heritage Academic Forest */
+    --primary: #0F4C3A;
+    --primary-hover: #0B3A2C;
+    --primary-soft: #E5F1EC;
+    --primary-ink: #0F4C3A;
+    --primary-border: #B9D8CB;
+
+    /* Accent — Academic Amber (TU Official Badges / Highlights) */
+    --accent: #B87414;
+    --accent-soft: #FCF2E1;
+    --accent-ink: #8C5508;
+
+    /* Semantic */
+    --info: #1D5E96;
+    --info-soft: #E9F2FA;
+    --success: #157347;
+    --success-soft: #E6F4EC;
+    --danger: #B42318;
+    --danger-soft: #FEECEB;
+
+    /* Chrome */
+    --nav-bg: rgba(255, 255, 255, 0.88);
+    --nav-border: rgba(218, 227, 223, 0.9);
+    --footer-bg: #0C1F19;
+    --footer-ink: #EAF2EE;
+    --footer-muted: #9CB4AA;
+    --footer-line: rgba(255, 255, 255, 0.1);
+
+    /* Legacy Aliases (so existing styles harmonize automatically) */
+    --navy: #0C1F19;
+    --blue: var(--primary);
+    --blue-2: var(--primary-soft);
+    --soft: var(--primary-soft);
+    --green: var(--primary);
+    --orange: var(--accent);
+    --purple: #5B6B82;
+    --border: var(--line);
+
+    /* Shape & Elevation */
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+    --shadow-xs: 0 1px 2px rgba(15, 33, 27, 0.04);
+    --shadow: 0 4px 16px -4px rgba(15, 33, 27, 0.07), 0 1px 3px rgba(15, 33, 27, 0.04);
+    --shadow-lg: 0 18px 40px -12px rgba(15, 33, 27, 0.14), 0 4px 10px -2px rgba(15, 33, 27, 0.05);
+
+    /* Fonts */
+    --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: var(--font-jakarta), "Plus Jakarta Sans", var(--font-sans);
+    --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Layout */
+    --nav-h: 68px;
+    --container-w: 1240px;
+
+    color-scheme: light;
+}
+
+/* =====================================================================
+   DARK MODE — Deep Focus Slate
+   Zero muddy brown/blue clash, crisp border hierarchy, soft off-white ink
+   ===================================================================== */
+html.dark {
+    /* Surfaces */
+    --bg: #0A1012;
+    --bg-subtle: #0E1619;
+    --surface: #121B1F;
+    --surface-elevated: #172328;
+    --surface-inset: #1D2B31;
+
+    /* Ink */
+    --ink: #EDF3F0;
+    --ink-secondary: #B8CBC3;
+    --text: #EDF3F0;
+    --muted: #88A097;
+    --subtle: #667E75;
+
+    /* Borders */
+    --line: #213137;
+    --line-strong: #2E424A;
+
+    /* Brand Primary — Balanced Emerald Teal */
+    --primary: #34A87F;
+    --primary-hover: #47BC92;
+    --primary-soft: #122E26;
+    --primary-ink: #72D8B4;
+    --primary-border: #1F4E40;
+
+    /* Accent — Soft Academic Gold */
+    --accent: #E2A94B;
+    --accent-soft: #2B2112;
+    --accent-ink: #F2C97D;
+
+    /* Semantic */
+    --info: #6CA9E6;
+    --info-soft: #142638;
+    --success: #45BA84;
+    --success-soft: #112A20;
+    --danger: #F07A70;
+    --danger-soft: #311715;
+
+    /* Chrome */
+    --nav-bg: rgba(10, 16, 18, 0.86);
+    --nav-border: rgba(33, 49, 55, 0.9);
+    --footer-bg: #070C0E;
+    --footer-ink: #E5EEEA;
+    --footer-muted: #7F968E;
+    --footer-line: rgba(255, 255, 255, 0.08);
+
+    /* Legacy Aliases */
+    --navy: #070C0E;
+    --blue: var(--primary);
+    --blue-2: var(--surface-elevated);
+    --soft: var(--primary-soft);
+    --border: var(--line);
+
+    /* Elevation (darker subtle rims instead of milky shadows) */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.02);
+    --shadow-lg: 0 22px 50px -12px rgba(0, 0, 0, 0.65);
+
+    color-scheme: dark;
+}

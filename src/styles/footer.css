@@ -1,400 +1,240 @@
+/* =====================================================================
+   TU SATHI — ANCHORED INSTITUTIONAL FOOTER
+   ===================================================================== */
+
 .footer {
-    margin-top: 48px;
-    background: #2E3842;
-    color: #fff;
+    margin-top: 56px;
+    background: var(--footer-bg);
+    color: var(--footer-ink);
+    border-top: 1px solid var(--footer-line);
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr 1.1fr 1.1fr;
-    gap: 35px;
-    padding: 34px 0;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 1.15fr 1.1fr;
+    gap: 32px;
+    padding: 46px 0 38px;
 }
+
 .footer h3 {
-    font-size: 14px;
-    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    margin: 0 0 14px;
 }
+
 .footer p,
 .footer li {
-    font-size: 12px;
-    color: #e0e4e3;
-    margin: 3px 0;
+    font-size: 13px;
+    color: var(--footer-muted);
+    line-height: 1.65;
+    margin: 4px 0;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .footer li a {
+    color: var(--footer-muted);
+    transition: color 0.15s ease;
     display: inline-block;
-    padding: 1px 0;
+    padding: 2px 0;
 }
 
-.footer li a:hover,
-.footer li a:focus-visible {
-    color: #c5d1db;
-    text-decoration: underline;
+.footer li a:hover {
+    color: #FFFFFF;
 }
 
 .footer .brand {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 11px;
+    color: #FFFFFF;
 }
 
 .footer .brand-logo {
-    width: 40px;
-    height: 40px;
-    object-fit: cover;
-    flex: 0 0 20px;
-    display: block;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 3px;
+}
+
+.footer .brand strong {
+    color: #FFFFFF;
+}
+
+.footer .brand strong span {
+    color: #72D8B4;
+}
+
+.footer .brand small {
+    color: var(--footer-muted);
 }
 
 .footer-brand p {
-    max-width: 220px;
-    margin: 12px 0;
+    max-width: 260px;
+    margin: 14px 0 16px;
 }
-/* =========================================================
-   ADMIN ACCESS
-   ========================================================= */
-
-.footer-admin {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 25px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.admin-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    color: inherit;
-    text-decoration: none;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    opacity: 0.65;
-
-    transition:
-        opacity 0.2s ease,
-        transform 0.2s ease;
-}
-
-.admin-link:hover {
-    opacity: 1;
-    transform: translateY(-1px);
-}
-
-/* =========================
-   SOCIAL ICONS
-========================= */
 
 .social {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 8px;
 }
 
 .social a {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    background: #546e7d;
-    color: #fff;
-    font-weight: 800;
-    font-size: 17px;
-    transition: transform .2s, background .2s;
+    background: rgba(255, 255, 255, 0.08);
+    color: #EAF2EE;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.social a:hover,
-.social a:focus-visible {
+.social a:hover {
+    background: #34A87F;
+    color: #062118;
     transform: translateY(-2px);
-    outline: 2px solid #d4e0e5;
-    outline-offset: 2px;
 }
 
-.social .facebook {
-    background: #4267a8;
-}
-
-.social .instagram {
-    background: #9a5875;
-}
-
-.social .tiktok {
-    background: #334c58;
-}
-
-/* =========================
-   SUPPORT SECTION
-========================= */
-
-.footer-support {
-    border-left: 1px solid #738692;
-    padding-left: 24px;
-}
-/* =========================
-   SUBSCRIBE
-   ========================= */
-
-.footer-subscribe h3 {
-    margin-bottom: 14px;
-}
-
-.footer-subscribe p {
-    margin-bottom: 18px;
-    line-height: 1.6;
+.footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .subscribe-form {
     display: flex;
-    width: 100%;
-    max-width: 360px;
+    gap: 0;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 .subscribe-form input {
     flex: 1;
     min-width: 0;
-    padding: 14px 16px;
     border: none;
+    background: transparent;
+    color: #FFFFFF;
+    padding: 10px 12px;
+    font-size: 13px;
     outline: none;
-    background: #f5f5f5;
-    color: #333;
-    font-size: 15px;
-    border-radius: 8px 0 0 8px;
 }
 
 .subscribe-form input::placeholder {
-    color: #777;
+    color: #9CB4AA;
 }
 
 .subscribe-form button {
-    width: 58px;
     border: none;
-    background: #071936;
-    color: white;
-    font-size: 24px;
+    background: #34A87F;
+    color: #062118;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 0 15px;
     cursor: pointer;
-    border-radius: 0 8px 8px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.2s ease;
+    transition: background 0.15s ease;
 }
 
 .subscribe-form button:hover {
-    opacity: 0.9;
+    background: #4CC198;
 }
+
 .subscribe-message {
-    margin-top: 10px;
-    min-height: 20px;
-    font-size: 14px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    min-height: 18px;
 }
 
-.subscribe-message.success {
-    color: #16a34a;
+.footer-support {
+    border-left: 1px solid var(--footer-line);
+    padding-left: 24px;
 }
-
-.subscribe-message.error {
-    color: #dc2626;
-}
-/* =========================
-   ESEWA QR
-========================= */
 
 .mini-qr {
-    width: 165px;
-    height: 165px;
-    margin-top: 8px;
-    overflow: hidden;
-
+    width: 112px;
+    height: 112px;
+    padding: 6px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    margin: 10px 0 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    border: 1px solid #c1ced2;
-
-    background:
-        repeating-linear-gradient(
-            90deg,
-            #c1ced2 0 6px,
-            transparent 6px 10px
-        ),
-        repeating-linear-gradient(
-            #c1ced2 0 6px,
-            transparent 6px 10px
-        );
 }
 
-/* Make the actual QR image fit inside the box */
 .mini-qr img {
-    width: 165px;
-    height: 165px;
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     display: block;
 }
 
-/* =========================
-   SUPPORT LABEL
-========================= */
-
 .support-label {
-    display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: #fff;
+    font-size: 12px;
+    color: var(--footer-muted);
+    font-weight: 500;
 }
 
-/* =========================
-   COPYRIGHT
-========================= */
-
 .copyright {
-    border-top: 1px solid #738692;
-    padding: 12px 0;
-
+    border-top: 1px solid var(--footer-line);
+    padding: 16px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    color: #d2dbdc;
-    font-size: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--footer-muted);
 }
 
 .legal-links {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
 }
 
-/* =========================
-   MOBILE SCREEN ONLY
-========================= */
+.legal-links a:hover {
+    color: #FFFFFF;
+}
 
-@media (max-width: 600px) {
-
-    .footer {
-        width: 100%;
-        margin-top: 30px;
-    }
-
-    .footer .container {
-        width: 100%;
-        max-width: 100%;
-        padding-left: 15px;
-        padding-right: 15px;
-        box-sizing: border-box;
-    }
-
+@media (max-width: 1050px) {
     .footer-grid {
-        width: 100%;
-        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .footer-support {
+        border-left: none;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-grid {
         grid-template-columns: 1fr 1fr;
-        gap: 25px 15px;
-        padding: 25px 0;
-        box-sizing: border-box;
+        gap: 24px 16px;
+        padding: 32px 0 24px;
     }
-
-    /* Brand full width */
-    .footer-brand {
-        grid-column: 1 / -1;
-        min-width: 0;
-    }
-
-    .footer-brand p {
-        max-width: 100%;
-        font-size: 12px;
-        line-height: 1.5;
-    }
-
-    /* Quick Links */
-    .footer-quick-links {
-        grid-column: 1;
-        min-width: 0;
-    }
-
-    /* Popular Courses */
-    .footer-popular {
-        grid-column: 2;
-        min-width: 0;
-    }
-
-    /* Contact full width */
-    .footer-contact-column {
-        grid-column: 1 / -1;
-        min-width: 0;
-    }
-
-    .footer-contact li {
-        display: flex;
-        gap: 7px;
-        align-items: flex-start;
-    }
-
-    .footer-contact a {
-        overflow-wrap: anywhere;
-    }
-
-    /* Subscribe full width */
-    .footer-subscribe {
-        grid-column: 1 / -1;
-        min-width: 0;
-    }
-
-    .subscribe-form {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .subscribe-form input {
-        min-width: 0;
-        font-size: 13px;
-        padding: 11px;
-    }
-
-    .subscribe-form button {
-        width: 45px;
-        font-size: 18px;
-    }
-
-    /* Support full width */
+    .footer-brand,
+    .footer-subscribe,
     .footer-support {
         grid-column: 1 / -1;
-
-        border-left: none;
-        border-top: 1px solid #738692;
-
-        padding-left: 0;
-        padding-top: 20px;
     }
-
-    /* QR */
-    .mini-qr {
-        width: 120px;
-        height: 120px;
-    }
-
-    .mini-qr img {
-        width: 120px;
-        height: 120px;
-    }
-
-    /* Copyright */
     .copyright {
         flex-direction: column;
         text-align: center;
-        gap: 8px;
-        padding: 14px 0;
-    }
-
-    .legal-links {
-        justify-content: center;
-        flex-wrap: wrap;
     }
 }

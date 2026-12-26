@@ -1,400 +1,229 @@
-/* =========================================
-   TU Sathi - Warm Charcoal Dark Theme
-   No layout changes, only color overrides
-========================================= */
-
-
-/* Base */
+/* =====================================================================
+   TU SATHI — UNIFIED DARK MODE OVERRIDES
+   Most colors are automatically driven by variables.css tokens.
+   This file ensures every legacy page stylesheet (about, contact,
+   contribute, forms) harmonizes flawlessly in dark mode.
+   ===================================================================== */
 
 html.dark,
-html.dark body{
-    background:#1B1A17;
-    color:#F4F1EB;
+html.dark body {
+    background: var(--bg);
+    color: var(--ink);
 }
 
-
-
-/* =========================================
-   Navigation
-========================================= */
-
-html.dark .nav{
-    background:#161512;
+html.dark ::selection {
+    background: rgba(52, 168, 127, 0.35);
+    color: #FFFFFF;
 }
 
-
-html.dark .nav a{
-    color:#F4F1EB;
+/* Cards & Panels */
+html.dark .panel {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: var(--shadow-xs);
 }
-
-
-html.dark .nav a:hover,
-html.dark .nav a.active{
-    color:#5A84E8;
-}
-
-
-
-/* =========================================
-   Footer
-========================================= */
-
-html.dark .footer{
-    background:#141311;
-}
-
-
-html.dark .footer a{
-    color:#D2CCC2;
-}
-
-
-html.dark .footer li a:hover,
-html.dark .footer li a:focus-visible{
-    color:#8EAFE9;
-}
-
-
-html.dark .footer-support{
-    border-color:#35322E;
-}
-
-
-html.dark .copyright{
-    border-color:#35322E;
-    color:#A29B90;
-}
-
-
-
-/* =========================================
-   Hero Section
-========================================= */
-
-html.dark .hero{
-    border-color:#35322E;
-    position: relative;
-    padding: 42px 0 24px;
-    background-image: url("/assets/images/poster1.png");
-    background-repeat: no-repeat;
-    background-position: top;
-    background-size: 100%;
-    min-height: 400px;
-}
-
-
-/*html.dark .hero p{
-    color:#D2CCC2;
-}
-
-
-html.dark .hero h1 span{
-    color:#5A84E8;
-}
-
-
-html.dark .hero-art{
-    filter:brightness(.82) saturate(.82);
-}*/
-
-
-
-/* =========================================
-   Panels / Cards
-========================================= */
-
-html.dark .panel{
-    background:#25231F;
-    border-color:#35322E;
-    box-shadow:0 10px 35px rgba(0,0,0,.18);
-}
-
-
-
-html.dark .course-banner{
-    background:#292723;
-    border-color:#35322E;
-}
-
-
 
 html.dark .course-card:hover,
-html.dark .subject-card:hover{
-    background:#302D29;
-    box-shadow:0 10px 35px rgba(0,0,0,.18);
-    transform:translateY(-4px);
+html.dark .subject-card:hover,
+html.dark .announcement-card:hover {
+    border-color: var(--primary-border);
+    box-shadow: var(--shadow);
 }
 
-
-
-/* =========================================
-   Notices
-========================================= */
-
-html.dark .notices-link{
-    background:#000000c7;
-    border-color:#000000;
-    color:#F4F1EB;
-    box-shadow:0 10px 35px rgba(0,0,0,.18);
+/* Forms & Inputs across every page */
+html.dark input,
+html.dark select,
+html.dark textarea {
+    background: var(--surface-inset);
+    color: var(--ink);
+    border-color: var(--line-strong);
 }
 
-
-html.dark .notices-link:hover,
-html.dark .notices-link:focus-visible{
-    background:#f6f6f600;
-    color:rgb(6, 6, 6);
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: var(--subtle);
 }
 
-
-
-/* =========================================
-   Semester / Notes List
-========================================= */
-
-html.dark .semester-link.active,
-html.dark .note.active{
-    background:#35312C;
-    color:#F4F1EB;
+html.dark select option {
+    background: var(--surface);
+    color: var(--ink);
 }
 
-
-html.dark .note:hover{
-    background:#302D29;
+/* About Page */
+html.dark .about-page {
+    background: var(--bg);
+    color: var(--ink);
 }
 
-
-
-/* =========================================
-   Icons
-========================================= */
-
-html.dark .icon{
-    background:#2D2A26;
-    color:#AFC4ED;
+html.dark .about-title,
+html.dark .about-purpose-title,
+html.dark .about-team-title,
+html.dark .about-team-name,
+html.dark .about-closing-content h2 {
+    color: var(--ink) !important;
 }
 
-
-
-/* =========================================
-   Buttons
-========================================= */
-
-html.dark .btn{
-
-    background:#3F6FD9;
-    color:white;
-    border-radius:12px;
-    box-shadow:none;
-
+html.dark .about-description,
+html.dark .about-purpose-text,
+html.dark .about-team-description,
+html.dark .about-team-bio,
+html.dark .about-closing-content p {
+    color: var(--ink-secondary) !important;
 }
 
-
-html.dark .btn:hover{
-
-    background:#5A84E8;
-
+html.dark .about-label,
+html.dark .about-section-label {
+    background: var(--primary-soft) !important;
+    color: var(--primary-ink) !important;
 }
 
-
-html.dark .btn:active{
-
-    background:#315CC0;
-
+html.dark .about-purpose,
+html.dark .about-purpose-card,
+html.dark .about-team-card,
+html.dark .about-closing {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+    box-shadow: var(--shadow-xs) !important;
 }
 
-
-
-html.dark .btn.ghost{
-
-    background:#2D2A26;
-    color:#F4F1EB;
-    border:1px solid #44403A;
-
+html.dark .about-purpose-card + .about-purpose-card {
+    border-color: var(--line) !important;
 }
 
-
-
-html.dark .btn.ghost:hover{
-
-    background:#36322D;
-
+html.dark .about-purpose-icon,
+html.dark .about-closing-icon {
+    background: var(--primary-soft) !important;
+    color: var(--primary-ink) !important;
 }
 
-
-
-/* =========================================
-   Forms
-========================================= */
-
-html.dark .field input,
-html.dark .field select,
-html.dark .field textarea{
-
-    background:#25231F;
-    border-color:#3B3833;
-    color:#F4F1EB;
-    border-radius:12px;
-
+html.dark .about-team-photo {
+    background: var(--surface-elevated) !important;
+    border-color: var(--line) !important;
 }
 
-
-
-html.dark .field input::placeholder,
-html.dark .field textarea::placeholder{
-
-    color:#8B857B;
-
+html.dark .about-team-role {
+    color: var(--primary-ink) !important;
 }
 
-
-
-html.dark .field input:focus,
-html.dark .field select:focus,
-html.dark .field textarea:focus{
-
-    outline:2px solid #3F6FD9;
-    outline-offset:1px;
-
+/* Contact Page */
+html.dark .contact-hero h1 {
+    color: var(--ink) !important;
 }
 
-
-
-/* =========================================
-   Tabs
-========================================= */
-
-html.dark .tabs a.active,
-html.dark .tabs button.active{
-
-    color:#5A84E8;
-    border-color:#3F6FD9;
-
+html.dark .contact-hero h2 {
+    color: var(--primary-ink) !important;
 }
 
-
-
-/* =========================================
-   PDF Viewer
-========================================= */
-
-html.dark .view-only{
-
-    background:#2D2A26;
-    color:#D2CCC2;
-
+html.dark .contact-hero p {
+    color: var(--ink-secondary) !important;
 }
 
-
-
-html.dark iframe{
-
-    background:#111;
-
+html.dark .contact-eyebrow {
+    background: var(--primary-soft) !important;
+    color: var(--primary-ink) !important;
 }
 
-
-
-/* =========================================
-   Contribution Page
-========================================= */
-
-html.dark .donation-card,
-html.dark .contrib-art{
-
-    background:#292723;
-
+html.dark .contact-envelope {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
 }
 
-
-
-/* =========================================
-   Announcement
-========================================= */
-
-html.dark .announcement-entry{
-
-    background:#292723;
-    border-color:#35322E;
-
+html.dark .contact-envelope span {
+    color: var(--primary-ink) !important;
 }
 
-
-
-html.dark .announcement-card span{
-
-    color:#5A84E8;
-
+html.dark .contact-form-card,
+html.dark .contact-info-card {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
 }
 
-
-
-/* =========================================
-   Breadcrumb
-========================================= */
-
-html.dark .breadcrumb{
-
-    color:#A29B90;
-
+html.dark .contact-card-heading h2 {
+    color: var(--ink) !important;
 }
 
-
-html.dark .breadcrumb a{
-
-    color:#8EAFE9;
-
+html.dark .contact-card-heading p {
+    color: var(--muted) !important;
 }
 
-
-
-/* =========================================
-   Inputs / Select Dropdown Fix
-========================================= */
-
-html.dark select option{
-
-    background:#25231F;
-    color:#F4F1EB;
-
+html.dark .contact-form-card .field {
+    color: var(--ink-secondary) !important;
 }
 
-
-
-/* =========================================
-   Prevent Flash During Page Load
-========================================= */
-
-html.dark-loading,
-html.dark-loading body{
-
-    background:#1B1A17 !important;
-    color:#F4F1EB !important;
-
+html.dark .contact-form-card input,
+html.dark .contact-form-card select,
+html.dark .contact-form-card textarea {
+    background: var(--surface-inset) !important;
+    color: var(--ink) !important;
+    border-color: var(--line-strong) !important;
 }
 
-/* =========================
-   MOBILE RESPONSIVE
-   ========================= */
-@media (max-width: 768px) {
+html.dark .contact-heading-icon,
+html.dark .contact-info-icon,
+html.dark .contact-social a {
+    background: var(--primary-soft) !important;
+    color: var(--primary-ink) !important;
+}
 
-html.dark .hero{
-        width: 100%;
-        min-height: 0;
-        height:160px;
-        padding: 25px 15px 25px;
-        /* पूरा poster देखाउने */
-        background-image: url("/assets/images/poster1.png");
-        background-repeat: no-repeat;
-        background-position: center top;
-        background-size: 100% 150px;
-        box-sizing: border-box;
-    }
+html.dark .contact-info-item {
+    border-color: var(--line) !important;
+}
 
-    .notices-link {
-        top: 12px;
-        right: 12px;
-        padding: 7px 12px;
-        font-size: 12px;
-        gap: 5px;
-    }
+html.dark .contact-info-item strong {
+    color: var(--ink) !important;
+}
+
+html.dark .contact-info-item a,
+html.dark .contact-info-item span {
+    color: var(--ink-secondary) !important;
+}
+
+html.dark .contact-submit-btn {
+    background: var(--primary) !important;
+    color: #062118 !important;
+}
+
+html.dark .contact-submit-btn:hover {
+    background: var(--primary-hover) !important;
+}
+
+/* Contribute Page */
+html.dark .contributors-card,
+html.dark .bank-support-card,
+html.dark .bank-account-box,
+html.dark .account-row {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+    color: var(--ink) !important;
+}
+
+html.dark .contributors-list {
+    color: var(--ink-secondary) !important;
+    border-color: var(--line) !important;
+}
+
+html.dark .bank-icon {
+    background: var(--accent-soft) !important;
+    color: var(--accent-ink) !important;
+}
+
+html.dark .support-qr img,
+html.dark .mini-qr {
+    background: #FFFFFF;
+}
+
+/* Subtle dark mode scrollbar */
+html.dark ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+html.dark ::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+html.dark ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 6px;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--subtle);
 }

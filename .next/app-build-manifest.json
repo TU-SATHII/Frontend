@@ -16,6 +16,22 @@
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
     ],
+    "/announcements/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/css/app/announcements/page.css",
+      "static/chunks/app/announcements/page.js"
+    ],
+    "/viewer/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/viewer/page.js"
+    ],
+    "/courses/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/courses/page.js"
+    ],
     "/courses/[courseSlug]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -27,17 +43,6 @@
       "static/chunks/main-app.js",
       "static/css/app/courses/[courseSlug]/[subjectSlug]/page.css",
       "static/chunks/app/courses/[courseSlug]/[subjectSlug]/page.js"
-    ],
-    "/contribute/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/css/app/contribute/page.css",
-      "static/chunks/app/contribute/page.js"
-    ],
-    "/courses/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/courses/page.js"
     ]
   }
 }

@@ -1,484 +1,262 @@
-/* =========================================================
-   OFFICIAL TU BANNER & FILTERS
-========================================================= */
-.tu-official-banner{
-    margin-top:20px;
-    padding:22px 24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-    flex-wrap:wrap;
-    background:linear-gradient(135deg,#1B4332 0%,#2d6a4f 100%);
-    color:#fff;
-    border:none;
-}
-.tu-official-pill{
-    display:inline-block;
-    background:rgba(255,255,255,.16);
-    padding:3px 10px;
-    border-radius:99px;
-    font-size:11.5px;
-    font-weight:700;
-    margin-bottom:8px;
-}
-.tu-official-banner h2{
-    margin:0 0 6px;
-    font-size:20px;
-    color:#fff;
-}
-.tu-official-banner p{
-    margin:0;
-    max-width:650px;
-    font-size:13.5px;
-    line-height:1.55;
-    color:#d8f3dc;
-}
-.tu-official-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-}
-.tu-official-links a{
-    padding:8px 13px;
-    border-radius:8px;
-    background:rgba(255,255,255,.14);
-    color:#fff;
-    text-decoration:none;
-    font-size:12.5px;
-    font-weight:600;
-    border:1px solid rgba(255,255,255,.22);
-    transition:background .15s ease;
-}
-.tu-official-links a:hover{
-    background:rgba(255,255,255,.26);
+/* =====================================================================
+   TU SATHI — TU NEWS & ANNOUNCEMENTS (Token-Driven Light & Dark)
+   ===================================================================== */
+
+.tu-official-banner {
+    margin-top: 16px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #0F4C3A 0%, #196952 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-lg);
 }
 
-.news-filters{
-    margin-top:16px;
-    padding:16px 18px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-.news-filter-row{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
-.filter-label{
-    font-size:12.5px;
-    font-weight:700;
-    color:var(--muted);
-    min-width:56px;
-}
-.filter-pills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-    flex:1;
-}
-.filter-pill{
-    padding:6px 12px;
-    border-radius:99px;
-    border:1px solid var(--line);
-    background:var(--bg);
-    color:var(--ink);
-    font-size:12px;
-    font-weight:600;
-    cursor:pointer;
-    transition:all .15s ease;
-}
-.filter-pill:hover{
-    border-color:#1B4332;
-}
-.filter-pill.active{
-    background:#1B4332;
-    color:#fff;
-    border-color:#1B4332;
-}
-.news-search-input{
-    padding:7px 12px;
-    border-radius:8px;
-    border:1px solid var(--line);
-    background:var(--bg);
-    color:var(--ink);
-    font-size:13px;
-    min-width:200px;
-}
-.notice-badges{
-    display:flex;
-    gap:6px;
-    margin-bottom:5px;
-    flex-wrap:wrap;
-}
-.notice-badge{
-    display:inline-block;
-    padding:2px 8px;
-    border-radius:5px;
-    font-size:10.5px;
-    font-weight:700;
-}
-.notice-badge.faculty{
-    background:#e3eee8;
-    color:#1B4332;
-}
-.notice-badge.category{
-    background:#eff6ff;
-    color:#1d4ed8;
-}
-body.dark .filter-pill{
-    background:#25231F;
-    border-color:#35322E;
-    color:#F4F1EB;
-}
-body.dark .filter-pill.active{
-    background:#1B6B4A;
-    border-color:#1B6B4A;
-}
-body.dark .news-search-input{
-    background:#25231F;
-    border-color:#35322E;
-    color:#F4F1EB;
-}
-body.dark .notice-badge.faculty{
-    background:#1e352b;
-    color:#a8d5ba;
-}
-body.dark .notice-badge.category{
-    background:#1e293b;
-    color:#93c5fd;
+html.dark .tu-official-banner {
+    background: linear-gradient(135deg, #103227 0%, #184D3D 100%);
+    border: 1px solid var(--primary-border);
 }
 
-/* =========================================================
-   ANNOUNCEMENTS
-========================================================= */
-
-.announcement-list{
-    display:flex;
-    flex-direction:column;
-
-    width:100%;
-
-    gap:9px;
-
-    margin-top:24px;
+.tu-official-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #FFFFFF;
 }
 
-
-/* =========================================================
-   ANNOUNCEMENT CARD
-========================================================= */
-
-.announcement-card{
-    display:flex;
-    align-items:center;
-
-    width:100%;
-    min-width:0;
-
-    box-sizing:border-box;
-
-    gap:16px;
-
-    padding:13px 16px;
-
-    border-radius:11px;
-
-    cursor:pointer;
-
-    transition:
-        transform .18s ease,
-        box-shadow .18s ease,
-        border-color .18s ease;
+.tu-official-banner h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    color: #FFFFFF;
 }
 
-.announcement-card:hover{
-    transform:translateY(-2px);
-
-    box-shadow:
-        0 7px 18px rgba(52,67,75,.09);
+.tu-official-banner p {
+    margin: 0;
+    max-width: 640px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #D5ECE3;
 }
 
-.announcement-card:focus-visible{
-    outline:2px solid var(--primary);
-    outline-offset:2px;
+.tu-official-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-
-/* =========================================================
-   DATE
-========================================================= */
-
-.announcement-date{
-    flex:0 0 82px;
-
-    color:var(--primary);
-
-    font-size:10px;
-    font-weight:800;
-
-    letter-spacing:.4px;
-
-    white-space:nowrap;
+.tu-official-links a {
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: background 0.15s ease;
 }
 
-
-/* =========================================================
-   CONTENT
-========================================================= */
-
-.announcement-content{
-    flex:1;
-
-    min-width:0;
+.tu-official-links a:hover {
+    background: rgba(255, 255, 255, 0.26);
 }
 
-.announcement-card h2{
-    margin:0;
-
-    color:var(--text);
-
-    font-size:14px;
-    font-weight:750;
-
-    line-height:1.35;
-
-    overflow-wrap:anywhere;
+/* Filters */
+.news-filters {
+    margin-top: 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.announcement-card p{
-    margin:3px 0 0;
-
-    color:var(--muted);
-
-    font-size:11px;
-
-    line-height:1.45;
-
-    overflow-wrap:anywhere;
+.news-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-
-/* =========================================================
-   ARROW
-========================================================= */
-
-.announcement-arrow{
-    flex:0 0 auto;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    width:26px;
-    height:26px;
-
-    border-radius:7px;
-
-    background:var(--soft);
-
-    color:var(--text);
-
-    font-size:14px;
-    font-weight:700;
-
-    transition:
-        background .18s ease,
-        color .18s ease,
-        transform .18s ease;
+.filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    min-width: 60px;
 }
 
-.announcement-card:hover .announcement-arrow{
-    background:var(--primary);
-
-    color:#fff;
-
-    transform:translateX(2px);
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
 }
 
-
-/* =========================================================
-   DARK MODE
-========================================================= */
-
-body.dark .announcement-card{
-    background:#25231F;
-
-    border-color:#35322E;
+.filter-pill {
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
 
-body.dark .announcement-card:hover{
-    box-shadow:
-        0 7px 18px rgba(0,0,0,.20);
+.filter-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary-ink);
 }
 
-body.dark .announcement-date{
-    color:#A8D5BA;
+.filter-pill.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
 }
 
-body.dark .announcement-card h2{
-    color:#F4F1EB;
+html.dark .filter-pill.active {
+    color: #062118;
 }
 
-body.dark .announcement-card p{
-    color:#C9C4BB;
+.news-search-input {
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    min-width: 210px;
+    outline: none;
 }
 
-body.dark .announcement-arrow{
-    background:#302D29;
-
-    color:#F4F1EB;
+.news-search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
-body.dark .announcement-card:hover .announcement-arrow{
-    background:#1B6B4A;
-
-    color:#F4F1EB;
+/* Announcement Feed */
+.announcement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
 }
 
+.announcement-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
 
-/* =========================================================
-   TABLET
-========================================================= */
+.announcement-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
 
-@media(max-width:720px){
+.announcement-date {
+    flex: 0 0 92px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--primary-ink);
+    white-space: nowrap;
+}
 
-    .announcement-list{
-        gap:8px;
+.announcement-content {
+    flex: 1;
+    min-width: 0;
+}
 
-        margin-top:20px;
+.notice-badges {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.notice-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notice-badge.faculty {
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+}
+
+.notice-badge.category {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+}
+
+.announcement-card h2 {
+    margin: 0 0 4px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.announcement-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.announcement-arrow {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-elevated);
+    color: var(--ink-secondary);
+    font-weight: 700;
+    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.announcement-card:hover .announcement-arrow {
+    background: var(--primary);
+    color: #FFFFFF;
+    transform: translateX(3px);
+}
+
+html.dark .announcement-card:hover .announcement-arrow {
+    color: #062118;
+}
+
+@media (max-width: 640px) {
+    .announcement-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px;
     }
-
-    .announcement-card{
-        gap:12px;
-
-        padding:12px 14px;
+    .announcement-date {
+        flex: initial;
     }
-
-    .announcement-date{
-        flex:0 0 72px;
-
-        font-size:9px;
+    .announcement-arrow {
+        display: none;
     }
-
-    .announcement-card h2{
-        font-size:13px;
-    }
-
-    .announcement-card p{
-        font-size:10.5px;
-    }
-
-    .announcement-arrow{
-        width:24px;
-        height:24px;
-
-        font-size:13px;
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:520px){
-
-    .announcement-list{
-        gap:8px;
-
-        margin-top:18px;
-    }
-
-    .announcement-card{
-        display:grid;
-
-        grid-template-columns:auto 1fr auto;
-
-        align-items:center;
-
-        gap:9px;
-
-        padding:11px 12px;
-
-        border-radius:10px;
-    }
-
-    .announcement-date{
-        flex:initial;
-
-        font-size:8.5px;
-
-        letter-spacing:.25px;
-    }
-
-    .announcement-card h2{
-        font-size:12px;
-
-        line-height:1.35;
-    }
-
-    .announcement-card p{
-        margin-top:2px;
-
-        font-size:9.5px;
-
-        line-height:1.4;
-    }
-
-    .announcement-arrow{
-        width:22px;
-        height:22px;
-
-        border-radius:6px;
-
-        font-size:12px;
-    }
-
-}
-
-
-/* =========================================================
-   SMALL PHONES
-========================================================= */
-
-@media(max-width:380px){
-
-    .announcement-card{
-        grid-template-columns:1fr auto;
-
-        gap:6px;
-
-        padding:10px 11px;
-    }
-
-    .announcement-date{
-        grid-column:1 / -1;
-
-        font-size:8px;
-    }
-
-    .announcement-content{
-        grid-column:1;
-    }
-
-    .announcement-card h2{
-        font-size:11.5px;
-    }
-
-    .announcement-card p{
-        font-size:9px;
-    }
-
-    .announcement-arrow{
-        grid-column:2;
-        grid-row:2;
-
-        width:21px;
-        height:21px;
-    }
-
 }
