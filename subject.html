@@ -1,40 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="TU Sathi - Notes, syllabus and final board papers for students."
-    >
-
-    <meta
-        name="theme-color"
-        content="#1B4332"
-    >
-
-    <title data-page-title>
-        TU Sathi
-    </title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TU Sathi - Chapters, Notes, Syllabus, Old Questions and Final Board Papers for Tribhuvan University students.">
+    <meta name="theme-color" content="#1B4332">
+    <title data-page-title>Subject Detail | TU Sathi</title>
 
     <!-- Prevent dark-mode flash -->
     <script>
         (function () {
-            if (
-                localStorage.getItem("studyhub-theme") === "dark"
-            ) {
+            if (localStorage.getItem("studyhub-theme") === "dark") {
                 document.documentElement.classList.add("dark");
             }
         })();
     </script>
-
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/reset.css">
@@ -46,251 +26,147 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/darkmode.css">
     <link rel="stylesheet" href="css/responsive.css">
-
 </head>
 
-
 <body data-page="subject">
-
 
     <!-- Navbar -->
     <header data-header></header>
 
-
     <main class="container">
 
-
         <!-- Breadcrumb -->
-        <nav
-            class="breadcrumb"
-            data-breadcrumb
-            aria-label="Breadcrumb"
-        >
+        <nav class="breadcrumb" data-breadcrumb aria-label="Breadcrumb">
             Loading...
         </nav>
 
-
         <!-- Subject Header -->
         <section class="course-banner panel">
-
-            <div class="course-info">
-
-
-                
-
-
-                <!-- Subject Information -->
-                <div>
-
-                    <h1 data-subject-name>
-                        Loading Subject...
-                    </h1>
-
-
-                    <p>
-
-                        <b>
-
-                            <span data-course-name>
-                                Course
-                            </span>
-
-                            &nbsp;•&nbsp;
-
-                            <span data-period-name>
-                                Semester
-                            </span>
-
-                        </b>
-
-
-                        <br>
-
-
-                        <span data-subject-description>
-                            Loading subject information...
-                        </span>
-
-                    </p>
-
+            <div class="subject-header-row">
+                <div class="course-info">
+                    <div class="icon" data-subject-icon>📘</div>
+                    <div>
+                        <div class="subject-meta-badges">
+                            <span class="meta-badge" data-course-name>Course</span>
+                            <span class="meta-badge subtle" data-period-name>Semester</span>
+                            <span class="meta-badge code" data-subject-code hidden></span>
+                        </div>
+                        <h1 data-subject-name>Loading Subject...</h1>
+                        <p data-subject-description>Loading subject information...</p>
+                    </div>
                 </div>
 
+                <div class="subject-header-actions">
+                    <a href="contribute.html" class="contribute-cta-btn" data-contribute-btn>
+                        ＋ Contribute Notes (PDF)
+                    </a>
+                </div>
             </div>
-
         </section>
-
 
         <!-- Resource Tabs -->
-        <div
-            class="tabs"
-            role="tablist"
-            aria-label="Subject resources"
-        >
-
-
-            <button
-                type="button"
-                class="active"
-                data-tab="notes"
-                role="tab"
-                aria-selected="true"
-            >
-                 &nbsp; Notes
+        <div class="tabs" role="tablist" aria-label="Subject resources">
+            <button type="button" data-tab="chapters" role="tab" aria-selected="false">
+                📑 &nbsp; Chapters
             </button>
-
-
-            <button
-                type="button"
-                data-tab="syllabus"
-                role="tab"
-                aria-selected="false"
-            >
-                 &nbsp; Syllabus
+            <button type="button" data-tab="notes" role="tab" aria-selected="false">
+                📝 &nbsp; Notes (PDF)
             </button>
-
-
-            <button
-                type="button"
-                data-tab="papers"
-                role="tab"
-                aria-selected="false"
-            >
-                 &nbsp; Final Board Papers
+            <button type="button" data-tab="syllabus" role="tab" aria-selected="false">
+                📋 &nbsp; Syllabus
             </button>
-
-
+            <button type="button" data-tab="old_questions" role="tab" aria-selected="false">
+                ❓ &nbsp; Old Questions
+            </button>
+            <button type="button" data-tab="papers" role="tab" aria-selected="false">
+                📄 &nbsp; Board Papers
+            </button>
         </div>
 
-
-        <!-- Resource / PDF Viewer -->
-        <section class="viewer-grid">
-
-
-            <!-- Resource List -->
-            <aside class="note-list panel">
-
-                <h3 data-list-title>
-                    Notes
-                </h3>
-
-
-                <div data-resource-list>
-
-                    <!-- Resources rendered by subject.js -->
-
+        <!-- =======================================================
+             CHAPTERS VIEW (Sidebar + Chapter Content Beside It)
+             ======================================================= -->
+        <section class="chapters-grid" data-chapters-view hidden>
+            <aside class="chapter-sidebar panel">
+                <div class="sidebar-head">
+                    <h3>Chapters</h3>
+                    <span class="count-pill" data-chapter-count>0</span>
                 </div>
-
-
-                <div class="view-only">
-
-                    ⓘ &nbsp; This is a view only document.
-
-                    <br>
-
-                    &nbsp;&nbsp;&nbsp;&nbsp;
-                    Downloading is not allowed.
-
+                <div class="chapter-list" data-chapter-list>
+                    <!-- Chapters rendered dynamically -->
                 </div>
-
             </aside>
 
-
-            <!-- PDF Viewer -->
-            <section class="pdf-frame panel">
-
-                <h3 data-viewer-title>
-                    Select a document
-                </h3>
-
-
-                <iframe
-                    data-pdf-viewer
-                    title="PDF Viewer"
-                    loading="lazy"
-                ></iframe>
-
-
-                <!-- PDF Pagination -->
-                <div class="pager">
-
-
-                    <button
-                        type="button"
-                        data-first-page
-                        aria-label="First page"
-                    >
-                        «
-                    </button>
-
-
-                    <button
-                        type="button"
-                        data-prev-page
-                        aria-label="Previous page"
-                    >
-                        ‹
-                    </button>
-
-
-                    <span data-current-page>
-                        1
-                    </span>
-
-
-                    <span aria-hidden="true">
-                        /
-                    </span>
-
-
-                    <span data-total-pages>
-                        1
-                    </span>
-
-
-                    <button
-                        type="button"
-                        data-next-page
-                        aria-label="Next page"
-                    >
-                        ›
-                    </button>
-
-
-                    <button
-                        type="button"
-                        data-last-page
-                        aria-label="Last page"
-                    >
-                        »
-                    </button>
-
-
+            <article class="chapter-content-panel panel" data-chapter-content-panel>
+                <div class="chapter-content-empty">
+                    Select a chapter from the sidebar to read its notes.
                 </div>
-
-            </section>
-
-
+            </article>
         </section>
 
+        <!-- =======================================================
+             PDF VIEWER VIEW (Clean PDF Only — No Website Inside!)
+             ======================================================= -->
+        <section class="viewer-grid" data-pdf-view>
+            <aside class="note-list panel">
+                <div class="sidebar-head">
+                    <h3 data-list-title>Notes</h3>
+                    <span class="count-pill" data-resource-count>0</span>
+                </div>
+
+                <div data-resource-list>
+                    <!-- Resources rendered dynamically -->
+                </div>
+
+                <div class="sidebar-contribute-box">
+                    <p>Have notes or papers for this subject?</p>
+                    <a href="contribute.html" class="contribute-sidebar-link" data-contribute-sidebar-btn>
+                        Upload PDF Notes →
+                    </a>
+                </div>
+            </aside>
+
+            <section class="pdf-frame panel">
+                <div class="pdf-frame-header">
+                    <h3 data-viewer-title>Select a document</h3>
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="pdf-open-btn"
+                        data-open-fullscreen
+                        hidden
+                    >
+                        ↗ Open PDF
+                    </a>
+                </div>
+
+                <div class="pdf-embed-wrap" data-pdf-wrap>
+                    <iframe
+                        data-pdf-viewer
+                        title="PDF Document"
+                        loading="lazy"
+                    ></iframe>
+                    <div class="pdf-empty-state" data-pdf-empty hidden>
+                        <div class="pdf-empty-icon">📄</div>
+                        <h4 data-pdf-empty-title>No PDF selected</h4>
+                        <p data-pdf-empty-desc>Choose a document from the left sidebar or contribute a PDF for your classmates.</p>
+                        <a href="contribute.html" class="contribute-cta-btn" data-contribute-empty-btn>
+                            ＋ Contribute PDF Notes
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </section>
 
     </main>
-
 
     <!-- Footer -->
     <footer data-footer></footer>
 
-
-    <!-- JavaScript -->
-    <script
-        type="module"
-        src="js/app.js"
-    ></script>
-
-    <script
-        type="module"
-        src="js/subject.js"
-    ></script>
-
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/subject.js"></script>
 
 </body>
 </html>

@@ -3,8 +3,20 @@
 // MONGODB API + LOCAL STORAGE FALLBACK
 // ======================================================
 
-const HOME_COURSES_API_URL =
-    "https://backend-8imn.onrender.com/api/courses";
+const HOME_API_BASE = (() => {
+    const h = window.location.hostname;
+    const p = window.location.port;
+    if (h === "localhost" || h === "127.0.0.1") {
+        return p === "5000" ? "/api" : "http://localhost:5000/api";
+    }
+    return "https://backend-8imn.onrender.com/api";
+})();
+
+const HOME_COURSES_API_URL = `${HOME_API_BASE}/courses`;
+
+function makeCourseSlug(val) {
+    return String(val || "").trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
 
 const HOME_COURSES_CACHE_KEY =
     "tu-sathi-home-courses-cache";
@@ -165,7 +177,7 @@ function renderHomeCourses(courses) {
     courseTarget.innerHTML =
         featuredCourses
             .map(course => {
-                const courseId = course._id || course.id || course.name;
+                const courseId = course.slug || makeCourseSlug(course.name) || course._id || course.id;
 
                 let periodText = "Academic Program";
                 if (course.structureType === "semester") {
@@ -509,7 +521,7 @@ async function loadHomeNotice() {
 
     try {
         const response = await fetch(
-            "https://backend-8imn.onrender.com/api/notices",
+            `${HOME_API_BASE}/notices`,
             {
                 method: "GET",
                 cache: "no-store"

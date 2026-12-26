@@ -1,4 +1,157 @@
 /* =========================================================
+   OFFICIAL TU BANNER & FILTERS
+========================================================= */
+.tu-official-banner{
+    margin-top:20px;
+    padding:22px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    background:linear-gradient(135deg,#1B4332 0%,#2d6a4f 100%);
+    color:#fff;
+    border:none;
+}
+.tu-official-pill{
+    display:inline-block;
+    background:rgba(255,255,255,.16);
+    padding:3px 10px;
+    border-radius:99px;
+    font-size:11.5px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+.tu-official-banner h2{
+    margin:0 0 6px;
+    font-size:20px;
+    color:#fff;
+}
+.tu-official-banner p{
+    margin:0;
+    max-width:650px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:#d8f3dc;
+}
+.tu-official-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+.tu-official-links a{
+    padding:8px 13px;
+    border-radius:8px;
+    background:rgba(255,255,255,.14);
+    color:#fff;
+    text-decoration:none;
+    font-size:12.5px;
+    font-weight:600;
+    border:1px solid rgba(255,255,255,.22);
+    transition:background .15s ease;
+}
+.tu-official-links a:hover{
+    background:rgba(255,255,255,.26);
+}
+
+.news-filters{
+    margin-top:16px;
+    padding:16px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.news-filter-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.filter-label{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--muted);
+    min-width:56px;
+}
+.filter-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    flex:1;
+}
+.filter-pill{
+    padding:6px 12px;
+    border-radius:99px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .15s ease;
+}
+.filter-pill:hover{
+    border-color:#1B4332;
+}
+.filter-pill.active{
+    background:#1B4332;
+    color:#fff;
+    border-color:#1B4332;
+}
+.news-search-input{
+    padding:7px 12px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    font-size:13px;
+    min-width:200px;
+}
+.notice-badges{
+    display:flex;
+    gap:6px;
+    margin-bottom:5px;
+    flex-wrap:wrap;
+}
+.notice-badge{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:5px;
+    font-size:10.5px;
+    font-weight:700;
+}
+.notice-badge.faculty{
+    background:#e3eee8;
+    color:#1B4332;
+}
+.notice-badge.category{
+    background:#eff6ff;
+    color:#1d4ed8;
+}
+body.dark .filter-pill{
+    background:#25231F;
+    border-color:#35322E;
+    color:#F4F1EB;
+}
+body.dark .filter-pill.active{
+    background:#1B6B4A;
+    border-color:#1B6B4A;
+}
+body.dark .news-search-input{
+    background:#25231F;
+    border-color:#35322E;
+    color:#F4F1EB;
+}
+body.dark .notice-badge.faculty{
+    background:#1e352b;
+    color:#a8d5ba;
+}
+body.dark .notice-badge.category{
+    background:#1e293b;
+    color:#93c5fd;
+}
+
+/* =========================================================
    ANNOUNCEMENTS
 ========================================================= */
 

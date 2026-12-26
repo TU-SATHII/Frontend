@@ -818,7 +818,9 @@ function setupSubscribe() {
 
                 const response =
                     await fetch(
-                        "https://backend-8imn.onrender.com/api/subscribers",
+                        (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+                            ? (window.location.port === "5000" ? "/api/subscribers" : "http://localhost:5000/api/subscribers")
+                            : "https://backend-8imn.onrender.com/api/subscribers",
                         {
                             method: "POST",
 

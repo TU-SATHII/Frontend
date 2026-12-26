@@ -1,1653 +1,580 @@
 // ============================================================
-// TU SATHI - SUBJECT PAGE
-// MongoDB / Node.js API + Browser Cache
+// TU SATHI - SUBJECT DETAIL PAGE
+// Supports:
+//  - Slug URLs: subject.html?course=bsc-csit&slug=data-structures-and-algorithms
+//  - Legacy ID URLs: subject.html?course=<id>&semester=<n>&subject=<id>
+//  - Chapters Sidebar + Content View
+//  - Clean PDF Viewer (NO full website / navbar inside iframe!)
+//  - Notes, Syllabus, Old Questions, Final Board Papers tabs
+//  - Contribute Notes (PDF) pre-filled CTA
 // ============================================================
 
+import {
+    getApiConfig,
+    slugify,
+    buildCleanPdfEmbedUrl,
+    buildDirectPdfUrl
+} from "./config.js";
+
+const { API_BASE, FILE_BASE } = getApiConfig();
+
+const state = {
+    course: null,
+    subject: null,
+    courseParam: "",
+    semesterParam: "",
+    subjectParam: "",
+    slugParam: "",
+    activeTab: "chapters",
+    chapters: [],
+    activeChapterId: null
+};
+
 // ============================================================
-// API CONFIG
+// INIT
 // ============================================================
+async function initSubjectPage() {
+    const params = new URLSearchParams(window.location.search);
+    state.courseParam = params.get("course") || "";
+    state.semesterParam = params.get("semester") || params.get("level") || "";
+    state.subjectParam = params.get("subject") || "";
+    state.slugParam = params.get("slug") || "";
+    const requestedTab = params.get("tab") || "";
+    const requestedChapter = params.get("chapter") || "";
 
-// DEPLOYED BACKEND
-const API_BASE = "https://backend-8imn.onrender.com/api";
-const FILE_BASE = "https://backend-8imn.onrender.com";
-
-// ============================================================
-// IMPORTANT
-// ============================================================
-// Production मा website host गर्दा माथिका दुई URL लाई
-// आफ्नो deployed backend URL ले replace गर्नुहोस्.
-//
-// Example:
-// const API_BASE = "https://your-backend.onrender.com/api";
-// const FILE_BASE = "https://your-backend.onrender.com";
-
-
-// ============================================================
-// LOAD SUBJECT PAGE
-// ============================================================
-
-async function loadSubjectPage() {
-
-    const params = new URLSearchParams(
-        window.location.search
-    );
-
-    const courseId = params.get("course");
-    const semester = params.get("semester");
-    const subjectId = params.get("subject");
-    const tab = params.get("tab") || "notes";
-
-    console.log("=================================");
-    console.log("TU SATHI SUBJECT PAGE");
-    console.log("Course ID:", courseId);
-    console.log("Semester:", semester);
-    console.log("Subject ID:", subjectId);
-    console.log("Tab:", tab);
-    console.log("=================================");
-
-    // ========================================================
-    // URL CHECK
-    // ========================================================
-
-    if (!courseId || !semester || !subjectId) {
-
-        console.error(
-            "Course, semester or subject missing."
-        );
-
-        showEmptyState(
-            "Invalid subject URL."
-        );
-
+    if (!state.slugParam && !state.subjectParam) {
+        showGlobalError("Invalid subject URL. Please select a subject from a course page.");
         return;
     }
 
-    // ========================================================
-    // UPDATE TABS
-    // ========================================================
+    await loadSubjectAndCourse();
 
-    updateTabs(
-        courseId,
-        semester,
-        subjectId,
-        tab
-    );
-
-    // ========================================================
-    // INITIAL LOADING
-    // ========================================================
-
-    setInitialLoading();
-
-    // ========================================================
-    // LOAD DATA
-    // ========================================================
-
-    await loadSubjectData(
-        courseId,
-        semester,
-        subjectId,
-        tab
-    );
-}
-
-
-// ============================================================
-// INITIAL LOADING
-// ============================================================
-
-function setInitialLoading() {
-
-    const subjectName =
-        document.querySelector(
-            "[data-subject-name]"
-        );
-
-    const courseName =
-        document.querySelector(
-            "[data-course-name]"
-        );
-
-    const periodName =
-        document.querySelector(
-            "[data-period-name]"
-        );
-
-    const description =
-        document.querySelector(
-            "[data-subject-description]"
-        );
-
-    if (subjectName) {
-
-        subjectName.textContent =
-            "Loading Subject...";
-
+    if (!state.subject) {
+        showGlobalError("Subject not found. It may have been moved or removed.");
+        return;
     }
 
-    if (courseName) {
-
-        courseName.textContent =
-            "Loading...";
-
-    }
-
-    if (periodName) {
-
-        periodName.textContent =
-            "Loading...";
-
-    }
-
-    if (description) {
-
-        description.textContent =
-            "Loading subject information...";
-
-    }
-}
-
-
-// ============================================================
-// UPDATE TABS
-// ============================================================
-
-function updateTabs(
-    courseId,
-    semester,
-    subjectId,
-    activeTab
-) {
-
-    document
-        .querySelectorAll("[data-tab]")
-        .forEach(button => {
-
-            const tab =
-                button.dataset.tab;
-
-            button.classList.toggle(
-                "active",
-                tab === activeTab
-            );
-
-            button.setAttribute(
-                "aria-selected",
-                tab === activeTab
-                    ? "true"
-                    : "false"
-            );
-
-            button.onclick = function () {
-
-                const url =
-                    `subject.html?course=${encodeURIComponent(courseId)}` +
-                    `&semester=${encodeURIComponent(semester)}` +
-                    `&subject=${encodeURIComponent(subjectId)}` +
-                    `&tab=${encodeURIComponent(tab)}`;
-
-                window.location.href = url;
-            };
-
-        });
-}
-
-
-// ============================================================
-// LOAD SUBJECT DATA
-// ============================================================
-
-async function loadSubjectData(
-    courseId,
-    semester,
-    subjectId,
-    tab
-) {
-
-    let course = null;
-    let subject = null;
-
-    // ========================================================
-    // CACHE KEYS
-    // ========================================================
-
-    const courseCacheKey =
-        `tu_sathi_course_${courseId}`;
-
-    const subjectCacheKey =
-        `tu_sathi_subject_${subjectId}`;
-
-    // ========================================================
-    // LOAD COURSE FROM API
-    // ========================================================
-
-    try {
-
-        const courseURL =
-            `${API_BASE}/courses`;
-
-        console.log(
-            "COURSE API:",
-            courseURL
-        );
-
-        const response =
-            await fetch(
-                courseURL,
-                {
-                    cache: "no-store"
-                }
-            );
-
-        if (!response.ok) {
-
-            throw new Error(
-                `Courses API returned ${response.status}`
-            );
-
-        }
-
-        const data =
-            await response.json();
-
-        console.log(
-            "COURSES RESPONSE:",
-            data
-        );
-
-        const courses =
-            extractArray(
-                data,
-                ["courses"]
-            );
-
-        course =
-            courses.find(item => {
-
-                const id =
-                    String(
-                        item._id ||
-                        item.id ||
-                        ""
-                    );
-
-                return (
-                    id ===
-                    String(courseId)
-                );
-
-            });
-
-        console.log(
-            "MATCHED COURSE:",
-            course
-        );
-
-        // ====================================================
-        // SAVE COURSE TO BROWSER CACHE
-        // ====================================================
-
-        if (course) {
-
-            saveCache(
-                courseCacheKey,
-                course
-            );
-
-        }
-
-    } catch (error) {
-
-        console.error(
-            "COURSE API ERROR:",
-            error
-        );
-
-        // ====================================================
-        // LOAD COURSE FROM CACHE
-        // ====================================================
-
-        course =
-            getCache(
-                courseCacheKey
-            );
-
-        if (course) {
-
-            console.log(
-                "Course loaded from browser cache."
-            );
-
-        }
-
-    }
-
-
-    // ========================================================
-    // LOAD SUBJECT FROM API
-    // ========================================================
-
-    try {
-
-        const subjectURL =
-            `${API_BASE}/subjects`;
-
-        console.log(
-            "SUBJECT API:",
-            subjectURL
-        );
-
-        const response =
-            await fetch(
-                subjectURL,
-                {
-                    cache: "no-store"
-                }
-            );
-
-        if (!response.ok) {
-
-            throw new Error(
-                `Subjects API returned ${response.status}`
-            );
-
-        }
-
-        const data =
-            await response.json();
-
-        console.log(
-            "SUBJECTS RESPONSE:",
-            data
-        );
-
-        const subjects =
-            extractArray(
-                data,
-                ["subjects"]
-            );
-
-        subject =
-            subjects.find(item => {
-
-                const id =
-                    String(
-                        item._id ||
-                        item.id ||
-                        ""
-                    );
-
-                if (
-                    id !==
-                    String(subjectId)
-                ) {
-
-                    return false;
-
-                }
-
-                // ============================================
-                // COURSE ID
-                // ============================================
-
-                let itemCourseId = "";
-
-                if (
-                    item.courseId &&
-                    typeof item.courseId === "object"
-                ) {
-
-                    itemCourseId =
-                        String(
-                            item.courseId._id ||
-                            item.courseId.id ||
-                            ""
-                        );
-
-                } else {
-
-                    itemCourseId =
-                        String(
-                            item.courseId ||
-                            ""
-                        );
-
-                }
-
-                // ============================================
-                // SEMESTER
-                // ============================================
-
-                const itemSemester =
-                    Number(
-                        item.semester ??
-                        item.level ??
-                        item.period ??
-                        0
-                    );
-
-                // ============================================
-                // COURSE MATCH
-                // ============================================
-
-                const courseMatches =
-                    !itemCourseId ||
-                    itemCourseId ===
-                    String(courseId);
-
-                // ============================================
-                // SEMESTER MATCH
-                // ============================================
-
-                const semesterMatches =
-                    !itemSemester ||
-                    itemSemester ===
-                    Number(semester);
-
-                return (
-                    courseMatches &&
-                    semesterMatches
-                );
-
-            });
-
-        console.log(
-            "MATCHED SUBJECT:",
-            subject
-        );
-
-        // ====================================================
-        // SAVE SUBJECT TO CACHE
-        // ====================================================
-
-        if (subject) {
-
-            saveCache(
-                subjectCacheKey,
-                subject
-            );
-
-        }
-
-    } catch (error) {
-
-        console.error(
-            "SUBJECT API ERROR:",
-            error
-        );
-
-        // ====================================================
-        // LOAD SUBJECT FROM CACHE
-        // ====================================================
-
-        subject =
-            getCache(
-                subjectCacheKey
-            );
-
-        if (subject) {
-
-            console.log(
-                "Subject loaded from browser cache."
-            );
-
-        }
-
-    }
-
-
-    // ========================================================
-    // UPDATE SUBJECT INFORMATION
-    // ========================================================
-
-    if (subject) {
-
-        updateSubjectInformation(
-            subject,
-            course,
-            semester
-        );
-
+    // Determine initial tab (default to Chapters when chapters exist, otherwise requested tab or Notes)
+    if (["chapters", "notes", "syllabus", "old_questions", "papers"].includes(requestedTab)) {
+        state.activeTab = requestedTab;
+    } else if (state.chapters.length > 0) {
+        state.activeTab = "chapters";
     } else {
-
-        console.warn(
-            "Subject not found in API or browser cache."
-        );
-
-        showFallbackSubject(
-            course,
-            semester
-        );
-
+        state.activeTab = "syllabus";
     }
 
-
-    // ========================================================
-    // LOAD RESOURCES
-    // ========================================================
-
-    await loadResources(
-        courseId,
-        semester,
-        subjectId,
-        tab
-    );
+    updateBreadcrumb();
+    updateSubjectHeader();
+    updateContributeLinks();
+    setupTabs();
+    switchTab(state.activeTab, false, requestedChapter);
 }
 
-
 // ============================================================
-// EXTRACT ARRAY
+// LOAD SUBJECT & COURSE FROM API (supports slug OR ObjectId)
 // ============================================================
+async function loadSubjectAndCourse() {
+    const lookupKey = state.slugParam || state.subjectParam;
+    const isObjectId = /^[0-9a-fA-F]{24}$/.test(lookupKey);
 
-function extractArray(
-    data,
-    possibleKeys = []
-) {
+    // 1. Fetch subject directly via slug or ID endpoint
+    try {
+        const query = new URLSearchParams();
+        if (state.courseParam) query.set("course", state.courseParam);
+        if (state.semesterParam) query.set("level", state.semesterParam);
+        const qs = query.toString() ? `?${query.toString()}` : "";
 
-    // Direct array
-    if (Array.isArray(data)) {
+        const url = isObjectId
+            ? `${API_BASE}/subjects/${encodeURIComponent(lookupKey)}`
+            : `${API_BASE}/subjects/slug/${encodeURIComponent(lookupKey)}${qs}`;
 
-        return data;
-
-    }
-
-    // Example:
-    // { courses: [] }
-
-    for (
-        const key of possibleKeys
-    ) {
-
-        if (
-            data &&
-            Array.isArray(
-                data[key]
-            )
-        ) {
-
-            return data[key];
-
-        }
-
-    }
-
-    // Example:
-    // { data: [] }
-
-    if (
-        data &&
-        data.data
-    ) {
-
-        if (
-            Array.isArray(
-                data.data
-            )
-        ) {
-
-            return data.data;
-
-        }
-
-        for (
-            const key of possibleKeys
-        ) {
-
-            if (
-                Array.isArray(
-                    data.data[key]
-                )
-            ) {
-
-                return data.data[key];
-
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) {
+            const data = await res.json();
+            if (data.subject) {
+                state.subject = data.subject;
+                state.chapters = Array.isArray(data.subject.chapters)
+                    ? [...data.subject.chapters].sort((a, b) => (a.order || a.number || 0) - (b.order || b.number || 0))
+                    : [];
+                if (data.subject.courseId && typeof data.subject.courseId === "object") {
+                    state.course = data.subject.courseId;
+                }
             }
-
         }
-
+    } catch (err) {
+        console.warn("Direct subject lookup failed:", err.message);
     }
 
-    return [];
+    // 2. Fetch course separately if not populated
+    if (!state.course) {
+        const cid = state.subject?.courseId || state.courseParam;
+        if (cid) {
+            try {
+                const cRes = await fetch(`${API_BASE}/courses/${encodeURIComponent(cid)}`, { cache: "no-store" });
+                if (cRes.ok) {
+                    const cData = await cRes.json();
+                    if (cData.course) state.course = cData.course;
+                }
+            } catch (_) {}
+        }
+    }
+
+    // 3. Fallback: search /api/subjects list if direct lookup missed (e.g. offline/fallback)
+    if (!state.subject) {
+        try {
+            const sRes = await fetch(`${API_BASE}/subjects`, { cache: "no-store" });
+            if (sRes.ok) {
+                const sData = await sRes.json();
+                const all = sData.subjects || [];
+                const targetSlug = slugify(lookupKey);
+                state.subject = all.find(s =>
+                    String(s._id) === String(lookupKey) ||
+                    (s.slug && s.slug === targetSlug) ||
+                    slugify(s.name) === targetSlug
+                );
+                if (state.subject) {
+                    state.chapters = Array.isArray(state.subject.chapters) ? state.subject.chapters : [];
+                    if (!state.course && typeof state.subject.courseId === "object") {
+                        state.course = state.subject.courseId;
+                    }
+                }
+            }
+        } catch (_) {}
+    }
+
+    // Keep clean slug in browser address bar if available
+    if (state.subject) {
+        const sSlug = state.subject.slug || slugify(state.subject.name);
+        const cSlug = state.course?.slug || slugify(state.course?.name || state.courseParam);
+        const lvl = state.subject.level || state.semesterParam || 1;
+        state.semesterParam = String(lvl);
+        if (!state.slugParam && sSlug) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("slug", sSlug);
+            if (cSlug) url.searchParams.set("course", cSlug);
+            url.searchParams.set("semester", String(lvl));
+            url.searchParams.delete("subject");
+            window.history.replaceState({}, "", url.toString());
+        }
+    }
 }
 
-
 // ============================================================
-// UPDATE SUBJECT INFORMATION
+// HEADER, BREADCRUMB & CONTRIBUTE LINKS
 // ============================================================
+function updateSubjectHeader() {
+    const sub = state.subject;
+    const course = state.course;
 
-function updateSubjectInformation(
-    subject,
-    course,
-    semester
-) {
+    const nameEl = document.querySelector("[data-subject-name]");
+    const descEl = document.querySelector("[data-subject-description]");
+    const courseEl = document.querySelector("[data-course-name]");
+    const periodEl = document.querySelector("[data-period-name]");
+    const codeEl = document.querySelector("[data-subject-code]");
+    const iconEl = document.querySelector("[data-subject-icon]");
 
-    const subjectName =
-        document.querySelector(
-            "[data-subject-name]"
-        );
+    if (nameEl) nameEl.textContent = sub.name || "Subject";
+    if (descEl) descEl.textContent = sub.description || "Chapters, verified notes, syllabus, old questions, and board papers.";
+    if (courseEl) courseEl.textContent = course?.name || "TU Faculty";
+    if (iconEl) iconEl.textContent = course?.icon || "📘";
 
-    const subjectDescription =
-        document.querySelector(
-            "[data-subject-description]"
-        );
-
-    const courseName =
-        document.querySelector(
-            "[data-course-name]"
-        );
-
-    const periodName =
-        document.querySelector(
-            "[data-period-name]"
-        );
-
-    // ========================================================
-    // SUBJECT NAME
-    // ========================================================
-
-    if (subjectName) {
-
-        subjectName.textContent =
-            subject.name ||
-            subject.title ||
-            "Subject";
-
-    }
-
-    // ========================================================
-    // DESCRIPTION
-    // ========================================================
-
-    if (subjectDescription) {
-
-        subjectDescription.textContent =
-            subject.description ||
-            "Study resources available.";
-
-    }
-
-    // ========================================================
-    // COURSE NAME
-    // ========================================================
-
-    if (courseName) {
-
-        let name =
-            "Course";
-
-        if (course) {
-
-            name =
-                course.name ||
-                course.title ||
-                "Course";
-
-        }
-
-        if (
-            name === "Course" &&
-            subject.courseId &&
-            typeof subject.courseId === "object"
-        ) {
-
-            name =
-                subject.courseId.name ||
-                "Course";
-
-        }
-
-        courseName.textContent =
-            name;
-
-    }
-
-    // ========================================================
-    // SEMESTER / YEAR
-    // ========================================================
-
-    if (periodName) {
-
-        const structureType =
-            String(
-                course?.structureType ||
-                "semester"
-            )
-            .trim()
-            .toLowerCase();
-
-        const semesterNumber =
-            Number(semester);
-
-        if (
-            structureType === "yearly" ||
-            structureType === "year"
-        ) {
-
-            periodName.textContent =
-                `${semesterNumber}${getOrdinal(semesterNumber)} Year`;
-
+    if (codeEl) {
+        if (sub.code) {
+            codeEl.textContent = sub.code;
+            codeEl.hidden = false;
         } else {
-
-            periodName.textContent =
-                `${semesterNumber}${getOrdinal(semesterNumber)} Semester`;
-
+            codeEl.hidden = true;
         }
-
     }
 
-    // ========================================================
-    // PAGE TITLE
-    // ========================================================
+    if (periodEl) {
+        const structure = String(course?.structureType || "semester").toLowerCase();
+        const lvl = Number(sub.level || state.semesterParam || 1);
+        const label = structure === "yearly" ? "Year" : "Semester";
+        periodEl.textContent = `${lvl}${getOrdinal(lvl)} ${label}`;
+    }
 
-    document.title =
-        `${subject.name || "Subject"} | TU Sathi`;
+    document.title = `${sub.name}${course?.name ? " - " + course.name : ""} | TU Sathi`;
 }
 
+function updateBreadcrumb() {
+    const bc = document.querySelector("[data-breadcrumb]");
+    if (!bc) return;
+
+    const courseSlug = state.course?.slug || slugify(state.course?.name || "");
+    const courseName = state.course?.name || "Courses";
+    const lvl = Number(state.subject?.level || state.semesterParam || 1);
+    const structure = String(state.course?.structureType || "semester").toLowerCase();
+    const lvlLabel = `${lvl}${getOrdinal(lvl)} ${structure === "yearly" ? "Year" : "Sem"}`;
+
+    bc.innerHTML = `
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-divider">›</span>
+        <a href="course.html?course=${encodeURIComponent(courseSlug || state.course?._id || "")}">${esc(courseName)}</a>
+        <span class="breadcrumb-divider">›</span>
+        <span>${esc(lvlLabel)}</span>
+        <span class="breadcrumb-divider">›</span>
+        <strong>${esc(state.subject?.name || "Subject")}</strong>
+    `;
+}
+
+function updateContributeLinks() {
+    const params = new URLSearchParams();
+    if (state.course?._id) params.set("course", state.course._id);
+    if (state.subject?.level) params.set("period", String(state.subject.level));
+    if (state.subject?._id) params.set("subject", state.subject._id);
+    params.set("type", state.activeTab === "papers" ? "papers" : state.activeTab === "old_questions" ? "old_questions" : state.activeTab === "syllabus" ? "syllabus" : "notes");
+
+    const href = `contribute.html?${params.toString()}`;
+    document.querySelectorAll("[data-contribute-btn], [data-contribute-sidebar-btn], [data-contribute-empty-btn]").forEach(el => {
+        el.setAttribute("href", href);
+    });
+}
 
 // ============================================================
-// FALLBACK SUBJECT
+// TABS
 // ============================================================
+function setupTabs() {
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            switchTab(btn.dataset.tab, true);
+        });
+    });
+}
 
-function showFallbackSubject(
-    course,
-    semester
-) {
+function switchTab(tab, updateUrl = true, chapterParam = "") {
+    state.activeTab = tab;
 
-    const subjectName =
-        document.querySelector(
-            "[data-subject-name]"
-        );
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
 
-    const courseName =
-        document.querySelector(
-            "[data-course-name]"
-        );
-
-    const periodName =
-        document.querySelector(
-            "[data-period-name]"
-        );
-
-    const description =
-        document.querySelector(
-            "[data-subject-description]"
-        );
-
-    if (subjectName) {
-
-        subjectName.textContent =
-            "Subject";
-
+    if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", tab);
+        if (tab !== "chapters") url.searchParams.delete("chapter");
+        window.history.replaceState({}, "", url.toString());
     }
 
-    if (courseName) {
+    updateContributeLinks();
 
-        courseName.textContent =
-            course?.name ||
-            "Course";
+    const chaptersView = document.querySelector("[data-chapters-view]");
+    const pdfView = document.querySelector("[data-pdf-view]");
 
-    }
-
-    if (periodName) {
-
-        const number =
-            Number(semester);
-
-        periodName.textContent =
-            `${number}${getOrdinal(number)} Semester`;
-
-    }
-
-    if (description) {
-
-        description.textContent =
-            "Study resources available.";
-
+    if (tab === "chapters") {
+        chaptersView.hidden = false;
+        pdfView.hidden = true;
+        renderChaptersView(chapterParam);
+    } else {
+        chaptersView.hidden = true;
+        pdfView.hidden = false;
+        loadResourcesTab(tab);
     }
 }
 
-
 // ============================================================
-// LOAD RESOURCES
+// CHAPTERS SIDEBAR + CONTENT VIEW
 // ============================================================
+function renderChaptersView(preferredChapter = "") {
+    const listEl = document.querySelector("[data-chapter-list]");
+    const countEl = document.querySelector("[data-chapter-count]");
+    const contentEl = document.querySelector("[data-chapter-content-panel]");
 
-async function loadResources(
-    courseId,
-    semester,
-    subjectId,
-    tab
-) {
+    countEl.textContent = String(state.chapters.length);
 
-    const list =
-        document.querySelector(
-            "[data-resource-list]"
-        );
-
-    const title =
-        document.querySelector(
-            "[data-list-title]"
-        );
-
-    if (!list) {
-
-        console.error(
-            "data-resource-list not found."
-        );
-
+    if (!state.chapters.length) {
+        listEl.innerHTML = `<div class="sidebar-empty">No chapters added yet for this subject.</div>`;
+        contentEl.innerHTML = `
+            <div class="chapter-content-empty">
+                <div class="pdf-empty-icon">📑</div>
+                <h3>Chapters coming soon</h3>
+                <p>No chapter notes have been written yet for <strong>${esc(state.subject.name)}</strong>. Check the <strong>Notes (PDF)</strong> or <strong>Syllabus</strong> tabs, or help your peers by contributing PDF notes!</p>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+                    <button type="button" class="tab-jump-btn" id="jumpNotesBtn">View Notes (PDF)</button>
+                    <button type="button" class="tab-jump-btn secondary" id="jumpSyllabusBtn">View Syllabus</button>
+                </div>
+            </div>
+        `;
+        document.getElementById("jumpNotesBtn")?.addEventListener("click", () => switchTab("notes"));
+        document.getElementById("jumpSyllabusBtn")?.addEventListener("click", () => switchTab("syllabus"));
         return;
-
     }
 
-    // ========================================================
-    // TITLE
-    // ========================================================
+    listEl.innerHTML = state.chapters.map((ch, idx) => `
+        <button type="button" class="chapter-nav-item" data-chapter-id="${esc(ch._id || idx)}">
+            <span class="chapter-num">Ch ${esc(ch.number || idx + 1)}</span>
+            <span class="chapter-nav-meta">
+                <strong>${esc(ch.title)}</strong>
+                ${ch.pdfUrl ? `<small>📎 Includes PDF</small>` : ""}
+            </span>
+        </button>
+    `).join("");
 
-    if (title) {
+    listEl.querySelectorAll("[data-chapter-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const match = state.chapters.find((c, i) => String(c._id || i) === btn.dataset.chapterId);
+            if (match) selectChapter(match, true);
+        });
+    });
 
-        if (tab === "papers") {
+    // Pick initial chapter
+    let initial = null;
+    if (preferredChapter) {
+        const prefSlug = slugify(preferredChapter);
+        initial = state.chapters.find(c =>
+            String(c._id) === preferredChapter ||
+            String(c.number) === preferredChapter ||
+            slugify(c.title) === prefSlug ||
+            c.slug === prefSlug
+        );
+    }
+    if (!initial) initial = state.chapters[0];
+    selectChapter(initial, false);
+}
 
-            title.textContent =
-                "Final Board Papers";
+function selectChapter(chapter, updateUrl = true) {
+    const idx = state.chapters.indexOf(chapter);
+    const id = String(chapter._id || idx);
+    state.activeChapterId = id;
 
-        } else if (
-            tab === "syllabus"
-        ) {
+    document.querySelectorAll("[data-chapter-id]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.chapterId === id);
+    });
 
-            title.textContent =
-                "Syllabus";
-
-        } else {
-
-            title.textContent =
-                "Notes";
-
-        }
-
+    if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", "chapters");
+        url.searchParams.set("chapter", chapter.slug || slugify(chapter.title));
+        window.history.replaceState({}, "", url.toString());
     }
 
-    // ========================================================
-    // LOADING
-    // ========================================================
+    const contentEl = document.querySelector("[data-chapter-content-panel]");
+    const prevChapter = idx > 0 ? state.chapters[idx - 1] : null;
+    const nextChapter = idx < state.chapters.length - 1 ? state.chapters[idx + 1] : null;
 
-    list.innerHTML = `
-        <div class="loading">
-            Loading documents...
+    const rawContent = String(chapter.content || "").trim();
+    const formattedContent = rawContent
+        ? (/<[a-z][\s\S]*>/i.test(rawContent)
+            ? rawContent
+            : rawContent.split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join(""))
+        : `<p class="muted-note">Detailed written content for this chapter is being prepared.</p>`;
+
+    const pdfEmbedUrl = chapter.pdfUrl ? buildCleanPdfEmbedUrl(chapter.pdfUrl, API_BASE, FILE_BASE) : "";
+    const pdfDirectUrl = chapter.pdfUrl ? buildDirectPdfUrl(chapter.pdfUrl, FILE_BASE) : "";
+
+    contentEl.innerHTML = `
+        <div class="chapter-reader-head">
+            <span class="chapter-pill">Chapter ${esc(chapter.number || idx + 1)}</span>
+            <h2>${esc(chapter.title)}</h2>
+            ${chapter.summary ? `<p class="chapter-summary">${esc(chapter.summary)}</p>` : ""}
+        </div>
+
+        <div class="chapter-reader-body">
+            ${formattedContent}
+        </div>
+
+        ${pdfEmbedUrl ? `
+            <div class="chapter-pdf-section">
+                <div class="pdf-frame-header" style="margin-bottom:10px;">
+                    <h3>📎 Chapter PDF</h3>
+                    <a href="${esc(pdfDirectUrl)}" target="_blank" rel="noopener noreferrer" class="pdf-open-btn">↗ Open PDF</a>
+                </div>
+                <iframe src="${esc(pdfEmbedUrl)}" title="${esc(chapter.title)} PDF" class="chapter-pdf-frame"></iframe>
+            </div>
+        ` : ""}
+
+        <div class="chapter-pager">
+            ${prevChapter ? `<button type="button" class="chapter-pager-btn" id="prevChBtn">← Ch ${esc(prevChapter.number)}: ${esc(prevChapter.title)}</button>` : `<span></span>`}
+            ${nextChapter ? `<button type="button" class="chapter-pager-btn primary" id="nextChBtn">Ch ${esc(nextChapter.number)}: ${esc(nextChapter.title)} →</button>` : `<span></span>`}
         </div>
     `;
 
-    // ========================================================
-    // CACHE KEY
-    // ========================================================
+    document.getElementById("prevChBtn")?.addEventListener("click", () => {
+        selectChapter(prevChapter, true);
+        contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("nextChBtn")?.addEventListener("click", () => {
+        selectChapter(nextChapter, true);
+        contentEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
 
-    const resourceCacheKey =
-        `tu_sathi_resources_${courseId}_${semester}_${subjectId}_${tab}`;
+// ============================================================
+// RESOURCES TABS (Notes, Syllabus, Old Questions, Board Papers)
+// ============================================================
+const TAB_LABELS = {
+    notes: "Notes (PDF)",
+    syllabus: "Syllabus",
+    old_questions: "Old Questions",
+    papers: "Final Board Papers"
+};
+
+async function loadResourcesTab(tab) {
+    const listEl = document.querySelector("[data-resource-list]");
+    const listTitle = document.querySelector("[data-list-title]");
+    const countEl = document.querySelector("[data-resource-count]");
+
+    listTitle.textContent = TAB_LABELS[tab] || "Documents";
+    countEl.textContent = "…";
+    listEl.innerHTML = `<div class="sidebar-empty">Loading ${esc(TAB_LABELS[tab] || "documents")}...</div>`;
 
     try {
-
-        // ====================================================
-        // RESOURCE API
-        // ====================================================
+        const courseId = state.course?._id || state.subject?.courseId || state.courseParam;
+        const subjectId = state.subject?._id || state.slugParam;
+        const level = state.subject?.level || state.semesterParam || "";
 
         const url =
             `${API_BASE}/resources/filter` +
             `?courseId=${encodeURIComponent(courseId)}` +
-            `&semester=${encodeURIComponent(semester)}` +
             `&subjectId=${encodeURIComponent(subjectId)}` +
+            `&level=${encodeURIComponent(level)}` +
             `&type=${encodeURIComponent(tab)}`;
 
-        console.log(
-            "RESOURCE API:",
-            url
-        );
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const resources = Array.isArray(data.resources) ? data.resources : [];
 
-        const response =
-            await fetch(
-                url,
-                {
-                    cache: "no-store"
-                }
-            );
-
-        if (!response.ok) {
-
-            throw new Error(
-                `Resources API returned ${response.status}`
-            );
-
-        }
-
-        const data =
-            await response.json();
-
-        console.log(
-            "RESOURCE API RESPONSE:",
-            data
-        );
-
-        const resources =
-            extractArray(
-                data,
-                ["resources"]
-            );
-
-        console.log(
-            "RESOURCES FOUND:",
-            resources
-        );
-
-        // ====================================================
-        // SAVE RESOURCES TO CACHE (non-empty only)
-        // ====================================================
-
-        if (resources.length) {
-
-            saveCache(
-                resourceCacheKey,
-                resources
-            );
-
-        }
-
-        // ====================================================
-        // If backend returned empty (no fallback in response),
-        // try fetching scraped downloads as a last resort
-        // ====================================================
-
-        if (
-            resources.length === 0 &&
-            !data.fallback
-        ) {
-
-            const scraped = await fetchScraperFallback(
-                courseId,
-                tab
-            );
-
-            if (scraped && scraped.length) {
-
-                renderResources(
-                    scraped,
-                    list,
-                    null
-                );
-
-                return;
-
-            }
-
-        }
-
-        // ====================================================
-        // DISPLAY
-        // ====================================================
-
-        renderResources(
-            resources,
-            list,
-            resourceCacheKey
-        );
-
-    } catch (error) {
-
-        console.error(
-            "RESOURCE API ERROR:",
-            error
-        );
-
-        // ====================================================
-        // LOAD FROM CACHE
-        // ====================================================
-
-        const cachedResources =
-            getCache(
-                resourceCacheKey
-            );
-
-        if (
-            cachedResources &&
-            Array.isArray(cachedResources) &&
-            cachedResources.length
-        ) {
-
-            console.log(
-                "Resources loaded from browser cache."
-            );
-
-            renderResources(
-                cachedResources,
-                list,
-                resourceCacheKey
-            );
-
-        } else {
-
-            list.innerHTML = `
-                <div class="loading">
-                    Unable to load resources.
-                </div>
-            `;
-
-            loadViewer(
-                "",
-                "Select a document"
-            );
-
-        }
-
+        renderResourceList(resources, tab);
+    } catch (err) {
+        console.error("Resource fetch error:", err);
+        renderResourceList([], tab);
     }
 }
 
+function renderResourceList(resources, tab) {
+    const listEl = document.querySelector("[data-resource-list]");
+    const countEl = document.querySelector("[data-resource-count]");
+    countEl.textContent = String(resources.length);
 
-// ============================================================
-// RENDER RESOURCES
-// ============================================================
-
-function renderResources(
-    resources,
-    list,
-    cacheKey
-) {
-
-    // ========================================================
-    // NO RESOURCES
-    // ========================================================
-
-    if (
-        !resources ||
-        !resources.length
-    ) {
-
-        // Show "coming soon" message with contribute CTA
-        const tab = list.closest("[data-tab-panel]")?.dataset?.tabPanel || "";
-        const tabLabel = tab === "papers" ? "Final Board Papers" : tab === "syllabus" ? "Syllabus" : "Notes";
-
-        list.innerHTML = `
-            <div class="loading" style="text-align:center;padding:2rem 1rem;">
-                <div style="font-size:2rem;margin-bottom:0.5rem;">📂</div>
-                <strong>${escapeHTML(tabLabel)} not yet available</strong>
-                <p style="margin:0.5rem 0 0;color:#64748b;font-size:0.85rem;">
-                    ${tab === "notes"
-                        ? "No notes uploaded yet. Help your batch by contributing notes via the Contribute section."
-                        : tab === "papers"
-                        ? "No board papers uploaded yet. Check back later or contribute if you have them."
-                        : "Syllabus document not found in database."
-                    }
-                </p>
+    if (!resources.length) {
+        const label = TAB_LABELS[tab] || "documents";
+        listEl.innerHTML = `
+            <div class="sidebar-empty">
+                No ${esc(label.toLowerCase())} uploaded yet for this subject.
             </div>
         `;
-
-        loadViewer(
-            "",
-            "No document available."
+        showPdfEmpty(
+            `No ${label} yet`,
+            tab === "notes"
+                ? `Be the first to share PDF notes for ${state.subject?.name || "this subject"} and help your batch!`
+                : `No ${label.toLowerCase()} are available yet. If you have the PDF, you can contribute it below.`
         );
-
         return;
-
     }
 
-    // ========================================================
-    // RENDER
-    // ========================================================
+    listEl.innerHTML = resources.map((r, i) => {
+        const directUrl = buildDirectPdfUrl(r.filePath || r.path || "", FILE_BASE);
+        const embedUrl = buildCleanPdfEmbedUrl(r.filePath || r.path || "", API_BASE, FILE_BASE);
+        const subMeta = [
+            r.year ? `Year ${r.year}` : "",
+            r.contributorName ? `By ${r.contributorName}` : (r.source === "tu-official" || r.source === "TU Official" ? "TU Official" : "")
+        ].filter(Boolean).join(" • ");
 
-    list.innerHTML =
-        resources
-            .map(
-                (
-                    resource,
-                    index
-                ) => {
+        return `
+            <button
+                type="button"
+                class="note ${i === 0 ? "active" : ""}"
+                data-embed-url="${esc(embedUrl)}"
+                data-direct-url="${esc(directUrl)}"
+                data-doc-title="${esc(r.title || "Document")}"
+            >
+                <strong>${esc(r.title || "Untitled PDF")}</strong>
+                ${subMeta ? `<small>${esc(subMeta)}</small>` : ""}
+            </button>
+        `;
+    }).join("");
 
-                    const fileUrl =
-                        makeFileURL(
-                            resource.filePath ||
-                            resource.path ||
-                            resource.file ||
-                            ""
-                        );
-
-                    const resourceTitle =
-                        resource.title ||
-                        resource.name ||
-                        resource.fileName ||
-                        "Untitled Document";
-
-                    return `
-                        <a
-                            href="#"
-                            class="note ${
-                                index === 0
-                                    ? "active"
-                                    : ""
-                            }"
-                            data-file="${escapeHTML(fileUrl)}"
-                            data-title="${escapeHTML(resourceTitle)}"
-                        >
-
-                            <strong>
-                                ${escapeHTML(resourceTitle)}
-                            </strong>
-
-                            ${
-                                resource.createdAt
-                                    ? `
-                                        <small>
-                                            ${escapeHTML(
-                                                formatDate(
-                                                    resource.createdAt
-                                                )
-                                            )}
-                                        </small>
-                                    `
-                                    : ""
-                            }
-
-                        </a>
-                    `;
-
-                }
-            )
-            .join("");
-
-    // ========================================================
-    // CLICK EVENTS
-    // ========================================================
-
-    list
-        .querySelectorAll(".note")
-        .forEach(note => {
-
-            note.addEventListener(
-                "click",
-                function(event) {
-
-                    event.preventDefault();
-
-                    list
-                        .querySelectorAll(".note")
-                        .forEach(item => {
-
-                            item.classList.remove(
-                                "active"
-                            );
-
-                        });
-
-                    note.classList.add(
-                        "active"
-                    );
-
-                    loadViewer(
-                        note.dataset.file,
-                        note.dataset.title
-                    );
-
-                }
-            );
-
+    const buttons = listEl.querySelectorAll(".note");
+    buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            buttons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            displayPdf(btn.dataset.embedUrl, btn.dataset.directUrl, btn.dataset.docTitle);
         });
+    });
 
-    // ========================================================
-    // OPEN FIRST DOCUMENT
-    // ========================================================
-
-    const first =
-        resources[0];
-
-    const firstFile =
-        makeFileURL(
-            first.filePath ||
-            first.path ||
-            first.file ||
-            ""
-        );
-
-    loadViewer(
-        firstFile,
-        first.title ||
-        first.name ||
-        first.fileName ||
-        "Document"
-    );
+    // Load first PDF cleanly
+    const first = buttons[0];
+    if (first) {
+        displayPdf(first.dataset.embedUrl, first.dataset.directUrl, first.dataset.docTitle);
+    }
 }
 
+function displayPdf(embedUrl, directUrl, title) {
+    const iframe = document.querySelector("[data-pdf-viewer]");
+    const emptyEl = document.querySelector("[data-pdf-empty]");
+    const viewerTitle = document.querySelector("[data-viewer-title]");
+    const openBtn = document.querySelector("[data-open-fullscreen]");
 
-// ============================================================
-// TAB NAME
-// ============================================================
+    if (viewerTitle) viewerTitle.textContent = title || "Document";
 
-function getTabName(tab) {
-
-    if (tab === "papers") {
-
-        return "final board papers";
-
-    }
-
-    if (tab === "syllabus") {
-
-        return "syllabus";
-
-    }
-
-    return "notes";
-}
-
-
-// ============================================================
-// MAKE FILE URL
-// ============================================================
-
-function makeFileURL(filePath) {
-
-    if (!filePath) {
-
-        return "";
-
-    }
-
-    let file =
-        String(filePath).trim();
-
-    // ========================================================
-    // ALREADY FULL URL
-    // ========================================================
-
-    if (
-        file.startsWith("http://") ||
-        file.startsWith("https://")
-    ) {
-
-        return file;
-
-    }
-
-    // ========================================================
-    // REMOVE LEADING SLASH
-    // ========================================================
-
-    file =
-        file.replace(/^\/+/, "");
-
-    // ========================================================
-    // UPLOADS
-    // ========================================================
-
-    if (
-        file.startsWith("uploads/")
-    ) {
-
-        return `${FILE_BASE}/${file}`;
-
-    }
-
-    // ========================================================
-    // BACKEND/UPLOADS
-    // ========================================================
-
-    if (
-        file.startsWith("Backend/uploads/")
-    ) {
-
-        file =
-            file.replace(
-                /^Backend\/+/,
-                ""
-            );
-
-        return `${FILE_BASE}/${file}`;
-
-    }
-
-    // ========================================================
-    // FALLBACK
-    // ========================================================
-
-    return `${FILE_BASE}/${file}`;
-}
-
-
-// ============================================================
-// PDF VIEWER
-// ============================================================
-
-function loadViewer(
-    file,
-    title
-) {
-
-    const iframe =
-        document.querySelector(
-            "[data-pdf-viewer]"
-        );
-
-    const viewerTitle =
-        document.querySelector(
-            "[data-viewer-title]"
-        );
-
-    if (viewerTitle) {
-
-        viewerTitle.textContent =
-            title ||
-            "Select a document";
-
-    }
-
-    if (!iframe) {
-
-        console.error(
-            "PDF viewer iframe not found."
-        );
-
+    if (!embedUrl) {
+        showPdfEmpty("No PDF available", "Select another document from the sidebar.");
         return;
-
     }
 
-    if (!file) {
-
-        iframe.src = "";
-
-        return;
-
+    if (emptyEl) emptyEl.hidden = true;
+    if (iframe) {
+        iframe.hidden = false;
+        // Direct raw PDF URL or backend binary PDF proxy — NEVER viewer.html!
+        iframe.src = embedUrl;
     }
-
-    // Route external PDF links through the site's viewer
-    // (portal.tu.edu.np etc. block direct iframing)
-    if (
-        file.startsWith("http://") ||
-        file.startsWith("https://")
-    ) {
-        const viewerUrl =
-            "viewer.html" +
-            "?file=" + encodeURIComponent(file) +
-            "&title=" + encodeURIComponent(title || "");
-        iframe.src = viewerUrl;
-    } else {
-        iframe.src =
-            file +
-            "#toolbar=1&navpanes=0&scrollbar=1";
+    if (openBtn && directUrl) {
+        openBtn.href = directUrl;
+        openBtn.hidden = false;
     }
 }
 
+function showPdfEmpty(title, description) {
+    const iframe = document.querySelector("[data-pdf-viewer]");
+    const emptyEl = document.querySelector("[data-pdf-empty]");
+    const emptyTitle = document.querySelector("[data-pdf-empty-title]");
+    const emptyDesc = document.querySelector("[data-pdf-empty-desc]");
+    const viewerTitle = document.querySelector("[data-viewer-title]");
+    const openBtn = document.querySelector("[data-open-fullscreen]");
 
-// ============================================================
-// EMPTY STATE
-// ============================================================
-
-function showEmptyState(
-    message
-) {
-
-    const list =
-        document.querySelector(
-            "[data-resource-list]"
-        );
-
-    if (list) {
-
-        list.innerHTML = `
-            <div class="loading">
-                ${escapeHTML(message)}
-            </div>
-        `;
-
+    if (viewerTitle) viewerTitle.textContent = title;
+    if (iframe) {
+        iframe.src = "about:blank";
+        iframe.hidden = true;
     }
-
-    loadViewer(
-        "",
-        "No document available."
-    );
+    if (openBtn) openBtn.hidden = true;
+    if (emptyTitle) emptyTitle.textContent = title;
+    if (emptyDesc) emptyDesc.textContent = description;
+    if (emptyEl) emptyEl.hidden = false;
 }
 
-
 // ============================================================
-// FORMAT DATE
+// HELPERS
 // ============================================================
-
-function formatDate(value) {
-
-    if (!value) {
-
-        return "";
-
-    }
-
-    try {
-
-        return new Date(
-            value
-        ).toLocaleDateString();
-
-    } catch (error) {
-
-        return String(value);
-
-    }
+function showGlobalError(message) {
+    const nameEl = document.querySelector("[data-subject-name]");
+    const descEl = document.querySelector("[data-subject-description]");
+    if (nameEl) nameEl.textContent = "Subject Not Found";
+    if (descEl) descEl.textContent = message;
+    showPdfEmpty("Subject Not Found", message);
 }
 
-
-// ============================================================
-// ORDINAL
-// ============================================================
-
-function getOrdinal(number) {
-
-    const n =
-        Number(number);
-
-    if (n === 1) {
-
-        return "st";
-
-    }
-
-    if (n === 2) {
-
-        return "nd";
-
-    }
-
-    if (n === 3) {
-
-        return "rd";
-
-    }
-
+function getOrdinal(n) {
+    const num = Number(n);
+    if (num % 100 >= 11 && num % 100 <= 13) return "th";
+    if (num % 10 === 1) return "st";
+    if (num % 10 === 2) return "nd";
+    if (num % 10 === 3) return "rd";
     return "th";
 }
 
-
-// ============================================================
-// ESCAPE HTML
-// ============================================================
-
-function escapeHTML(value) {
-
-    if (
-        value === null ||
-        value === undefined
-    ) {
-
-        return "";
-
-    }
-
-    return String(value)
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-        .replace(
-            /</g,
-            "&lt;"
-        )
-        .replace(
-            />/g,
-            "&gt;"
-        )
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-        .replace(
-            /'/g,
-            "&#039;"
-        );
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[ch]);
 }
 
-
-
-
-// ============================================================
-// FETCH SCRAPER FALLBACK
-// When /api/resources/filter returns 0 results even from
-// fallback service, hit /api/scraper/downloads and filter
-// by courseId keywords to show course-level PDFs.
-// ============================================================
-
-async function fetchScraperFallback(courseId, type) {
-
-    const COURSE_KEYWORDS = {
-        "6a9c5de22ed8ff337fc68994": ["csit", "bsc csit", "b.sc. csit"],
-        "6a9c5de22ed8ff337fc68995": ["bit", "bachelor in information technology"],
-        "6a9c5de22ed8ff337fc68996": ["b.sc.", "bsc"],
-        "6a9c5de22ed8ff337fc68999": ["food technology", "b.tech"]
-    };
-
-    const keywords = COURSE_KEYWORDS[courseId] || [];
-
-    // Only meaningful for syllabus and papers
-    if (type === "notes") {
-        return [];
-    }
-
-    try {
-
-        const response = await fetch(
-            `${API_BASE}/scraper/downloads`,
-            { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-            return [];
-        }
-
-        const data = await response.json();
-
-        const all = Array.isArray(data.downloads)
-            ? data.downloads
-            : (Array.isArray(data) ? data : []);
-
-        // Filter by keyword match in title
-        let matched = all.filter(d => {
-            const t = (d.title || "").toLowerCase();
-            if (keywords.length) {
-                return keywords.some(kw => t.includes(kw));
-            }
-            return true;
-        });
-
-        // Further filter category by type
-        if (type === "papers") {
-            matched = matched.filter(d =>
-                (d.category || "").toLowerCase().includes("model")
-            );
-        } else {
-            matched = matched.filter(d =>
-                (d.category || "").toLowerCase().includes("curriculum") ||
-                (d.category || "").toLowerCase().includes("syllabus")
-            );
-        }
-
-        return matched.map(d => ({
-            _id:       d.fileName || Math.random().toString(36).slice(2),
-            title:     d.title    || "TU Official Document",
-            filePath:  d.fileUrl  || "",
-            type:      type,
-            status:    "active",
-            source:    "TU Official",
-            fallback:  true,
-            createdAt: d.scrapedAt || null
-        }));
-
-    } catch (err) {
-
-        console.error("fetchScraperFallback ERROR:", err);
-        return [];
-
-    }
-}
-
-// ============================================================
-// BROWSER CACHE
-// ============================================================
-
-// Save data permanently in this browser
-function saveCache(
-    key,
-    data
-) {
-
-    try {
-
-        localStorage.setItem(
-            key,
-            JSON.stringify(data)
-        );
-
-        console.log(
-            "CACHE SAVED:",
-            key
-        );
-
-    } catch (error) {
-
-        console.error(
-            "CACHE SAVE ERROR:",
-            error
-        );
-
-    }
-}
-
-
-// ============================================================
-// GET CACHE
-// ============================================================
-
-function getCache(key) {
-
-    try {
-
-        const data =
-            localStorage.getItem(key);
-
-        if (!data) {
-
-            return null;
-
-        }
-
-        return JSON.parse(data);
-
-    } catch (error) {
-
-        console.error(
-            "CACHE READ ERROR:",
-            error
-        );
-
-        return null;
-
-    }
-}
-
-
-// ============================================================
-// START
-// ============================================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    loadSubjectPage
-);
+document.addEventListener("DOMContentLoaded", initSubjectPage);

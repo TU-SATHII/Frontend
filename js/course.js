@@ -3,7 +3,14 @@
 // MongoDB / Node.js API + LOCAL CACHE FALLBACK
 // =========================================
 
-const API_BASE = "https://backend-8imn.onrender.com/api";
+const API_BASE = (() => {
+    const h = window.location.hostname;
+    const p = window.location.port;
+    if (h === "localhost" || h === "127.0.0.1") {
+        return p === "5000" ? "/api" : "http://localhost:5000/api";
+    }
+    return "https://backend-8imn.onrender.com/api";
+})();
 
 
 // =========================================
@@ -1353,13 +1360,24 @@ function renderSubjects(
                     "";
 
 
+                const subjectSlug =
+                    subject.slug ||
+                    makeSlug(subject.name);
+
+                const courseObj =
+                    getCoursesCache().find(c => String(c._id || c.id) === String(selectedCourseId));
+
+                const courseSlug =
+                    courseObj?.slug ||
+                    makeSlug(courseObj?.name || selectedCourseId);
+
                 const subjectUrl =
                     `subject.html?course=${encodeURIComponent(
-                        selectedCourseId
+                        courseSlug
                     )}&semester=${encodeURIComponent(
                         selectedLevel
-                    )}&subject=${encodeURIComponent(
-                        subjectId
+                    )}&slug=${encodeURIComponent(
+                        subjectSlug
                     )}`;
 
 

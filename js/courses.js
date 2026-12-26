@@ -4,7 +4,18 @@
 // WITH LOCAL STORAGE FALLBACK
 // ======================================================
 
-const COURSES_API_URL = "https://backend-8imn.onrender.com/api/courses";
+const COURSES_API_URL = (() => {
+    const h = window.location.hostname;
+    const p = window.location.port;
+    if (h === "localhost" || h === "127.0.0.1") {
+        return p === "5000" ? "/api/courses" : "http://localhost:5000/api/courses";
+    }
+    return "https://backend-8imn.onrender.com/api/courses";
+})();
+
+function makeSlug(val) {
+    return String(val || "").trim().toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
 
 // Browser मा courses save गर्ने key
 const COURSES_CACHE_KEY = "tu-sathi-courses-cache";
@@ -160,7 +171,7 @@ function renderCourses(courses) {
 
         // MongoDB _id
         const courseId =
-            course._id || course.id || "";
+            course.slug || makeSlug(course.name) || course._id || course.id || "";
 
 
         // Course name

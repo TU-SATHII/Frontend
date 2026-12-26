@@ -1,4 +1,11 @@
-const API_BASE = "https://backend-8imn.onrender.com/api";
+const API_BASE = (() => {
+    const h = window.location.hostname;
+    const p = window.location.port;
+    if (h === "localhost" || h === "127.0.0.1") {
+        return p === "5000" ? "/api" : "http://localhost:5000/api";
+    }
+    return "https://backend-8imn.onrender.com/api";
+})();
 
 function makeSlug(value) {
     return String(value ?? "")
@@ -120,7 +127,7 @@ async function loadSemesterSubjects(course, courseSlug, period) {
                 <span class="icon">${subIcon}</span>
                 <h3>${subName}</h3>
                 ${subCode ? `<p class="subject-code">${subCode}</p>` : ""}
-                <a class="resource-link" href="subject.html?course=${encodeURIComponent(courseParam)}&semester=${encodeURIComponent(period)}&subject=${encodeURIComponent(subSlug)}">
+                <a class="resource-link" href="subject.html?course=${encodeURIComponent(courseSlug)}&semester=${encodeURIComponent(period)}&slug=${encodeURIComponent(subSlug)}">
                     View Subject →
                 </a>
             </article>

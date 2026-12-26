@@ -1,23 +1,18 @@
 <!doctype html>
-
 <html lang="en">
-
 <head>
-
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Official Tribhuvan University (TU) news, exam schedules, results, syllabus updates and faculty-wise announcements for BSc CSIT, BCA, BBA, BBS, BIT and more.">
+    <title>TU News & Announcements | TU Sathi</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-
-    <meta
-        name="description"
-        content="Latest TU Sathi announcements, academic updates, new resources and important notices."
-    >
-
-    <title>Announcements | TU Sathi</title>
-
+    <script>
+        (function () {
+            if (localStorage.getItem("studyhub-theme") === "dark") {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
@@ -28,88 +23,87 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/darkmode.css">
     <link rel="stylesheet" href="css/responsive.css">
-
 </head>
-
 
 <body data-page="announcements">
 
-
 <header data-header></header>
-
 
 <main class="container section">
 
-
-    <!-- =========================================
-         BREADCRUMB
-    ========================================== -->
-
-    <nav
-        class="breadcrumb"
-        aria-label="Breadcrumb"
-    >
-
-        <a href="index.html">
-            Home
-        </a>
-
-        <span aria-hidden="true">
-            ›
-        </span>
-
-        <strong>
-            Announcements
-        </strong>
-
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <strong>TU News & Announcements</strong>
     </nav>
 
-
-    <!-- =========================================
-         PAGE HEADER
-    ========================================== -->
-
     <header class="section-header">
-
-        <h1 class="section-title">
-            Announcements
-        </h1>
-
+        <h1 class="section-title">Tribhuvan University News & Notices</h1>
         <p class="section-lead">
-            Latest TU Sathi updates, new resources,
-            academic notices and important announcements.
+            Stay updated with official notices, exam schedules, results, admission updates, and syllabus changes across BSc CSIT, BCA, BBA, BBS, BIT and all TU faculties.
         </p>
-
     </header>
 
-
-    <!-- =========================================
-         DYNAMIC ANNOUNCEMENTS
-         
-         IMPORTANT:
-         Notices are loaded from:
-         
-         http://localhost:5000/api/notices
-         
-         by announcements.js
-    ========================================== -->
-
-    <section
-        class="announcement-list"
-        aria-label="TU Sathi announcements"
-    >
+    <!-- Official TU Source Banner -->
+    <section class="tu-official-banner panel">
+        <div>
+            <span class="tu-official-pill">🏛 Official Source</span>
+            <h2>Tribhuvan University (TU) — Official Portals</h2>
+            <p>
+                Tribhuvan University is the official national platform that publishes verified academic notices, exam forms, results, and curricula. TU Sathi aggregates and organizes updates by faculty for easy student access.
+            </p>
+        </div>
+        <div class="tu-official-links">
+            <a href="https://tu.edu.np" target="_blank" rel="noopener noreferrer">tu.edu.np ↗</a>
+            <a href="https://iost.tu.edu.np/notices" target="_blank" rel="noopener noreferrer">IOST Notices ↗</a>
+            <a href="https://tuexam.edu.np" target="_blank" rel="noopener noreferrer">TU Exam ↗</a>
+            <a href="https://fomecd.edu.np" target="_blank" rel="noopener noreferrer">Management (FoM) ↗</a>
+        </div>
     </section>
 
+    <!-- Faculty & Category Filters -->
+    <section class="news-filters panel" aria-label="Filter news">
+        <div class="news-filter-row">
+            <span class="filter-label">Faculty:</span>
+            <div class="filter-pills" id="facultyFilterPills">
+                <button type="button" class="filter-pill active" data-faculty="all">All Faculties</button>
+                <button type="button" class="filter-pill" data-faculty="BSc CSIT">BSc CSIT</button>
+                <button type="button" class="filter-pill" data-faculty="BCA">BCA</button>
+                <button type="button" class="filter-pill" data-faculty="BBA">BBA</button>
+                <button type="button" class="filter-pill" data-faculty="BBS">BBS</button>
+                <button type="button" class="filter-pill" data-faculty="BIT">BIT</button>
+                <button type="button" class="filter-pill" data-faculty="BSC">BSc</button>
+                <button type="button" class="filter-pill" data-faculty="BA">BA</button>
+                <button type="button" class="filter-pill" data-faculty="BIM">BIM</button>
+                <button type="button" class="filter-pill" data-faculty="BHM">BHM</button>
+                <button type="button" class="filter-pill" data-faculty="B.Ed">B.Ed</button>
+                <button type="button" class="filter-pill" data-faculty="IOST">IOST</button>
+            </div>
+        </div>
+
+        <div class="news-filter-row">
+            <span class="filter-label">Type:</span>
+            <div class="filter-pills" id="categoryFilterPills">
+                <button type="button" class="filter-pill active" data-category="all">All</button>
+                <button type="button" class="filter-pill" data-category="Notice">Notice</button>
+                <button type="button" class="filter-pill" data-category="Exam">Exam</button>
+                <button type="button" class="filter-pill" data-category="Result">Result</button>
+                <button type="button" class="filter-pill" data-category="Admission">Admission</button>
+                <button type="button" class="filter-pill" data-category="Syllabus">Syllabus</button>
+            </div>
+            <input type="search" id="noticeSearch" class="news-search-input" placeholder="Search news...">
+        </div>
+    </section>
+
+    <!-- Announcements List -->
+    <section class="announcement-list" aria-label="TU Sathi announcements"></section>
 
 </main>
 
-
 <footer data-footer></footer>
 
-<script src="js/app.js?v=2"></script>
-<script src="js/announcements.js?v=2"></script>
-
+<script src="js/app.js?v=3"></script>
+<script src="js/announcements.js?v=3"></script>
 
 </body>
-
 </html>

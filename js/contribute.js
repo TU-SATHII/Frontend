@@ -3,7 +3,14 @@
 // MongoDB / Node.js API VERSION
 // ============================================================
 
-const API_BASE = "https://backend-8imn.onrender.com/api";
+const API_BASE = (() => {
+    const h = window.location.hostname;
+    const p = window.location.port;
+    if (h === "localhost" || h === "127.0.0.1") {
+        return p === "5000" ? "/api" : "http://localhost:5000/api";
+    }
+    return "https://backend-8imn.onrender.com/api";
+})();
 
 
 // ============================================================
@@ -1876,10 +1883,46 @@ async function initializeContributionPage() {
 
     await loadContributionCourses();
 
+    // Pre-fill course, period, subject, type when coming from a Subject page
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const preCourse = params.get("course");
+        const prePeriod = params.get("period") || params.get("semester");
+        const preSubject = params.get("subject");
+        const preType = params.get("type");
 
-    // =========================================================
-    // LOAD CONTRIBUTORS
-    // =========================================================
+        const typeSelect = document.querySelector('select[name="type"]');
+        if (typeSelect && preType) {
+            typeSelect.value = preType;
+        }
+
+        if (preCourse && courseSelect) {
+            const matchOpt = Array.from(courseSelect.options).find(opt =>
+                opt.value === preCourse ||
+                (opt.dataset.courseName || "").toLowerCase() === preCourse.toLowerCase()
+            );
+            if (matchOpt) {
+                courseSelect.value = matchOpt.value;
+                const courseObj = getSelectedCourse();
+                loadPeriods(courseObj);
+
+                if (prePeriod && periodSelect) {
+                    periodSelect.value = String(prePeriod);
+                    await loadSubjects(courseObj, String(prePeriod));
+
+                    if (preSubject && subjectSelect) {
+                        const subjOpt = Array.from(subjectSelect.options).find(opt =>
+                            opt.value === preSubject ||
+                            opt.textContent.trim().toLowerCase() === preSubject.trim().toLowerCase()
+                        );
+                        if (subjOpt) subjectSelect.value = subjOpt.value;
+                    }
+                }
+            }
+        }
+    } catch (preErr) {
+        console.warn("Contribution prefill skipped:", preErr);
+    }
 
     await loadContributors();
 

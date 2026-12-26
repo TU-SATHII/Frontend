@@ -1,65 +1,107 @@
 /* =========================================================
-   ANNOUNCEMENTS.JS
-   TU Sathi
-   MongoDB API ONLY
+   ANNOUNCEMENTS.JS - TU SATHI
+   Faculty-wise & Category-wise TU News & Official Notices
    ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-    loadAnnouncements();
-});
-
+const API_BASE = (() => {
+    const h = window.location.hostname;
+    const p = window.location.port;
+    if (h === "localhost" || h === "127.0.0.1") {
+        return p === "5000" ? "/api" : "http://localhost:5000/api";
+    }
+    return "https://backend-8imn.onrender.com/api";
+})();
 
 const NOTICES_CACHE_KEY = "tu-sathi-notices-cache";
 
 const DEFAULT_FALLBACK_NOTICES = [
     {
-        title: "स्नातकाेत्तर तह २०८३ काे नयाँ विद्यार्थी भर्नाका लागि प्रवेश परीक्षा तथा अन्य भर्ना सम्बन्धी सूचना",
-        description: "Tribhuvan University official entrance examination & admission notice.",
-        link: "https://iost.tu.edu.np/notices/16379",
+        title: "BSc CSIT Entrance Examination & Admission Notice",
+        description: "Tribhuvan University Institute of Science and Technology (IOST) official admission notice.",
+        faculty: "BSc CSIT",
+        category: "Admission",
+        source: "TU IOST",
+        link: "https://iost.tu.edu.np/notices",
         date: "2026-11-20"
     },
     {
-        title: "Bachelor in Information Technology (BIT) VII Semester-2079 Exam Result",
+        title: "Bachelor in Information Technology (BIT) Semester Exam Result",
         description: "Official BIT Semester Examination Results published by IOST.",
+        faculty: "BIT",
+        category: "Result",
+        source: "TU IOST",
         link: "https://iost.tu.edu.np/notices/16359",
         date: "2026-11-18"
     },
     {
-        title: "Master in Data Science IV Semester-2081 Exam Schedule",
-        description: "Semester exam schedule published by Office of the Dean.",
-        link: "https://iost.tu.edu.np/notices/16314",
+        title: "BCA & BSc CSIT Examination Form Notice",
+        description: "Latest examination form deadline and schedule published by Tribhuvan University.",
+        faculty: "BCA",
+        category: "Exam",
+        source: "Tribhuvan University",
+        link: "https://tuexam.edu.np",
         date: "2026-11-15"
     },
     {
-        title: "B.Tech.(Food Technology) II Semester-2082 Exam Center Notice",
-        description: "Examination centers allocated for B.Tech Food Technology students.",
-        link: "https://iost.tu.edu.np/notices/16313",
+        title: "BBA & BBS Yearly/Semester Examination Updates",
+        description: "Official news and schedules from TU Faculty of Management (FoM).",
+        faculty: "BBA",
+        category: "Notice",
+        source: "TU FoM",
+        link: "https://fomecd.edu.np",
         date: "2026-11-12"
     }
 ];
 
-async function loadAnnouncements() {
+let allNotices = [];
+let selectedFaculty = "all";
+let selectedCategory = "all";
+let searchQuery = "";
 
-    const container = document.querySelector(".announcement-list");
+document.addEventListener("DOMContentLoaded", () => {
+    setupFilters();
+    loadAnnouncements();
+});
 
-    if (!container) {
-        console.error("Announcement container not found.");
-        return;
+function setupFilters() {
+    document.querySelectorAll("#facultyFilterPills .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#facultyFilterPills .filter-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedFaculty = btn.dataset.faculty || "all";
+            renderFiltered();
+        });
+    });
+
+    document.querySelectorAll("#categoryFilterPills .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#categoryFilterPills .filter-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedCategory = btn.dataset.category || "all";
+            renderFiltered();
+        });
+    });
+
+    const searchInput = document.getElementById("noticeSearch");
+    if (searchInput) {
+        searchInput.addEventListener("input", e => {
+            searchQuery = (e.target.value || "").trim().toLowerCase();
+            renderFiltered();
+        });
     }
+}
+
+async function loadAnnouncements() {
+    const container = document.querySelector(".announcement-list");
+    if (!container) return;
+
+    container.innerHTML = `<div class="empty-state"><p>Loading official TU notices...</p></div>`;
 
     let notices = [];
-
     try {
-        const response = await fetch(
-            "https://backend-8imn.onrender.com/api/notices",
-            {
-                method: "GET",
-                cache: "no-store"
-            }
-        );
-
-        if (response.ok) {
-            const data = await response.json();
+        const res = await fetch(`${API_BASE}/notices`, { method: "GET", cache: "no-store" });
+        if (res.ok) {
+            const data = await res.json();
             if (data.success && Array.isArray(data.notices) && data.notices.length > 0) {
                 notices = data.notices;
                 try {
@@ -68,62 +110,86 @@ async function loadAnnouncements() {
             }
         }
     } catch (error) {
-        console.warn("Notice API load warning, reading from cache fallback:", error.message);
+        console.warn("Notice API unavailable, using cache fallback:", error.message);
     }
 
-    // Fallback to cache if network fetch did not return notices
-    if (notices.length === 0) {
+    if (!notices.length) {
         try {
-            const cached = localStorage.getItem(NOTICES_CACHE_KEY);
-            if (cached) {
-                const parsed = JSON.parse(cached);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    notices = parsed;
-                }
-            }
+            const cached = JSON.parse(localStorage.getItem(NOTICES_CACHE_KEY) || "[]");
+            if (Array.isArray(cached) && cached.length) notices = cached;
         } catch (_) {}
     }
 
-    // Ultimate fallback if cache is empty
-    if (notices.length === 0) {
-        notices = DEFAULT_FALLBACK_NOTICES;
-    }
+    if (!notices.length) notices = DEFAULT_FALLBACK_NOTICES;
 
-    renderAnnouncementsList(container, notices);
+    allNotices = notices.sort((a, b) =>
+        new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0)
+    );
+
+    renderFiltered();
 }
 
-function renderAnnouncementsList(container, notices) {
-    container.replaceChildren();
+function inferFaculty(notice) {
+    if (notice.faculty && notice.faculty !== "All") return notice.faculty;
+    const text = `${notice.title || ""} ${notice.description || ""}`.toLowerCase();
+    if (text.includes("csit")) return "BSc CSIT";
+    if (text.includes("bca")) return "BCA";
+    if (text.includes("bba")) return "BBA";
+    if (text.includes("bbs")) return "BBS";
+    if (text.includes("bit")) return "BIT";
+    if (text.includes("bhm")) return "BHM";
+    if (text.includes("bim")) return "BIM";
+    if (text.includes("b.ed") || text.includes("bed")) return "B.Ed";
+    if (text.includes("iost") || text.includes("b.sc") || text.includes("bsc")) return "IOST";
+    return "All TU";
+}
 
-    /* =================================================
-       NO NOTICES
-    ================================================= */
-    if (!notices || notices.length === 0) {
+function inferCategory(notice) {
+    if (notice.category && notice.category !== "Notice") return notice.category;
+    const text = `${notice.title || ""} ${notice.description || ""}`.toLowerCase();
+    if (text.includes("result")) return "Result";
+    if (text.includes("exam") || text.includes("schedule") || text.includes("center") || text.includes("centre")) return "Exam";
+    if (text.includes("admission") || text.includes("entrance") || text.includes("भर्ना")) return "Admission";
+    if (text.includes("syllabus") || text.includes("curriculum")) return "Syllabus";
+    return notice.category || "Notice";
+}
+
+function renderFiltered() {
+    const container = document.querySelector(".announcement-list");
+    if (!container) return;
+
+    const filtered = allNotices.filter(n => {
+        const fac = inferFaculty(n);
+        const cat = inferCategory(n);
+
+        if (selectedFaculty !== "all" && fac.toLowerCase() !== selectedFaculty.toLowerCase()) {
+            return false;
+        }
+        if (selectedCategory !== "all" && cat.toLowerCase() !== selectedCategory.toLowerCase()) {
+            return false;
+        }
+        if (searchQuery) {
+            const hay = `${n.title || ""} ${n.description || ""} ${fac} ${cat}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+    });
+
+    if (!filtered.length) {
         container.innerHTML = `
-            <div class="empty-state">
-                <h3>No announcements yet.</h3>
-                <p>New TU Sathi notices will appear here.</p>
+            <div class="empty-state panel" style="padding:36px; text-align:center;">
+                <h3>No matching notices found</h3>
+                <p>Try selecting "All Faculties" or clearing your search filter.</p>
             </div>
         `;
         return;
     }
 
-    /* =================================================
-       SORT NEWEST FIRST
-    ================================================= */
-    notices.sort((a, b) => {
-        return (
-            new Date(b.createdAt || b.date || 0) -
-            new Date(a.createdAt || a.date || 0)
-        );
-    });
-
     const fragment = document.createDocumentFragment();
 
-    notices.forEach(notice => {
+    filtered.forEach(notice => {
         const article = document.createElement("article");
         article.className = "panel announcement-card";
-        article.setAttribute("data-announcement", "");
         article.setAttribute("tabindex", "0");
         article.setAttribute("role", "button");
 
@@ -131,10 +197,11 @@ function renderAnnouncementsList(container, notices) {
         const description = notice.description || "";
         const link = notice.link || "";
         const date = notice.date || notice.createdAt || "";
+        const faculty = inferFaculty(notice);
+        const category = inferCategory(notice);
 
         const parsedDate = new Date(date);
         let dateLabel = date;
-
         if (!Number.isNaN(parsedDate.getTime())) {
             dateLabel = parsedDate.toLocaleDateString("en-US", {
                 day: "2-digit",
@@ -143,38 +210,33 @@ function renderAnnouncementsList(container, notices) {
             }).toUpperCase();
         }
 
-        article.setAttribute("aria-label", `Open ${title}`);
-        article.dataset.link = link;
-
         article.innerHTML = `
-            <time class="announcement-date" datetime="${escapeAnnouncement(date)}">
-                ${escapeAnnouncement(dateLabel)}
-            </time>
+            <time class="announcement-date" datetime="${esc(date)}">${esc(dateLabel)}</time>
             <div class="announcement-content">
-                <h2>${escapeAnnouncement(title)}</h2>
-                <p>${escapeAnnouncement(description)}</p>
+                <div class="notice-badges">
+                    <span class="notice-badge faculty">${esc(faculty)}</span>
+                    <span class="notice-badge category">${esc(category)}</span>
+                </div>
+                <h2>${esc(title)}</h2>
+                <p>${esc(description)}</p>
             </div>
             <span class="announcement-arrow" aria-hidden="true">→</span>
         `;
 
-        article.addEventListener("click", () => {
+        const openNotice = () => {
             if (!link) return;
-            if (link.endsWith(".pdf") || link.includes("/downloads/") || link.includes("/notice/")) {
+            if (/\.pdf(\?|$)/i.test(link)) {
                 window.location.href = `viewer.html?file=${encodeURIComponent(link)}&title=${encodeURIComponent(title)}`;
             } else {
                 window.open(link, "_blank", "noopener,noreferrer");
             }
-        });
+        };
 
-        article.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                if (!link) return;
-                if (link.endsWith(".pdf") || link.includes("/downloads/") || link.includes("/notice/")) {
-                    window.location.href = `viewer.html?file=${encodeURIComponent(link)}&title=${encodeURIComponent(title)}`;
-                } else {
-                    window.open(link, "_blank", "noopener,noreferrer");
-                }
+        article.addEventListener("click", openNotice);
+        article.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openNotice();
             }
         });
 
@@ -184,22 +246,12 @@ function renderAnnouncementsList(container, notices) {
     container.replaceChildren(fragment);
 }
 
-
-/* =========================================================
-   ESCAPE HTML
-   ========================================================= */
-
-function escapeAnnouncement(value) {
-
-    return String(value ?? "").replace(
-        /[&<>"']/g,
-        character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[character]
-    );
-
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[ch]);
 }
