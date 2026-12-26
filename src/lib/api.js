@@ -45,9 +45,24 @@ export const api = {
     },
 
     async getCourse(idOrSlug) {
-        const data = await request(`/courses/${encodeURIComponent(idOrSlug)}`);
-        if (!data?.course) return null;
-        return { ...data.course, slug: data.course.slug || slugify(data.course.name) };
+        try {
+            const data = await request(`/courses/${encodeURIComponent(idOrSlug)}`);
+            if (data?.course) {
+                return { ...data.course, slug: data.course.slug || slugify(data.course.name) };
+            }
+        } catch (_) {}
+
+        // Fallback for backends that only support /courses/:id with ObjectId
+        const all = await this.getCourses();
+        const target = slugify(idOrSlug);
+        return (
+            all.find(
+                c =>
+                    String(c._id) === String(idOrSlug) ||
+                    c.slug === target ||
+                    slugify(c.name) === target
+            ) || null
+        );
     },
 
     // -----------------------------------------------------------------
@@ -80,9 +95,39 @@ export const api = {
         const endpoint = isObjectId
             ? `/subjects/${encodeURIComponent(slug)}`
             : `/subjects/slug/${encodeURIComponent(slug)}${query}`;
-        const data = await request(endpoint);
-        if (!data?.subject) return null;
-        return { ...data.subject, slug: data.subject.slug || slugify(data.subject.name) };
+
+        try {
+            const data = await request(endpoint);
+            if (data?.subject) {
+                return { ...data.subject, slug: data.subject.slug || slugify(data.subject.name) };
+            }
+        } catch (_) {}
+
+        // Fallback: fetch /api/subjects list and match by slug/name/id (works even if Render backend is not yet redeployed)
+        const all = await this.getSubjects();
+        const targetSlug = slugify(slug);
+        const courseSlug = course ? slugify(course) : "";
+
+        const matchesCourse = s => {
+            if (!courseSlug) return true;
+            const cObj = typeof s.courseId === "object" ? s.courseId : null;
+            const cId = cObj ? String(cObj._id || "") : String(s.courseId || "");
+            const cNameSlug = cObj?.name ? slugify(cObj.name) : "";
+            const cSlugVal = cObj?.slug ? slugify(cObj.slug) : "";
+            return cId === course || cNameSlug === courseSlug || cSlugVal === courseSlug;
+        };
+
+        const matchesSubject = s =>
+            String(s._id) === String(slug) ||
+            (s.slug && s.slug === targetSlug) ||
+            slugify(s.name) === targetSlug ||
+            (s.code && slugify(s.code) === targetSlug);
+
+        return (
+            all.find(s => matchesSubject(s) && matchesCourse(s)) ||
+            all.find(matchesSubject) ||
+            null
+        );
     },
 
     // -----------------------------------------------------------------
