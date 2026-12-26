@@ -16,7 +16,7 @@ export default function CourseCard({ course }) {
                     </div>
                 </div>
                 {course.description && (
-                    <p className="course-card-desc">{course.description}</p>
+                    <p className="course-card-desc">{course.description.slice(0,50)}...</p>
                 )}
             </div>
 

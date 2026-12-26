@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CourseCard from "@/components/CourseCard";
+import HeroTypingText from "@/components/HeroTypingText";
 import LatestNoticeDialog from "@/components/LatestNoticeDialog";
 import { api } from "@/lib/api";
 import { DEFAULT_COURSES, DEFAULT_NOTICES, sortCoursesByPriority } from "@/lib/config";
@@ -79,15 +80,18 @@ export default function HomePage() {
 
     return (
         <main>
+            {/* =====================================================
+                CENTERED CLEAN HERO
+               ===================================================== */}
             <section className="hero-section">
-                <div className="container hero-layout">
-                    <div className="hero-copy">
-                        <span className="eyebrow">Tribhuvan University • Student Hub</span>
-                        <h1>
-                            Your calm home for <span>TU chapters, PDFs &amp; official news.</span>
-                        </h1>
+                <div className="container">
+                    <div className="hero-center">
+                        <h1>TU Sathi — Your Study Partner</h1>
+                        <p className="hero-typing-line">
+                            Access free <HeroTypingText />
+                        </p>
                         <p className="hero-subtitle">
-                            Browse faculty-wise syllabus, chapter notes, old questions, final board papers, and verified Tribhuvan University notices — free and built for focus.
+                            Everything for Tribhuvan University faculties — BSc CSIT, BCA, BBA, BBS, BIT and more — organized in one place.
                         </p>
 
                         <form className="hero-search" onSubmit={handleSearch} role="search">
@@ -114,51 +118,6 @@ export default function HomePage() {
                             ))}
                         </div>
                     </div>
-
-                    {/* Live TU Snapshot Card */}
-                    <aside className="hero-snapshot" aria-label="Latest TU Updates">
-                        <div className="snapshot-head">
-                            <div className="snapshot-title">
-                                <span className="live-dot" aria-hidden="true" />
-                                Official TU Updates
-                            </div>
-                            <span className="snapshot-tag">Live Feed</span>
-                        </div>
-
-                        <div className="snapshot-notice-list">
-                            {notices.map((n, idx) => (
-                                <button
-                                    key={n._id || idx}
-                                    type="button"
-                                    className="snapshot-notice"
-                                    onClick={() => openNotice(n)}
-                                >
-                                    <span>
-                                        <strong>{n.title}</strong>
-                                        <small>
-                                            {(n.faculty && n.faculty !== "All" ? `${n.faculty} • ` : "")}
-                                            {formatShortDate(n.date || n.createdAt)}
-                                        </small>
-                                    </span>
-                                </button>
-                            ))}
-                        </div>
-
-                        <div className="snapshot-metrics">
-                            <div className="snapshot-metric">
-                                <strong>{courses.length}+</strong>
-                                <span>Faculties</span>
-                            </div>
-                            <div className="snapshot-metric">
-                                <strong>Free</strong>
-                                <span>All PDFs</span>
-                            </div>
-                            <div className="snapshot-metric">
-                                <strong>100%</strong>
-                                <span>Verified</span>
-                            </div>
-                        </div>
-                    </aside>
                 </div>
             </section>
 
