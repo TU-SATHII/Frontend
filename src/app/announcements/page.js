@@ -110,7 +110,7 @@ export default function AnnouncementsPage() {
 
             <section className="tu-official-banner panel">
                 <div>
-                    <span className="tu-official-pill">🏛 Official Source</span>
+                    <span className="tu-official-pill">Official Source</span>
                     <h2>Tribhuvan University (TU) — Official Portals</h2>
                     <p>
                         Tribhuvan University is the official national platform that publishes verified academic notices, exam forms, results, and curricula. TU Sathi aggregates and organizes updates by faculty for easy student access.

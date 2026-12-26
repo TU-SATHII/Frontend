@@ -10,7 +10,6 @@ export default function CourseCard({ course }) {
         <Link href={`/courses/${encodeURIComponent(courseSlug)}`} className="course-card">
             <div>
                 <div className="course-top">
-                    <span className="icon" aria-hidden="true">{course.icon || "🎓"}</span>
                     <div>
                         <h3>{course.name}</h3>
                         <p>{course.subtitle || (isYearly ? "Yearly Program" : "Semester Program")}</p>

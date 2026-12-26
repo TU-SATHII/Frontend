@@ -107,7 +107,7 @@ export default function CourseDetailPage() {
                     </div>
 
                     <div className="contribute-mini">
-                        <h4>💡 Can&apos;t find your notes?</h4>
+                        <h4>Can&apos;t find your notes?</h4>
                         <p>Contribute PDF notes and help other TU students.</p>
                         <Link
                             href={`/contribute?course=${encodeURIComponent(course?._id || "")}&period=${period}&type=notes`}

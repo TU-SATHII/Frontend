@@ -55,7 +55,6 @@ export default function AboutPage() {
 
                 <section className="about-purpose" aria-label="Our mission and vision">
                     <article className="about-purpose-card">
-                        <div className="about-purpose-icon" aria-hidden="true">◎</div>
                         <div className="about-purpose-content">
                             <h2 className="about-purpose-title">Our Mission</h2>
                             <p className="about-purpose-text">
@@ -65,7 +64,6 @@ export default function AboutPage() {
                     </article>
 
                     <article className="about-purpose-card">
-                        <div className="about-purpose-icon" aria-hidden="true">◉</div>
                         <div className="about-purpose-content">
                             <h2 className="about-purpose-title">Our Vision</h2>
                             <p className="about-purpose-text">

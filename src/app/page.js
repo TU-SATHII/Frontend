@@ -91,7 +91,6 @@ export default function HomePage() {
                         </p>
 
                         <form className="hero-search" onSubmit={handleSearch} role="search">
-                            <span aria-hidden="true" style={{ color: "var(--subtle)", fontSize: "16px" }}>⌕</span>
                             <input
                                 type="search"
                                 value={query}
@@ -134,7 +133,6 @@ export default function HomePage() {
                                     className="snapshot-notice"
                                     onClick={() => openNotice(n)}
                                 >
-                                    <span className="snapshot-notice-icon" aria-hidden="true">📣</span>
                                     <span>
                                         <strong>{n.title}</strong>
                                         <small>
@@ -185,7 +183,6 @@ export default function HomePage() {
 
                     <Link href="/courses" className="course-card more-course">
                         <div className="course-top">
-                            <span className="icon" aria-hidden="true">＋</span>
                             <div>
                                 <h3>All Faculties</h3>
                                 <p>Explore every TU program</p>
@@ -245,28 +242,24 @@ export default function HomePage() {
 
                 <div className="features">
                     <div className="feature">
-                        <span className="icon" aria-hidden="true">📑</span>
                         <div>
                             <h3>Chapter-by-Chapter</h3>
                             <p>Clean sidebar navigation lets you jump straight between chapters without hunting through massive PDFs.</p>
                         </div>
                     </div>
                     <div className="feature">
-                        <span className="icon" aria-hidden="true">📄</span>
                         <div>
                             <h3>Distraction-Free PDFs</h3>
                             <p>Syllabus, notes, old questions, and board papers open directly as crisp standalone PDFs.</p>
                         </div>
                     </div>
                     <div className="feature">
-                        <span className="icon" aria-hidden="true">🏛</span>
                         <div>
                             <h3>Official TU Updates</h3>
                             <p>Filter notices, exams, results, and admissions from Tribhuvan University by your faculty.</p>
                         </div>
                     </div>
                     <div className="feature">
-                        <span className="icon" aria-hidden="true">🤝</span>
                         <div>
                             <h3>Built by Students</h3>
                             <p>Share your PDF notes in seconds and get credited right alongside your batchmates.</p>
@@ -287,7 +280,7 @@ export default function HomePage() {
                         </p>
                     </div>
                     <Link href="/contribute" className="btn-light">
-                        ＋ Contribute Notes (PDF)
+                        Contribute Notes (PDF)
                     </Link>
                 </div>
             </section>

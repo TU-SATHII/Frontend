@@ -57,16 +57,11 @@ export default function ContactPage() {
                         Have a question, suggestion, or feedback? Reach out to us anytime. Our team is always happy to hear from students and help make TU Sathi better.
                     </p>
                 </div>
-                <div className="contact-hero-art">
-                    <div className="contact-envelope"><span>@</span></div>
-                    <div className="contact-paper-plane">➤</div>
-                </div>
             </section>
 
             <div className="contact-grid">
                 <section className="form-card panel contact-form-card">
                     <div className="contact-card-heading">
-                        <div className="contact-heading-icon">💬</div>
                         <div>
                             <h2>Send Us a Message</h2>
                             <p>Fill out the form below and we&apos;ll get back to you.</p>
@@ -146,7 +141,6 @@ export default function ContactPage() {
 
                 <aside className="form-card panel contact-info-card">
                     <div className="contact-card-heading">
-                        <div className="contact-heading-icon">✆</div>
                         <div>
                             <h2>Get in Touch</h2>
                             <p>You can also reach us through the following channels.</p>
@@ -154,7 +148,6 @@ export default function ContactPage() {
                     </div>
 
                     <div className="contact-info-item">
-                        <div className="contact-info-icon">✉</div>
                         <div>
                             <strong>Email</strong>
                             <a href="mailto:official.tusathi@gmail.com">official.tusathi@gmail.com</a>
@@ -162,7 +155,6 @@ export default function ContactPage() {
                     </div>
 
                     <div className="contact-info-item">
-                        <div className="contact-info-icon">f</div>
                         <div>
                             <strong>Facebook</strong>
                             <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Visit our Facebook</a>
@@ -170,7 +162,6 @@ export default function ContactPage() {
                     </div>
 
                     <div className="contact-info-item">
-                        <div className="contact-info-icon">◎</div>
                         <div>
                             <strong>Instagram</strong>
                             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Visit our Instagram</a>
@@ -178,7 +169,6 @@ export default function ContactPage() {
                     </div>
 
                     <div className="contact-info-item">
-                        <div className="contact-info-icon">⌖</div>
                         <div>
                             <strong>Location</strong>
                             <span>Dang, Nepal</span>

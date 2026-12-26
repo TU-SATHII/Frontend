@@ -346,7 +346,6 @@ function ContributeFormContent() {
 
                     <section className="bank-support-card panel">
                         <div className="bank-support-header">
-                            <span className="bank-icon">♡</span>
                             <div>
                                 <h2>Support TU Sathi</h2>
                                 <p>Your support helps us keep notes and past papers free for every student.</p>

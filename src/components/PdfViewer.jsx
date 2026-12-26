@@ -39,11 +39,10 @@ export default function PdfViewer({
                     />
                 ) : (
                     <div className="pdf-empty-state">
-                        <div className="pdf-empty-icon">📄</div>
                         <h4>{emptyTitle}</h4>
                         <p>{emptyDescription}</p>
                         <Link href={contributeHref} className="contribute-cta-btn">
-                            ＋ Contribute PDF Notes
+                            Contribute PDF Notes
                         </Link>
                     </div>
                 )}

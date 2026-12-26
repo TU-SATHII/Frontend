@@ -85,14 +85,14 @@ export default function Navbar() {
                         })}
                         {menuOpen && (
                             <Link href="/contribute" className={pathname?.startsWith("/contribute") ? "active" : ""}>
-                                ＋ Contribute Notes
+                                Contribute Notes
                             </Link>
                         )}
                     </div>
 
                     <div className="nav-actions">
                         <Link href="/contribute" className="nav-cta">
-                            ＋ Contribute Notes
+                            Contribute Notes
                         </Link>
 
                         <button

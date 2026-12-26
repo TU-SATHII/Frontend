@@ -82,15 +82,12 @@ export default function Footer() {
                     <h3>Contact Us</h3>
                     <ul className="footer-contact">
                         <li>
-                            <span aria-hidden="true">✉</span>
                             <a href="mailto:official.tusathi@gmail.com">official.tusathi@gmail.com</a>
                         </li>
                         <li>
-                            <span aria-hidden="true">⌖</span>
                             <span>Dang, Nepal</span>
                         </li>
                         <li>
-                            <span aria-hidden="true">◷</span>
                             <span>Sun - Fri (9AM - 6PM)</span>
                         </li>
                     </ul>

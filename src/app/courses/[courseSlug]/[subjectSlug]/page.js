@@ -181,7 +181,6 @@ function SubjectDetailContent() {
             <section className="course-banner panel">
                 <div className="subject-header-row">
                     <div className="course-info">
-                        <div className="icon">{course?.icon || "📘"}</div>
                         <div>
                             <div className="subject-meta-badges">
                                 <span className="meta-badge">{courseName}</span>
@@ -195,7 +194,7 @@ function SubjectDetailContent() {
 
                     <div className="subject-header-actions">
                         <Link href={contributeHref} className="contribute-cta-btn">
-                            ＋ Contribute Notes (PDF)
+                            Contribute Notes (PDF)
                         </Link>
                     </div>
                 </div>
@@ -238,7 +237,7 @@ function SubjectDetailContent() {
                                         <span className="chapter-num">Ch {ch.number || idx + 1}</span>
                                         <span className="chapter-nav-meta">
                                             <strong>{ch.title}</strong>
-                                            {ch.pdfUrl && <small>📎 Includes PDF</small>}
+                                            {ch.pdfUrl && <small>Includes PDF</small>}
                                         </span>
                                     </button>
                                 ))}
@@ -276,7 +275,7 @@ function SubjectDetailContent() {
                                 {activeChapter.pdfUrl && (
                                     <div className="chapter-pdf-section">
                                         <div className="pdf-frame-header" style={{ marginBottom: "10px" }}>
-                                            <h3>📎 Chapter PDF</h3>
+                                            <h3>Chapter PDF</h3>
                                             <a
                                                 href={buildDirectPdfUrl(activeChapter.pdfUrl)}
                                                 target="_blank"
@@ -321,7 +320,6 @@ function SubjectDetailContent() {
                             </>
                         ) : (
                             <div className="chapter-content-empty">
-                                <div className="pdf-empty-icon">📑</div>
                                 <h3>Chapters coming soon</h3>
                                 <p>
                                     No chapter notes have been added yet for <strong>{subject.name}</strong>. Check the{" "}
