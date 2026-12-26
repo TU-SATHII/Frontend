@@ -1,0 +1,691 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./src/styles/subject.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************/
+/* =====================================================================
+   TU SATHI - SUBJECT DETAIL PAGE STYLES
+   Chapters Sidebar + Content Reader + Clean PDF Viewer
+   ===================================================================== */
+
+.course-banner {
+    margin-top: 22px;
+    padding: 26px 28px;
+}
+
+.subject-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.course-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1 1;
+    min-width: 240px;
+}
+
+.course-info .icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: var(--blue-2);
+    font-size: 30px;
+}
+
+.subject-meta-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.meta-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e3eee8;
+    color: #1B4332;
+}
+
+.meta-badge.subtle {
+    background: var(--blue-2);
+    color: var(--ink);
+}
+
+.meta-badge.code {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.course-info h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+}
+
+.course-info p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 14.5px;
+}
+
+.contribute-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #1B4332;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.contribute-cta-btn:hover {
+    background: #143326;
+    transform: translateY(-1px);
+}
+
+/* =====================================================================
+   TABS
+   ===================================================================== */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+    border-bottom: none;
+}
+
+.tabs button {
+    flex: 1 1;
+    min-width: 145px;
+    padding: 12px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.tabs button:hover {
+    transform: translateY(-1px);
+    border-color: #1B4332;
+}
+
+html:not(.dark) .tabs button.active {
+    background: #1B4332;
+    color: #ffffff;
+    border-color: #1B4332;
+    font-weight: 700;
+}
+
+/* =====================================================================
+   SIDEBAR SHARED
+   ===================================================================== */
+.sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.sidebar-head h3 {
+    margin: 0;
+    font-size: 15.5px;
+}
+
+.count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--blue-2);
+    color: var(--ink);
+}
+
+.sidebar-empty {
+    padding: 18px 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--bg);
+    border-radius: 10px;
+}
+
+/* =====================================================================
+   CHAPTERS SPLIT LAYOUT
+   ===================================================================== */
+.chapters-grid {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    grid-gap: 22px;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+.chapters-grid[hidden],
+.viewer-grid[hidden] {
+    display: none !important;
+}
+
+.chapter-sidebar {
+    padding: 18px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+}
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chapter-nav-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.chapter-nav-item:hover {
+    border-color: #1B4332;
+    transform: translateX(3px);
+}
+
+.chapter-nav-item.active {
+    background: #e3eee8;
+    border-color: #1B4332;
+    color: #1B4332;
+}
+
+.chapter-num {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface);
+    color: #1B4332;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.chapter-nav-item.active .chapter-num {
+    background: #1B4332;
+    color: #ffffff;
+}
+
+.chapter-nav-meta strong {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.35;
+}
+
+.chapter-nav-meta small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.chapter-content-panel {
+    padding: 28px 32px;
+    min-height: 460px;
+}
+
+.chapter-content-empty {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--muted);
+}
+
+.chapter-content-empty h3 {
+    color: var(--ink);
+    margin: 8px 0;
+}
+
+.chapter-reader-head {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.chapter-pill {
+    display: inline-block;
+    background: #e3eee8;
+    color: #1B4332;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+}
+
+.chapter-reader-head h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.chapter-summary {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+}
+
+.chapter-reader-body {
+    font-size: 15.5px;
+    line-height: 1.78;
+    color: var(--ink);
+}
+
+.chapter-reader-body h3 {
+    margin: 22px 0 8px;
+    font-size: 18px;
+    color: #1B4332;
+}
+
+.chapter-reader-body p {
+    margin: 0 0 12px;
+}
+
+.chapter-reader-body ul,
+.chapter-reader-body ol {
+    margin: 8px 0 14px 20px;
+}
+
+.chapter-reader-body li {
+    margin-bottom: 6px;
+}
+
+.chapter-reader-body code {
+    background: var(--blue-2);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 13.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.chapter-reader-body pre {
+    background: #1e293b;
+    color: #f1f5f9;
+    padding: 14px 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0;
+}
+
+.chapter-reader-body pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.chapter-pdf-section {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.chapter-pdf-frame {
+    width: 100%;
+    height: 620px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #334155;
+}
+
+.chapter-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.chapter-pager-btn {
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 48%;
+}
+
+.chapter-pager-btn.primary {
+    background: #1B4332;
+    color: #ffffff;
+    border-color: #1B4332;
+}
+
+.tab-jump-btn {
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: none;
+    background: #1B4332;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-jump-btn.secondary {
+    background: var(--blue-2);
+    color: var(--ink);
+}
+
+/* =====================================================================
+   PDF VIEWER GRID
+   ===================================================================== */
+.viewer-grid {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    grid-gap: 22px;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+.note-list {
+    padding: 18px;
+    min-width: 0;
+}
+
+[data-resource-list] {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.note {
+    width: 100%;
+    text-align: left;
+    display: block;
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: all 0.16s ease;
+}
+
+.note strong {
+    display: block;
+    line-height: 1.35;
+}
+
+.note small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.note:hover {
+    border-color: #1B4332;
+    transform: translateX(3px);
+}
+
+html:not(.dark) .note.active {
+    background: #e3eee8;
+    color: #1B4332;
+    border-color: #1B4332;
+    font-weight: 700;
+}
+
+.sidebar-contribute-box {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    text-align: center;
+}
+
+.sidebar-contribute-box p {
+    margin: 0 0 8px;
+    font-size: 12.5px;
+    color: #166534;
+}
+
+.contribute-sidebar-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1B4332;
+    text-decoration: none;
+}
+
+.contribute-sidebar-link:hover {
+    text-decoration: underline;
+}
+
+.pdf-frame {
+    padding: 18px;
+    min-width: 0;
+}
+
+.pdf-frame-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.pdf-frame-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.pdf-open-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: var(--blue-2);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.pdf-open-btn:hover {
+    background: #1B4332;
+    color: #ffffff;
+}
+
+.pdf-embed-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 700px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #334155;
+}
+
+.pdf-embed-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 740px;
+    border: none;
+    background: #334155;
+}
+
+.pdf-embed-wrap iframe[hidden] {
+    display: none;
+}
+
+.pdf-empty-state {
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+}
+
+.pdf-empty-state[hidden] {
+    display: none;
+}
+
+.pdf-empty-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.pdf-empty-state h4 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.pdf-empty-state p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    max-width: 420px;
+}
+
+/* =====================================================================
+   DARK MODE
+   ===================================================================== */
+body.dark .meta-badge {
+    background: #253b31;
+    color: #a8d5ba;
+}
+body.dark .meta-badge.code {
+    background: #1e293b;
+    color: #93c5fd;
+}
+body.dark .tabs button {
+    background: #25231F;
+    border-color: #35322E;
+    color: #F4F1EB;
+}
+body.dark .tabs button.active {
+    background: #1B6B4A;
+    border-color: #1B6B4A;
+    color: #ffffff;
+}
+body.dark .chapter-nav-item,
+body.dark .note {
+    background: #25231F;
+    border-color: #35322E;
+    color: #F4F1EB;
+}
+body.dark .chapter-nav-item.active,
+body.dark .note.active {
+    background: #1e352b;
+    border-color: #5A9D73;
+    color: #d8f3dc;
+}
+body.dark .chapter-reader-body h3 {
+    color: #74c69d;
+}
+body.dark .chapter-pill {
+    background: #1e352b;
+    color: #a8d5ba;
+}
+body.dark .sidebar-contribute-box {
+    background: #1d2c25;
+    border-color: #2f4d3f;
+}
+body.dark .sidebar-contribute-box p,
+body.dark .contribute-sidebar-link {
+    color: #a8d5ba;
+}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width: 960px) {
+    .chapters-grid,
+    .viewer-grid {
+        grid-template-columns: 1fr;
+    }
+    .chapter-sidebar {
+        position: static;
+        max-height: 280px;
+    }
+    .pdf-embed-wrap iframe {
+        height: 520px;
+    }
+}
+
+@media (max-width: 640px) {
+    .course-banner {
+        padding: 18px;
+    }
+    .course-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .course-info h1 {
+        font-size: 22px;
+    }
+    .chapter-content-panel {
+        padding: 20px;
+    }
+    .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+    .tabs button {
+        flex: 0 0 auto;
+        min-width: max-content;
+        font-size: 13px;
+        padding: 10px 13px;
+    }
+    .chapter-pager-btn {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+

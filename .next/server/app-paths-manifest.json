@@ -1,0 +1,6 @@
+{
+  "/courses/[courseSlug]/page": "app/courses/[courseSlug]/page.js",
+  "/contribute/page": "app/contribute/page.js",
+  "/courses/[courseSlug]/[subjectSlug]/page": "app/courses/[courseSlug]/[subjectSlug]/page.js",
+  "/courses/page": "app/courses/page.js"
+}
