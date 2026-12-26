@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CourseCard from "@/components/CourseCard";
+import LatestNoticeDialog from "@/components/LatestNoticeDialog";
 import { api } from "@/lib/api";
 import { DEFAULT_COURSES, DEFAULT_NOTICES, sortCoursesByPriority } from "@/lib/config";
 
@@ -17,6 +18,7 @@ export default function HomePage() {
     const router = useRouter();
     const [courses, setCourses] = useState(DEFAULT_COURSES);
     const [notices, setNotices] = useState(DEFAULT_NOTICES.slice(0, 3));
+    const [latestLiveNotice, setLatestLiveNotice] = useState(null);
     const [query, setQuery] = useState("");
 
     useEffect(() => {
@@ -33,6 +35,7 @@ export default function HomePage() {
                         (a, b) => new Date(b.createdAt || b.date || 0) - new Date(a.createdAt || a.date || 0)
                     );
                     setNotices(sorted.slice(0, 3));
+                    setLatestLiveNotice(sorted[0]);
                 }
             })
             .catch(() => {});
@@ -288,6 +291,8 @@ export default function HomePage() {
                     </Link>
                 </div>
             </section>
+            {/* Latest Notice Dialog (auto-opens once per session if a live notice exists) */}
+            <LatestNoticeDialog notice={latestLiveNotice} onOpenNotice={openNotice} />
         </main>
     );
 }

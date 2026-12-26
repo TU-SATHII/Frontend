@@ -339,3 +339,152 @@ html.dark .cta-banner {
         justify-content: center;
     }
 }
+
+/* =====================================================================
+   LATEST NOTICE DIALOG (Shown once on first home page load)
+   ===================================================================== */
+.notice-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(7, 14, 12, 0.58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: noticeFadeIn 0.2s ease;
+}
+
+.notice-dialog {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: noticeSlideUp 0.24s ease;
+}
+
+.notice-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-elevated);
+}
+
+.notice-dialog-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.notice-dialog-pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+}
+
+.notice-dialog-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+}
+
+.notice-dialog-tag.subtle {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
+}
+
+.notice-dialog-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.notice-dialog-close:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-ink);
+}
+
+.notice-dialog-body {
+    padding: 22px 24px 18px;
+}
+
+.notice-dialog-date {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--primary-ink);
+    margin-bottom: 8px;
+}
+
+.notice-dialog-body h2 {
+    margin: 0 0 10px;
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.32;
+    color: var(--ink);
+}
+
+.notice-dialog-body p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+}
+
+.notice-dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+}
+
+@keyframes noticeFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes noticeSlideUp {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+    .notice-dialog-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    .notice-dialog-footer .btn {
+        width: 100%;
+    }
+}
