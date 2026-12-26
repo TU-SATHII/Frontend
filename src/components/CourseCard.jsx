@@ -12,7 +12,7 @@ export default function CourseCard({ course }) {
                 <div className="course-top">
                     <div>
                         <h3>{course.name}</h3>
-                        <p>{course.subtitle || (isYearly ? "Yearly Program" : "Semester Program")}</p>
+                        <p style={{fontWeight: "bold", padding: "0.5rem 0"}}>{course.subtitle || (isYearly ? "Yearly Program" : "Semester Program")}</p>
                     </div>
                 </div>
                 {course.description && (

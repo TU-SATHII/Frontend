@@ -164,7 +164,7 @@ export default function HomePage() {
             <section className="container section" style={{ paddingTop: "12px" }}>
                 <div className="section-head-row">
                     <div>
-                        <span className="eyebrow amber">Tribhuvan University</span>
+                        {/* <span className="eyebrow amber">Tribhuvan University</span> */}
                         <h2 className="section-title">Latest Notices &amp; Exam News</h2>
                     </div>
                     <Link href="/announcements" className="section-link">All TU notices →</Link>
