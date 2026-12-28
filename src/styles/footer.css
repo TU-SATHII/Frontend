@@ -71,7 +71,7 @@
 }
 
 .footer .brand strong span {
-    color: #72D8B4;
+    color: var(--accent);
 }
 
 .footer .brand small {
@@ -103,8 +103,8 @@
 }
 
 .social a:hover {
-    background: #34A87F;
-    color: #062118;
+    background: var(--accent);
+    color: #FFFFFF;
     transform: translateY(-2px);
 }
 
@@ -118,8 +118,8 @@
     display: flex;
     gap: 0;
     margin-top: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 10px;
     overflow: hidden;
 }
@@ -129,20 +129,20 @@
     min-width: 0;
     border: none;
     background: transparent;
-    color: #FFFFFF;
+    color: #0B2559;
     padding: 10px 12px;
     font-size: 13px;
     outline: none;
 }
 
 .subscribe-form input::placeholder {
-    color: #9CB4AA;
+    color: #64748B;
 }
 
 .subscribe-form button {
     border: none;
-    background: #34A87F;
-    color: #062118;
+    background: var(--accent);
+    color: #FFFFFF;
     font-weight: 800;
     font-size: 14px;
     padding: 0 15px;
@@ -151,7 +151,7 @@
 }
 
 .subscribe-form button:hover {
-    background: #4CC198;
+    background: var(--accent-hover);
 }
 
 .subscribe-message {

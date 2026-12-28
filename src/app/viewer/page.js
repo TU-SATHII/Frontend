@@ -80,7 +80,7 @@ function ViewerContent() {
                             rel="noopener noreferrer"
                             style={{
                                 color: "#fff",
-                                background: "#1B4332",
+                                background: "#0B337A",
                                 borderRadius: "6px",
                                 padding: "6px 12px",
                                 fontSize: "12.5px",

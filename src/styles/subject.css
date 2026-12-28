@@ -105,7 +105,7 @@
 }
 
 html.dark .contribute-cta-btn {
-    color: #062118;
+    color: #FFFFFF;
     font-weight: 700;
 }
 
@@ -149,7 +149,7 @@ html.dark .contribute-cta-btn {
 }
 
 html.dark .tabs button.active {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 /* =====================================================================
@@ -269,7 +269,7 @@ html.dark .tabs button.active {
 }
 
 html.dark .chapter-nav-item.active .chapter-num {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 .chapter-nav-meta strong {
@@ -436,7 +436,7 @@ html.dark .chapter-nav-item.active .chapter-num {
 }
 
 html.dark .chapter-pager-btn.primary {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 .tab-jump-btn {
@@ -450,7 +450,7 @@ html.dark .chapter-pager-btn.primary {
 }
 
 html.dark .tab-jump-btn {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 .tab-jump-btn.secondary {
@@ -587,7 +587,7 @@ html.dark .tab-jump-btn {
 }
 
 html.dark .pdf-open-btn:hover {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 .pdf-embed-wrap {

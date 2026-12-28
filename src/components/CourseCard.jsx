@@ -22,7 +22,7 @@ export default function CourseCard({ course }) {
 
             <div className="course-card-foot">
                 <span className="course-badge">{systemBadge}</span>
-                <span className="course-link">Explore →</span>
+                <span className="course-link">Explore <span className="arrow-accent">→</span></span>
             </div>
         </Link>
     );

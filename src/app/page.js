@@ -86,7 +86,7 @@ export default function HomePage() {
             <section className="hero-section">
                 <div className="container">
                     <div className="hero-center">
-                        <h1>TU Sathi — Your Study Partner</h1>
+                        <h1>TU Sathi – <span className="hero-title-accent">Your Study Partner</span></h1>
                         <p className="hero-typing-line">
                             Access free <HeroTypingText />
                         </p>
@@ -127,12 +127,13 @@ export default function HomePage() {
             <section className="container section">
                 <div className="section-head-row">
                     <div>
-                        <h2 className="section-title">Browse by Faculty</h2>
+                        <div className="section-accent-bar" aria-hidden="true" />
+                        <h2 className="section-title">Browse by <span className="text-accent">Faculty</span></h2>
                         <p className="section-lead">
                             Select your program to explore semesters, subjects, chapter notes, and official syllabus PDFs.
                         </p>
                     </div>
-                    <Link href="/courses" className="section-link">View all faculties →</Link>
+                    <Link href="/courses" className="section-link">View all faculties <span className="arrow-accent">→</span></Link>
                 </div>
 
                 <div className="course-grid">
@@ -152,7 +153,7 @@ export default function HomePage() {
                         </p>
                         <div className="course-card-foot">
                             <span className="course-badge">{courses.length} programs</span>
-                            <span className="course-link">See all →</span>
+                            <span className="course-link">See all <span className="arrow-accent">→</span></span>
                         </div>
                     </Link>
                 </div>
@@ -165,9 +166,10 @@ export default function HomePage() {
                 <div className="section-head-row">
                     <div>
                         {/* <span className="eyebrow amber">Tribhuvan University</span> */}
+                        <div className="section-accent-bar" aria-hidden="true" />
                         <h2 className="section-title">Latest Notices &amp; Exam News</h2>
                     </div>
-                    <Link href="/announcements" className="section-link">All TU notices →</Link>
+                    <Link href="/announcements" className="section-link">All TU notices <span className="arrow-accent">→</span></Link>
                 </div>
 
                 <div className="home-news-grid">
@@ -184,7 +186,7 @@ export default function HomePage() {
                             </div>
                             <h3>{n.title}</h3>
                             <p>{n.description}</p>
-                            <span className="home-news-link">Read official notice →</span>
+                            <span className="home-news-link">Read official notice <span className="arrow-accent">→</span></span>
                         </button>
                     ))}
                 </div>

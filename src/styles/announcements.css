@@ -10,14 +10,14 @@
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
-    background: linear-gradient(135deg, #0F4C3A 0%, #196952 100%);
+    background: linear-gradient(135deg, #072B6B 0%, #0E3E94 100%);
     color: #FFFFFF;
     border: none;
     border-radius: var(--radius-lg);
 }
 
 html.dark .tu-official-banner {
-    background: linear-gradient(135deg, #103227 0%, #184D3D 100%);
+    background: linear-gradient(135deg, #0D1E42 0%, #142D61 100%);
     border: 1px solid var(--primary-border);
 }
 
@@ -43,7 +43,7 @@ html.dark .tu-official-banner {
     max-width: 640px;
     font-size: 14px;
     line-height: 1.6;
-    color: #D5ECE3;
+    color: #DCE7F9;
 }
 
 .tu-official-links {
@@ -124,7 +124,7 @@ html.dark .tu-official-banner {
 }
 
 html.dark .filter-pill.active {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 .news-search-input {
@@ -243,7 +243,7 @@ html.dark .filter-pill.active {
 }
 
 html.dark .announcement-card:hover .announcement-arrow {
-    color: #062118;
+    color: #FFFFFF;
 }
 
 @media (max-width: 640px) {

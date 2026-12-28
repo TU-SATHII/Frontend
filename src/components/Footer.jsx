@@ -113,7 +113,7 @@ export default function Footer() {
                         <p
                             className="subscribe-message"
                             aria-live="polite"
-                            style={{ color: status.ok ? "#74c69d" : "#fca5a5" }}
+                            style={{ color: status.ok ? "#93c5fd" : "#fca5a5" }}
                         >
                             {status.text}
                         </p>
