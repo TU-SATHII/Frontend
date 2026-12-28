@@ -97,7 +97,6 @@ export default function CourseDetailPage() {
                                         type="button"
                                         className={`semester-link${period === num ? " active" : ""}`}
                                         onClick={() => setPeriod(num)}
-                                        style={{ width: "100%", textAlign: "left", cursor: "pointer" }}
                                     >
                                         <span>{num}{getOrdinal(num)} {periodLabel}</span>
                                     </button>
