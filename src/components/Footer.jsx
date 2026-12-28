@@ -119,21 +119,6 @@ export default function Footer() {
                         </p>
                     )}
                 </div>
-
-                <div className="footer-support">
-                    <h3>Support TU Sathi</h3>
-                    <p>Keep quality education free for everyone.</p>
-                    <div className="mini-qr">
-                        <img
-                            src="/assets/images/esewa.png"
-                            alt="Support TU Sathi via eSewa"
-                            loading="lazy"
-                            width={110}
-                            height={110}
-                        />
-                    </div>
-                    <span className="support-label">Support us via eSewa</span>
-                </div>
             </div>
 
             <div className="container copyright">

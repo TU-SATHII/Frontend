@@ -17,7 +17,7 @@ export default function SubjectCard({ courseSlug, subject }) {
                     {chapterCount} {chapterCount === 1 ? "chapter" : "chapters"}
                 </p>
             )}
-            <div className="subject-link">View Chapters &amp; PDFs →</div>
+            <div className="subject-link">View Chapters →</div>
         </Link>
     );
 }

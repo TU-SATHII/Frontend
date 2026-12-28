@@ -675,3 +675,240 @@ html.dark .pdf-open-btn:hover {
         width: 100%;
     }
 }
+
+/* =====================================================================
+   FULL-PAGE SUBJECT SPLIT LAYOUT (Reference-Style Sidebar + Banner)
+   ===================================================================== */
+.subject-fullpage-state {
+    max-width: 680px;
+    margin: 48px auto;
+    padding: 0 24px;
+}
+
+.subject-split-shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: calc(100vh - var(--nav-h));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.subject-split-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.subject-sidebar-top {
+    padding: 15px 18px 13px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.subject-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-ink);
+    margin-bottom: 6px;
+    transition: color 0.15s ease;
+}
+
+.subject-back-link:hover {
+    color: var(--accent);
+}
+
+.subject-sidebar-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.subject-sidebar-title-row h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.subject-chapter-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.subject-chapter-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 18px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.subject-chapter-item .chapter-item-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--muted);
+    transition: color 0.15s ease;
+}
+
+.subject-chapter-item:hover {
+    background: var(--bg-subtle);
+    color: var(--ink);
+}
+
+.subject-chapter-item:hover .chapter-item-icon {
+    color: var(--primary-ink);
+}
+
+.subject-chapter-item.active {
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+    font-weight: 700;
+    border-left-color: var(--accent);
+}
+
+.subject-chapter-item.active .chapter-item-icon {
+    color: var(--accent);
+}
+
+.subject-chapter-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.subject-split-main {
+    min-width: 0;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+}
+
+.chapter-hero-banner {
+    background: linear-gradient(135deg, #072B6B 0%, #0E3E94 100%);
+    color: #FFFFFF;
+    padding: 34px 44px;
+    border-bottom: 3px solid var(--accent);
+}
+
+html.dark .chapter-hero-banner {
+    background: linear-gradient(135deg, #0D1E42 0%, #142D61 100%);
+}
+
+.chapter-hero-inner {
+    max-width: 860px;
+}
+
+.chapter-hero-banner h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+.chapter-hero-meta {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: #DCE7F9;
+    font-weight: 500;
+}
+
+.chapter-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.chapter-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #072B6B;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chapter-hero-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.chapter-hero-pill .pill-q-mark {
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 15px;
+}
+
+.chapter-hero-pill.secondary {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+}
+
+.chapter-hero-pill.secondary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.chapter-split-body {
+    padding: 34px 44px 56px;
+    max-width: 920px;
+}
+
+.chapter-summary-lead {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    color: var(--ink-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .subject-split-shell {
+        grid-template-columns: 1fr;
+    }
+    .subject-split-sidebar {
+        position: static;
+        height: auto;
+        max-height: 300px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+    .chapter-hero-banner {
+        padding: 24px 20px;
+    }
+    .chapter-split-body {
+        padding: 24px 20px 40px;
+    }
+}

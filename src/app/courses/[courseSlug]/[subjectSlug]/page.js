@@ -3,25 +3,33 @@
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import PdfViewer from "@/components/PdfViewer";
 import { api } from "@/lib/api";
 import { buildCleanPdfEmbedUrl, buildDirectPdfUrl, getOrdinal, slugify } from "@/lib/config";
 import "@/styles/subject.css";
 
-const TABS = [
-    { key: "chapters", label: "Chapters" },
-    { key: "notes", label: "Notes (PDF)" },
-    { key: "syllabus", label: "Syllabus" },
-    { key: "old_questions", label: "Old Questions" },
-    { key: "papers", label: "Board Papers" }
-];
-
-const TAB_LABELS = {
-    notes: "Notes (PDF)",
-    syllabus: "Syllabus",
-    old_questions: "Old Questions",
-    papers: "Final Board Papers"
-};
+function ChapterListIcon() {
+    return (
+        <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="chapter-item-icon"
+        >
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <circle cx="3.5" cy="6" r="1" fill="currentColor" />
+            <circle cx="3.5" cy="12" r="1" fill="currentColor" />
+            <circle cx="3.5" cy="18" r="1" fill="currentColor" />
+        </svg>
+    );
+}
 
 function SubjectDetailContent() {
     const { courseSlug, subjectSlug } = useParams();
@@ -31,11 +39,7 @@ function SubjectDetailContent() {
     const [subject, setSubject] = useState(null);
     const [course, setCourse] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [activeTab, setActiveTab] = useState("chapters");
     const [activeChapterIdx, setActiveChapterIdx] = useState(0);
-    const [resources, setResources] = useState([]);
-    const [loadingRes, setLoadingRes] = useState(false);
-    const [selectedResIdx, setSelectedResIdx] = useState(0);
 
     useEffect(() => {
         let active = true;
@@ -52,16 +56,7 @@ function SubjectDetailContent() {
                     if (active && c) setCourse(c);
                 }
 
-                const reqTab = searchParams.get("tab");
                 const chCount = Array.isArray(data?.chapters) ? data.chapters.length : 0;
-                if (["chapters", "notes", "syllabus", "old_questions", "papers"].includes(reqTab)) {
-                    setActiveTab(reqTab);
-                } else if (chCount > 0) {
-                    setActiveTab("chapters");
-                } else {
-                    setActiveTab("syllabus");
-                }
-
                 const reqChapter = searchParams.get("chapter");
                 if (reqChapter && chCount > 0) {
                     const matchIdx = data.chapters.findIndex(
@@ -80,51 +75,16 @@ function SubjectDetailContent() {
         return () => { active = false; };
     }, [courseSlug, subjectSlug]);
 
-    useEffect(() => {
-        if (!subject || activeTab === "chapters") return;
-        let active = true;
-        setLoadingRes(true);
-        setSelectedResIdx(0);
-
-        const cId = course?._id || (typeof subject.courseId === "object" ? subject.courseId._id : subject.courseId);
-        api.getResources({
-            courseId: cId,
-            subjectId: subject._id,
-            level: subject.level,
-            type: activeTab
-        })
-            .then(list => {
-                if (active) setResources(list);
-            })
-            .catch(() => {
-                if (active) setResources([]);
-            })
-            .finally(() => {
-                if (active) setLoadingRes(false);
-            });
-
-        return () => { active = false; };
-    }, [subject, course, activeTab]);
-
-    function handleTabChange(tabKey) {
-        setActiveTab(tabKey);
-        const params = new URLSearchParams(searchParams.toString());
-        params.set("tab", tabKey);
-        if (tabKey !== "chapters") params.delete("chapter");
-        router.replace(`?${params.toString()}`, { scroll: false });
-    }
-
     function handleSelectChapter(idx, chapter) {
         setActiveChapterIdx(idx);
         const params = new URLSearchParams(searchParams.toString());
-        params.set("tab", "chapters");
         params.set("chapter", chapter.slug || slugify(chapter.title));
         router.replace(`?${params.toString()}`, { scroll: false });
     }
 
     if (loading) {
         return (
-            <main className="container section">
+            <main className="subject-fullpage-state">
                 <div className="panel" style={{ padding: "48px", textAlign: "center" }}>
                     <p style={{ color: "var(--muted)" }}>Loading subject...</p>
                 </div>
@@ -134,7 +94,7 @@ function SubjectDetailContent() {
 
     if (!subject) {
         return (
-            <main className="container section">
+            <main className="subject-fullpage-state">
                 <div className="panel" style={{ padding: "48px", textAlign: "center" }}>
                     <h1>Subject Not Found</h1>
                     <p style={{ color: "var(--muted)", margin: "10px 0 20px" }}>
@@ -158,252 +118,172 @@ function SubjectDetailContent() {
     const isYearly = String(course?.structureType || "semester").toLowerCase().includes("year");
     const lvlLabel = `${subject.level}${getOrdinal(subject.level)} ${isYearly ? "Year" : "Semester"}`;
 
-    const contributeType = activeTab === "chapters" ? "notes" : activeTab;
-    const contributeHref = `/contribute?course=${encodeURIComponent(course?._id || "")}&period=${encodeURIComponent(subject.level || 1)}&subject=${encodeURIComponent(subject._id || "")}&type=${encodeURIComponent(contributeType)}`;
-
-    const selectedResource = resources[selectedResIdx] || resources[0] || null;
+    const questionBankHref = `/courses/${encodeURIComponent(resolvedCourseSlug)}?tab=question_banks&period=${encodeURIComponent(subject.level || 1)}`;
+    const contributeHref = `/contribute?course=${encodeURIComponent(course?._id || "")}&period=${encodeURIComponent(subject.level || 1)}&subject=${encodeURIComponent(subject._id || "")}&type=notes`;
 
     const rawContent = String(activeChapter?.content || "").trim();
     const isHtmlContent = /<[a-z][\s\S]*>/i.test(rawContent);
 
     return (
-        <main className="container">
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-                <Link href="/">Home</Link>
-                <span className="breadcrumb-divider">›</span>
-                <Link href={`/courses/${encodeURIComponent(resolvedCourseSlug)}`}>{courseName}</Link>
-                <span className="breadcrumb-divider">›</span>
-                <span>{lvlLabel}</span>
-                <span className="breadcrumb-divider">›</span>
-                <strong>{subject.name}</strong>
-            </nav>
-
-            <section className="course-banner panel">
-                <div className="subject-header-row">
-                    <div className="course-info">
-                        <div>
-                            <div className="subject-meta-badges">
-                                <span className="meta-badge">{courseName}</span>
-                                <span className="meta-badge subtle">{lvlLabel}</span>
-                                {subject.code && <span className="meta-badge code">{subject.code}</span>}
-                            </div>
-                            <h1>{subject.name}</h1>
-                            <p>{subject.description || "Chapters, verified notes, syllabus, old questions, and board papers."}</p>
-                        </div>
-                    </div>
-
-                    <div className="subject-header-actions">
-                        <Link href={contributeHref} className="contribute-cta-btn">
-                            Contribute Notes (PDF)
-                        </Link>
+        <main className="subject-split-shell">
+            {/* Full-Height Left Chapters Sidebar */}
+            <aside className="subject-split-sidebar" aria-label="Chapters navigation">
+                <div className="subject-sidebar-top">
+                    <Link
+                        href={`/courses/${encodeURIComponent(resolvedCourseSlug)}?period=${encodeURIComponent(subject.level || 1)}`}
+                        className="subject-back-link"
+                    >
+                        ← {courseName} • {lvlLabel}
+                    </Link>
+                    <div className="subject-sidebar-title-row">
+                        <h2>{subject.name}</h2>
+                        <span className="count-pill">{chapters.length}</span>
                     </div>
                 </div>
-            </section>
 
-            {/* Tabs */}
-            <div className="tabs" role="tablist" aria-label="Subject resources">
-                {TABS.map(tab => (
-                    <button
-                        key={tab.key}
-                        type="button"
-                        role="tab"
-                        aria-selected={activeTab === tab.key}
-                        className={activeTab === tab.key ? "active" : ""}
-                        onClick={() => handleTabChange(tab.key)}
-                    >
-                        {tab.label}
-                    </button>
-                ))}
-            </div>
+                {chapters.length > 0 ? (
+                    <nav className="subject-chapter-list">
+                        {chapters.map((ch, idx) => (
+                            <button
+                                key={ch._id || idx}
+                                type="button"
+                                className={`subject-chapter-item${idx === activeChapterIdx ? " active" : ""}`}
+                                onClick={() => handleSelectChapter(idx, ch)}
+                            >
+                                <ChapterListIcon />
+                                <span className="subject-chapter-title">{ch.title}</span>
+                            </button>
+                        ))}
+                    </nav>
+                ) : (
+                    <div className="sidebar-empty" style={{ margin: "16px" }}>
+                        No chapters added yet for this subject.
+                    </div>
+                )}
+            </aside>
 
-            {/* Chapters Sidebar + Content Reader */}
-            {activeTab === "chapters" ? (
-                <section className="chapters-grid">
-                    <aside className="chapter-sidebar panel">
-                        <div className="sidebar-head">
-                            <h3>Chapters</h3>
-                            <span className="count-pill">{chapters.length}</span>
-                        </div>
-
-                        {chapters.length > 0 ? (
-                            <div className="chapter-list">
-                                {chapters.map((ch, idx) => (
-                                    <button
-                                        key={ch._id || idx}
-                                        type="button"
-                                        className={`chapter-nav-item${idx === activeChapterIdx ? " active" : ""}`}
-                                        onClick={() => handleSelectChapter(idx, ch)}
-                                    >
-                                        <span className="chapter-num">Ch {ch.number || idx + 1}</span>
-                                        <span className="chapter-nav-meta">
-                                            <strong>{ch.title}</strong>
-                                            {ch.pdfUrl && <small>Includes PDF</small>}
-                                        </span>
-                                    </button>
-                                ))}
-                            </div>
-                        ) : (
-                            <div className="sidebar-empty">No chapters added yet for this subject.</div>
-                        )}
-                    </aside>
-
-                    <article className="chapter-content-panel panel">
-                        {activeChapter ? (
-                            <>
-                                <div className="chapter-reader-head">
-                                    <span className="chapter-pill">Chapter {activeChapter.number || activeChapterIdx + 1}</span>
-                                    <h2>{activeChapter.title}</h2>
-                                    {activeChapter.summary && <p className="chapter-summary">{activeChapter.summary}</p>}
-                                </div>
-
-                                <div className="chapter-reader-body">
-                                    {rawContent ? (
-                                        isHtmlContent ? (
-                                            <div dangerouslySetInnerHTML={{ __html: rawContent }} />
-                                        ) : (
-                                            rawContent.split(/\n{2,}/).map((para, i) => (
-                                                <p key={i}>{para}</p>
-                                            ))
-                                        )
-                                    ) : (
-                                        <p style={{ color: "var(--muted)" }}>
-                                            Detailed written content for this chapter is being prepared.
-                                        </p>
-                                    )}
-                                </div>
-
-                                {activeChapter.pdfUrl && (
-                                    <div className="chapter-pdf-section">
-                                        <div className="pdf-frame-header" style={{ marginBottom: "10px" }}>
-                                            <h3>Chapter PDF</h3>
-                                            <a
-                                                href={buildDirectPdfUrl(activeChapter.pdfUrl)}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="pdf-open-btn"
-                                            >
-                                                ↗ Open PDF
-                                            </a>
-                                        </div>
-                                        <iframe
-                                            src={buildCleanPdfEmbedUrl(activeChapter.pdfUrl)}
-                                            title={`${activeChapter.title} PDF`}
-                                            className="chapter-pdf-frame"
-                                        />
-                                    </div>
-                                )}
-
-                                <div className="chapter-pager">
-                                    {prevChapter ? (
-                                        <button
-                                            type="button"
-                                            className="chapter-pager-btn"
-                                            onClick={() => handleSelectChapter(activeChapterIdx - 1, prevChapter)}
-                                        >
-                                            ← Ch {prevChapter.number}: {prevChapter.title}
-                                        </button>
-                                    ) : (
-                                        <span />
-                                    )}
-                                    {nextChapter ? (
-                                        <button
-                                            type="button"
-                                            className="chapter-pager-btn primary"
-                                            onClick={() => handleSelectChapter(activeChapterIdx + 1, nextChapter)}
-                                        >
-                                            Ch {nextChapter.number}: {nextChapter.title} →
-                                        </button>
-                                    ) : (
-                                        <span />
-                                    )}
-                                </div>
-                            </>
-                        ) : (
-                            <div className="chapter-content-empty">
-                                <h3>Chapters coming soon</h3>
-                                <p>
-                                    No chapter notes have been added yet for <strong>{subject.name}</strong>. Check the{" "}
-                                    <strong>Notes (PDF)</strong> or <strong>Syllabus</strong> tabs, or contribute PDF notes!
+            {/* Full-Width Right Chapter Content Area */}
+            <section className="subject-split-main">
+                {activeChapter ? (
+                    <>
+                        {/* Reference-style Colored Hero Banner for the Active Chapter */}
+                        <header className="chapter-hero-banner">
+                            <div className="chapter-hero-inner">
+                                <h1>{activeChapter.title}</h1>
+                                <p className="chapter-hero-meta">
+                                    {subject.name}
+                                    {subject.code ? ` (${subject.code})` : ""} • Chapter {activeChapter.number || activeChapterIdx + 1}
                                 </p>
-                                <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginTop: "16px" }}>
-                                    <button type="button" className="tab-jump-btn" onClick={() => handleTabChange("notes")}>
-                                        View Notes (PDF)
-                                    </button>
-                                    <button type="button" className="tab-jump-btn secondary" onClick={() => handleTabChange("syllabus")}>
-                                        View Syllabus
-                                    </button>
+                                <div className="chapter-hero-actions">
+                                    <Link href={questionBankHref} className="chapter-hero-pill">
+                                        <span className="pill-q-mark">?</span> Important Questions
+                                    </Link>
+                                    <Link href={contributeHref} className="chapter-hero-pill secondary">
+                                        Contribute Notes (PDF)
+                                    </Link>
                                 </div>
                             </div>
-                        )}
-                    </article>
-                </section>
-            ) : (
-                <section className="viewer-grid">
-                    <aside className="note-list panel">
-                        <div className="sidebar-head">
-                            <h3>{TAB_LABELS[activeTab] || "Documents"}</h3>
-                            <span className="count-pill">{loadingRes ? "…" : resources.length}</span>
-                        </div>
+                        </header>
 
-                        {loadingRes ? (
-                            <div className="sidebar-empty">Loading documents...</div>
-                        ) : resources.length > 0 ? (
-                            <div data-resource-list>
-                                {resources.map((res, idx) => {
-                                    const subMeta = [
-                                        res.year ? `Year ${res.year}` : "",
-                                        res.contributorName
-                                            ? `By ${res.contributorName}`
-                                            : (res.source === "tu-official" || res.source === "TU Official" ? "TU Official" : "")
-                                    ].filter(Boolean).join(" • ");
+                        <article className="chapter-split-body">
+                            {activeChapter.summary && (
+                                <p className="chapter-summary-lead">{activeChapter.summary}</p>
+                            )}
 
-                                    return (
-                                        <button
-                                            key={res._id || idx}
-                                            type="button"
-                                            className={`note${idx === selectedResIdx ? " active" : ""}`}
-                                            onClick={() => setSelectedResIdx(idx)}
+                            <div className="chapter-reader-body">
+                                {rawContent ? (
+                                    isHtmlContent ? (
+                                        <div dangerouslySetInnerHTML={{ __html: rawContent }} />
+                                    ) : (
+                                        rawContent.split(/\n{2,}/).map((para, i) => (
+                                            <p key={i}>{para}</p>
+                                        ))
+                                    )
+                                ) : (
+                                    <p style={{ color: "var(--muted)" }}>
+                                        Detailed written content for this chapter is being prepared.
+                                    </p>
+                                )}
+                            </div>
+
+                            {activeChapter.pdfUrl && (
+                                <div className="chapter-pdf-section">
+                                    <div className="pdf-frame-header" style={{ marginBottom: "10px" }}>
+                                        <h3>Chapter PDF</h3>
+                                        <a
+                                            href={buildDirectPdfUrl(activeChapter.pdfUrl)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="pdf-open-btn"
                                         >
-                                            <strong>{res.title || "Untitled PDF"}</strong>
-                                            {subMeta && <small>{subMeta}</small>}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        ) : (
-                            <div className="sidebar-empty">
-                                No {(TAB_LABELS[activeTab] || "documents").toLowerCase()} uploaded yet.
-                            </div>
-                        )}
+                                            ↗ Open PDF
+                                        </a>
+                                    </div>
+                                    <iframe
+                                        src={buildCleanPdfEmbedUrl(activeChapter.pdfUrl)}
+                                        title={`${activeChapter.title} PDF`}
+                                        className="chapter-pdf-frame"
+                                    />
+                                </div>
+                            )}
 
-                        <div className="sidebar-contribute-box">
-                            <p>Have notes or papers for this subject?</p>
-                            <Link href={contributeHref} className="contribute-sidebar-link">
-                                Upload PDF Notes →
+                            <div className="chapter-pager">
+                                {prevChapter ? (
+                                    <button
+                                        type="button"
+                                        className="chapter-pager-btn"
+                                        onClick={() => handleSelectChapter(activeChapterIdx - 1, prevChapter)}
+                                    >
+                                        ← Ch {prevChapter.number || activeChapterIdx}: {prevChapter.title}
+                                    </button>
+                                ) : (
+                                    <span />
+                                )}
+                                {nextChapter ? (
+                                    <button
+                                        type="button"
+                                        className="chapter-pager-btn primary"
+                                        onClick={() => handleSelectChapter(activeChapterIdx + 1, nextChapter)}
+                                    >
+                                        Ch {nextChapter.number || activeChapterIdx + 2}: {nextChapter.title} →
+                                    </button>
+                                ) : (
+                                    <span />
+                                )}
+                            </div>
+                        </article>
+                    </>
+                ) : (
+                    <div className="chapter-content-empty" style={{ padding: "80px 24px" }}>
+                        <h3>Chapters coming soon</h3>
+                        <p>
+                            No chapter notes have been added yet for <strong>{subject.name}</strong>. You can check{" "}
+                            <strong>Notes</strong> or <strong>Syllabus</strong> on the course page, or contribute PDF notes!
+                        </p>
+                        <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginTop: "16px" }}>
+                            <Link
+                                href={`/courses/${encodeURIComponent(resolvedCourseSlug)}?tab=notes&period=${encodeURIComponent(subject.level || 1)}`}
+                                className="tab-jump-btn"
+                            >
+                                View Course Notes
+                            </Link>
+                            <Link
+                                href={`/courses/${encodeURIComponent(resolvedCourseSlug)}?tab=syllabus&period=${encodeURIComponent(subject.level || 1)}`}
+                                className="tab-jump-btn secondary"
+                            >
+                                View Syllabus
                             </Link>
                         </div>
-                    </aside>
-
-                    <PdfViewer
-                        title={selectedResource?.title}
-                        filePath={selectedResource?.filePath || selectedResource?.path}
-                        emptyTitle={loadingRes ? "Loading PDF..." : `No ${TAB_LABELS[activeTab] || "documents"} yet`}
-                        emptyDescription={
-                            activeTab === "notes"
-                                ? `Be the first to share PDF notes for ${subject.name} and help your batch!`
-                                : `No ${(TAB_LABELS[activeTab] || "documents").toLowerCase()} are available yet. If you have the PDF, you can contribute it below.`
-                        }
-                        contributeHref={contributeHref}
-                    />
-                </section>
-            )}
+                    </div>
+                )}
+            </section>
         </main>
     );
 }
 
 export default function SubjectDetailPage() {
     return (
-        <Suspense fallback={<main className="container section"><p>Loading subject...</p></main>}>
+        <Suspense fallback={<main className="subject-fullpage-state"><p>Loading subject...</p></main>}>
             <SubjectDetailContent />
         </Suspense>
     );
