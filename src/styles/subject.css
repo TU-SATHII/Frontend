@@ -9,8 +9,8 @@
     background:
         radial-gradient(500px 200px at 95% 20%, var(--primary-soft) 0%, transparent 70%),
         var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    /* border: 1px solid var(--line); */
+    /* border-radius: var(--radius-lg); */
 }
 
 .subject-header-row {
@@ -120,7 +120,7 @@ html.dark .contribute-cta-btn {
     padding: 6px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    /* border-radius: 14px; */
 }
 
 .tabs button {
