@@ -87,9 +87,9 @@ export default function HomePage() {
                 <div className="container">
                     <div className="hero-center">
                         <h1>TU Sathi – <span className="hero-title-accent">Your Study Partner</span></h1>
-                        <p className="hero-typing-line">
+                        {/* <p className="hero-typing-line">
                             Access free <HeroTypingText />
-                        </p>
+                        </p> */}
                         <p className="hero-subtitle">
                             Everything for Tribhuvan University faculties — BSc CSIT, BCA, BBA, BBS, BIT and more — organized in one place.
                         </p>
