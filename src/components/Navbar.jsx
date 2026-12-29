@@ -62,7 +62,7 @@ export default function Navbar() {
                     <Link className="brand" href="/" aria-label="TU Sathi home">
                         <img className="brand-mark" src="/assets/logo/logo.png" alt="TU Sathi Logo" />
                         <span>
-                            <strong>TU Sathi <span>Nepal</span></strong>
+                            <strong>TU <span>Sathi</span></strong>
                             <small>Your Academic Companion</small>
                         </span>
                     </Link>
