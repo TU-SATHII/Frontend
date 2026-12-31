@@ -21,6 +21,11 @@ const TAB_LABELS = {
     notes: "Notes (PDF)"
 };
 
+function toRoman(num) {
+    const map = { 1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII" };
+    return map[Number(num)] || String(num || "");
+}
+
 function ChapterListIcon() {
     return (
         <svg
@@ -197,6 +202,20 @@ function SubjectDetailContent() {
     const rawContent = String(activeChapter?.content || "").trim();
     const isHtmlContent = /<[a-z][\s\S]*>/i.test(rawContent);
     const chapterPdfEmbedUrl = buildCleanPdfEmbedUrl(activeChapter?.pdfUrl);
+
+    const syllabusData = subject?.syllabus || {};
+    const syllabusUnits = Array.isArray(syllabusData.units) ? syllabusData.units : [];
+    const hasStructuredSyllabus = Boolean(
+        syllabusUnits.length > 0 ||
+        syllabusData.courseDescription ||
+        syllabusData.courseObjective ||
+        syllabusData.natureOfCourse ||
+        syllabusData.fullMarks ||
+        syllabusData.passMarks ||
+        syllabusData.creditHours ||
+        syllabusData.labWorks ||
+        syllabusData.textBooks
+    );
 
     return (
         <main className="subject-page-shell">
@@ -382,6 +401,126 @@ function SubjectDetailContent() {
                             </div>
                         )}
                     </section>
+                </div>
+            ) : activeTab === "syllabus" && hasStructuredSyllabus ? (
+                <div className="container subject-resources-wrap">
+                    <article className="syllabus-sheet">
+                        <header className="syllabus-header">
+                            <p className="syllabus-header-uni">
+                                {syllabusData.university || "Tribhuvan University"}
+                            </p>
+                            {syllabusData.faculty && (
+                                <p className="syllabus-header-faculty">{syllabusData.faculty}</p>
+                            )}
+                            <p className="syllabus-header-program">
+                                {syllabusData.program || course?.subtitle || courseName}
+                            </p>
+                        </header>
+
+                        <div className="syllabus-meta-grid">
+                            <div className="syllabus-meta-col">
+                                <p><strong>Course Title:</strong> {subject.name}</p>
+                                {subject.code && <p><strong>Course no:</strong> {subject.code}</p>}
+                                <p>
+                                    <strong>{isYearly ? "Year" : "Semester"}:</strong>{" "}
+                                    {toRoman(subject.level)}
+                                </p>
+                                {syllabusData.natureOfCourse && (
+                                    <p><strong>Nature of course:</strong> {syllabusData.natureOfCourse}</p>
+                                )}
+                            </div>
+                            <div className="syllabus-meta-col">
+                                {syllabusData.fullMarks && (
+                                    <p><strong>Full Marks:</strong> {syllabusData.fullMarks}</p>
+                                )}
+                                {syllabusData.passMarks && (
+                                    <p><strong>Pass Marks:</strong> {syllabusData.passMarks}</p>
+                                )}
+                                {syllabusData.creditHours && (
+                                    <p><strong>Credit Hours:</strong> {syllabusData.creditHours}</p>
+                                )}
+                            </div>
+                        </div>
+
+                        {syllabusData.courseDescription && (
+                            <div className="syllabus-block">
+                                <strong>Course Description : </strong>
+                                <span>{syllabusData.courseDescription}</span>
+                            </div>
+                        )}
+
+                        {syllabusData.courseObjective && (
+                            <div className="syllabus-block">
+                                <strong>Course Objective : </strong>
+                                <span>{syllabusData.courseObjective}</span>
+                            </div>
+                        )}
+
+                        {syllabusUnits.length > 0 && (
+                            <section>
+                                <h2 className="syllabus-contents-heading">Course Contents:</h2>
+                                <div className="syllabus-unit-list">
+                                    {syllabusUnits.map((unit, idx) => (
+                                        <div key={unit._id || idx} className="syllabus-unit-item">
+                                            <div className="syllabus-unit-head">
+                                                <h3 className="syllabus-unit-title">
+                                                    Unit {unit.unitNumber || idx + 1}. {unit.title}
+                                                </h3>
+                                                {unit.hours && (
+                                                    <span className="syllabus-unit-hours">{unit.hours}</span>
+                                                )}
+                                            </div>
+                                            {unit.content && (
+                                                <p className="syllabus-unit-content">{unit.content}</p>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        {syllabusData.labWorks && (
+                            <div className="syllabus-block" style={{ marginTop: "22px" }}>
+                                <strong>Laboratory Works : </strong>
+                                <span style={{ whiteSpace: "pre-line" }}>{syllabusData.labWorks}</span>
+                            </div>
+                        )}
+
+                        {syllabusData.textBooks && (
+                            <div className="syllabus-block">
+                                <strong>Text / Reference Books : </strong>
+                                <span style={{ whiteSpace: "pre-line" }}>{syllabusData.textBooks}</span>
+                            </div>
+                        )}
+                    </article>
+
+                    {resources.length > 0 && (
+                        <section className="viewer-grid" style={{ marginTop: "24px", marginBottom: 0 }}>
+                            <aside className="note-list panel">
+                                <div className="sidebar-head">
+                                    <h3>Syllabus PDF</h3>
+                                    <span className="count-pill">{resources.length}</span>
+                                </div>
+                                <div data-resource-list>
+                                    {resources.map((res, idx) => (
+                                        <button
+                                            key={res._id || idx}
+                                            type="button"
+                                            className={`note${idx === selectedResIdx ? " active" : ""}`}
+                                            onClick={() => setSelectedResIdx(idx)}
+                                        >
+                                            <strong>{res.title || "Syllabus PDF"}</strong>
+                                        </button>
+                                    ))}
+                                </div>
+                            </aside>
+                            <PdfViewer
+                                title={selectedResource?.title}
+                                filePath={selectedResource?.filePath || selectedResource?.path}
+                                contributeHref={contributeHref}
+                            />
+                        </section>
+                    )}
                 </div>
             ) : (
                 <div className="container subject-resources-wrap">

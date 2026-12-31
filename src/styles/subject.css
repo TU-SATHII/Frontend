@@ -979,7 +979,138 @@ html.dark .subject-tab-btn.active {
     padding-bottom: 44px;
 }
 
+/* =====================================================================
+   STRUCTURED SUBJECT SYLLABUS SHEET (Theme-matched: Primary Blue & Accent)
+   ===================================================================== */
+.syllabus-sheet {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px 42px;
+    color: var(--ink);
+}
+
+.syllabus-header {
+    text-align: center;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.syllabus-header-uni {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.syllabus-header-faculty {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+}
+
+.syllabus-header-program {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-ink);
+}
+
+.syllabus-meta-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-secondary);
+}
+
+.syllabus-meta-col p {
+    margin: 0;
+}
+
+.syllabus-meta-col strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.syllabus-block {
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+}
+
+.syllabus-block strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.syllabus-contents-heading {
+    margin: 26px 0 18px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.syllabus-unit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.syllabus-unit-item {
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.syllabus-unit-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.syllabus-unit-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+}
+
+.syllabus-unit-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-ink);
+}
+
+.syllabus-unit-hours {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--accent-ink);
+    white-space: nowrap;
+}
+
+.syllabus-unit-content {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+    white-space: pre-line;
+}
+
 @media (max-width: 900px) {
+    .syllabus-sheet {
+        padding: 24px 20px;
+    }
     .subject-topbar {
         padding: 14px 18px;
     }
