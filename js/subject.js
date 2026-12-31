@@ -371,10 +371,6 @@ function selectChapter(chapter, updateUrl = true) {
             ${chapter.summary ? `<p class="chapter-summary">${esc(chapter.summary)}</p>` : ""}
         </div>
 
-        <div class="chapter-reader-body">
-            ${formattedContent}
-        </div>
-
         ${pdfEmbedUrl ? `
             <div class="chapter-pdf-section">
                 <div class="pdf-frame-header" style="margin-bottom:10px;">
@@ -383,7 +379,11 @@ function selectChapter(chapter, updateUrl = true) {
                 </div>
                 <iframe src="${esc(pdfEmbedUrl)}" title="${esc(chapter.title)} PDF" class="chapter-pdf-frame"></iframe>
             </div>
-        ` : ""}
+        ` : `
+            <div class="chapter-reader-body">
+                ${formattedContent}
+            </div>
+        `}
 
         <div class="chapter-pager">
             ${prevChapter ? `<button type="button" class="chapter-pager-btn" id="prevChBtn">← Ch ${esc(prevChapter.number)}: ${esc(prevChapter.title)}</button>` : `<span></span>`}

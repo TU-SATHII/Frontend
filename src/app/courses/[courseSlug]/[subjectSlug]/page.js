@@ -196,6 +196,8 @@ function SubjectDetailContent() {
 
     const rawContent = String(activeChapter?.content || "").trim();
     const isHtmlContent = /<[a-z][\s\S]*>/i.test(rawContent);
+    const chapterPdfEmbedUrl = buildCleanPdfEmbedUrl(activeChapter?.pdfUrl);
+    const chapterPdfDirectUrl = buildDirectPdfUrl(activeChapter?.pdfUrl);
 
     return (
         <main className="subject-page-shell">
@@ -293,28 +295,12 @@ function SubjectDetailContent() {
                                         <p className="chapter-summary-lead">{activeChapter.summary}</p>
                                     )}
 
-                                    <div className="chapter-reader-body">
-                                        {rawContent ? (
-                                            isHtmlContent ? (
-                                                <div dangerouslySetInnerHTML={{ __html: rawContent }} />
-                                            ) : (
-                                                rawContent.split(/\n{2,}/).map((para, i) => (
-                                                    <p key={i}>{para}</p>
-                                                ))
-                                            )
-                                        ) : (
-                                            <p style={{ color: "var(--muted)" }}>
-                                                Detailed written content for this chapter is being prepared.
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    {activeChapter.pdfUrl && (
+                                    {chapterPdfEmbedUrl ? (
                                         <div className="chapter-pdf-section">
                                             <div className="pdf-frame-header" style={{ marginBottom: "10px" }}>
                                                 <h3>Chapter PDF</h3>
                                                 <a
-                                                    href={buildDirectPdfUrl(activeChapter.pdfUrl)}
+                                                    href={chapterPdfDirectUrl}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="pdf-open-btn"
@@ -323,10 +309,26 @@ function SubjectDetailContent() {
                                                 </a>
                                             </div>
                                             <iframe
-                                                src={buildCleanPdfEmbedUrl(activeChapter.pdfUrl)}
+                                                src={chapterPdfEmbedUrl}
                                                 title={`${activeChapter.title} PDF`}
                                                 className="chapter-pdf-frame"
                                             />
+                                        </div>
+                                    ) : (
+                                        <div className="chapter-reader-body">
+                                            {rawContent ? (
+                                                isHtmlContent ? (
+                                                    <div dangerouslySetInnerHTML={{ __html: rawContent }} />
+                                                ) : (
+                                                    rawContent.split(/\n{2,}/).map((para, i) => (
+                                                        <p key={i}>{para}</p>
+                                                    ))
+                                                )
+                                            ) : (
+                                                <p style={{ color: "var(--muted)" }}>
+                                                    Detailed written content for this chapter is being prepared.
+                                                </p>
+                                            )}
                                         </div>
                                     )}
 
