@@ -46,16 +46,16 @@ export function buildCleanPdfEmbedUrl(rawUrl, API_BASE, FILE_BASE) {
     // Same-origin uploaded PDFs can be embedded directly (no wrapper page)
     const isSameOrigin = full.startsWith("/") || full.startsWith(window.location.origin);
     if (isSameOrigin) {
-        return `${full}#toolbar=1&navpanes=0&scrollbar=1`;
+        return `${full}#toolbar=0&navpanes=0&scrollbar=1`;
     }
 
     // Official TU external PDFs go through our clean binary PDF proxy
     // so only the raw PDF is rendered without website navbar/chrome
     if (/tu\.edu\.np|tuexam\.edu\.np|fomecd\.edu\.np|backend-8imn\.onrender\.com/i.test(full)) {
-        return `${API_BASE}/resources/proxy-pdf?url=${encodeURIComponent(full)}#toolbar=1&navpanes=0&scrollbar=1`;
+        return `${API_BASE}/resources/proxy-pdf?url=${encodeURIComponent(full)}#toolbar=0&navpanes=0&scrollbar=1`;
     }
 
-    return `${full}#toolbar=1&navpanes=0&scrollbar=1`;
+    return `${full}#toolbar=0&navpanes=0&scrollbar=1`;
 }
 
 export function buildDirectPdfUrl(rawUrl, FILE_BASE) {

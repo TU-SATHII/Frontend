@@ -5,7 +5,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import PdfViewer from "@/components/PdfViewer";
 import { api } from "@/lib/api";
-import { buildCleanPdfEmbedUrl, buildDirectPdfUrl, getOrdinal, slugify } from "@/lib/config";
+import { buildCleanPdfEmbedUrl, getOrdinal, slugify } from "@/lib/config";
 import "@/styles/subject.css";
 
 const SUBJECT_TABS = [
@@ -197,7 +197,6 @@ function SubjectDetailContent() {
     const rawContent = String(activeChapter?.content || "").trim();
     const isHtmlContent = /<[a-z][\s\S]*>/i.test(rawContent);
     const chapterPdfEmbedUrl = buildCleanPdfEmbedUrl(activeChapter?.pdfUrl);
-    const chapterPdfDirectUrl = buildDirectPdfUrl(activeChapter?.pdfUrl);
 
     return (
         <main className="subject-page-shell">
@@ -299,14 +298,6 @@ function SubjectDetailContent() {
                                         <div className="chapter-pdf-section">
                                             <div className="pdf-frame-header" style={{ marginBottom: "10px" }}>
                                                 <h3>Chapter PDF</h3>
-                                                <a
-                                                    href={chapterPdfDirectUrl}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="pdf-open-btn"
-                                                >
-                                                    ↗ Open PDF
-                                                </a>
                                             </div>
                                             <iframe
                                                 src={chapterPdfEmbedUrl}

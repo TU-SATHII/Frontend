@@ -63,21 +63,21 @@ export function buildCleanPdfEmbedUrl(rawUrl) {
 
     // Local / rewritten uploaded PDFs embed directly with zero website chrome
     if (full.startsWith("/")) {
-        return `${full}#toolbar=1&navpanes=0&scrollbar=1`;
+        return `${full}#toolbar=0&navpanes=0&scrollbar=1`;
     }
 
     if (typeof window !== "undefined" && full.startsWith(window.location.origin)) {
-        return `${full}#toolbar=1&navpanes=0&scrollbar=1`;
+        return `${full}#toolbar=0&navpanes=0&scrollbar=1`;
     }
 
     // Proxy official TU external PDFs through our backend binary proxy
     // so only the raw PDF renders cleanly inside the iframe
     if (/tu\.edu\.np|tuexam\.edu\.np|fomecd\.edu\.np|backend-8imn\.onrender\.com/i.test(full)) {
         const apiBase = getApiBase();
-        return `${apiBase}/resources/proxy-pdf?url=${encodeURIComponent(full)}#toolbar=1&navpanes=0&scrollbar=1`;
+        return `${apiBase}/resources/proxy-pdf?url=${encodeURIComponent(full)}#toolbar=0&navpanes=0&scrollbar=1`;
     }
 
-    return `${full}#toolbar=1&navpanes=0&scrollbar=1`;
+    return `${full}#toolbar=0&navpanes=0&scrollbar=1`;
 }
 
 export function isSafePdfUrl(urlStr) {

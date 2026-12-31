@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { buildCleanPdfEmbedUrl, buildDirectPdfUrl } from "@/lib/config";
+import { buildCleanPdfEmbedUrl } from "@/lib/config";
 
 export default function PdfViewer({
     title,
@@ -11,22 +11,11 @@ export default function PdfViewer({
     contributeHref = "/contribute"
 }) {
     const embedUrl = filePath ? buildCleanPdfEmbedUrl(filePath) : "";
-    const directUrl = filePath ? buildDirectPdfUrl(filePath) : "";
 
     return (
         <section className="pdf-frame panel">
             <div className="pdf-frame-header">
                 <h3>{title || (embedUrl ? "Document" : emptyTitle)}</h3>
-                {directUrl && (
-                    <a
-                        href={directUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pdf-open-btn"
-                    >
-                        ↗ Open PDF
-                    </a>
-                )}
             </div>
 
             <div className="pdf-embed-wrap">

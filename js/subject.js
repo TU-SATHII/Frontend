@@ -12,8 +12,7 @@
 import {
     getApiConfig,
     slugify,
-    buildCleanPdfEmbedUrl,
-    buildDirectPdfUrl
+    buildCleanPdfEmbedUrl
 } from "./config.js";
 
 const { API_BASE, FILE_BASE } = getApiConfig();
@@ -362,7 +361,6 @@ function selectChapter(chapter, updateUrl = true) {
         : `<p class="muted-note">Detailed written content for this chapter is being prepared.</p>`;
 
     const pdfEmbedUrl = chapter.pdfUrl ? buildCleanPdfEmbedUrl(chapter.pdfUrl, API_BASE, FILE_BASE) : "";
-    const pdfDirectUrl = chapter.pdfUrl ? buildDirectPdfUrl(chapter.pdfUrl, FILE_BASE) : "";
 
     contentEl.innerHTML = `
         <div class="chapter-reader-head">
@@ -375,7 +373,6 @@ function selectChapter(chapter, updateUrl = true) {
             <div class="chapter-pdf-section">
                 <div class="pdf-frame-header" style="margin-bottom:10px;">
                     <h3>📎 Chapter PDF</h3>
-                    <a href="${esc(pdfDirectUrl)}" target="_blank" rel="noopener noreferrer" class="pdf-open-btn">↗ Open PDF</a>
                 </div>
                 <iframe src="${esc(pdfEmbedUrl)}" title="${esc(chapter.title)} PDF" class="chapter-pdf-frame"></iframe>
             </div>
@@ -466,7 +463,6 @@ function renderResourceList(resources, tab) {
     }
 
     listEl.innerHTML = resources.map((r, i) => {
-        const directUrl = buildDirectPdfUrl(r.filePath || r.path || "", FILE_BASE);
         const embedUrl = buildCleanPdfEmbedUrl(r.filePath || r.path || "", API_BASE, FILE_BASE);
         const subMeta = [
             r.year ? `Year ${r.year}` : "",
@@ -478,7 +474,6 @@ function renderResourceList(resources, tab) {
                 type="button"
                 class="note ${i === 0 ? "active" : ""}"
                 data-embed-url="${esc(embedUrl)}"
-                data-direct-url="${esc(directUrl)}"
                 data-doc-title="${esc(r.title || "Document")}"
             >
                 <strong>${esc(r.title || "Untitled PDF")}</strong>
@@ -492,22 +487,21 @@ function renderResourceList(resources, tab) {
         btn.addEventListener("click", () => {
             buttons.forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            displayPdf(btn.dataset.embedUrl, btn.dataset.directUrl, btn.dataset.docTitle);
+            displayPdf(btn.dataset.embedUrl, btn.dataset.docTitle);
         });
     });
 
     // Load first PDF cleanly
     const first = buttons[0];
     if (first) {
-        displayPdf(first.dataset.embedUrl, first.dataset.directUrl, first.dataset.docTitle);
+        displayPdf(first.dataset.embedUrl, first.dataset.docTitle);
     }
 }
 
-function displayPdf(embedUrl, directUrl, title) {
+function displayPdf(embedUrl, title) {
     const iframe = document.querySelector("[data-pdf-viewer]");
     const emptyEl = document.querySelector("[data-pdf-empty]");
     const viewerTitle = document.querySelector("[data-viewer-title]");
-    const openBtn = document.querySelector("[data-open-fullscreen]");
 
     if (viewerTitle) viewerTitle.textContent = title || "Document";
 
@@ -522,10 +516,6 @@ function displayPdf(embedUrl, directUrl, title) {
         // Direct raw PDF URL or backend binary PDF proxy — NEVER viewer.html!
         iframe.src = embedUrl;
     }
-    if (openBtn && directUrl) {
-        openBtn.href = directUrl;
-        openBtn.hidden = false;
-    }
 }
 
 function showPdfEmpty(title, description) {
@@ -534,14 +524,12 @@ function showPdfEmpty(title, description) {
     const emptyTitle = document.querySelector("[data-pdf-empty-title]");
     const emptyDesc = document.querySelector("[data-pdf-empty-desc]");
     const viewerTitle = document.querySelector("[data-viewer-title]");
-    const openBtn = document.querySelector("[data-open-fullscreen]");
 
     if (viewerTitle) viewerTitle.textContent = title;
     if (iframe) {
         iframe.src = "about:blank";
         iframe.hidden = true;
     }
-    if (openBtn) openBtn.hidden = true;
     if (emptyTitle) emptyTitle.textContent = title;
     if (emptyDesc) emptyDesc.textContent = description;
     if (emptyEl) emptyEl.hidden = false;

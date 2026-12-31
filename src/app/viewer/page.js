@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { buildCleanPdfEmbedUrl, buildDirectPdfUrl, isSafePdfUrl } from "@/lib/config";
+import { buildCleanPdfEmbedUrl, isSafePdfUrl } from "@/lib/config";
 
 function ViewerContent() {
     const router = useRouter();
@@ -17,7 +17,6 @@ function ViewerContent() {
         (file ? file.split("/").pop().split("?")[0].replace(/\.pdf$/i, "").replace(/[-_]+/g, " ") : "Document Viewer");
 
     const embedUrl = safe ? buildCleanPdfEmbedUrl(file) : "";
-    const directUrl = safe ? buildDirectPdfUrl(file) : "";
 
     return (
         <div
@@ -72,26 +71,6 @@ function ViewerContent() {
                             {displayTitle}
                         </span>
                     </div>
-
-                    {directUrl && (
-                        <a
-                            href={directUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{
-                                color: "#fff",
-                                background: "#0B337A",
-                                borderRadius: "6px",
-                                padding: "6px 12px",
-                                fontSize: "12.5px",
-                                fontWeight: 600,
-                                textDecoration: "none",
-                                whiteSpace: "nowrap"
-                            }}
-                        >
-                            ↗ Open Original
-                        </a>
-                    )}
                 </header>
             )}
 

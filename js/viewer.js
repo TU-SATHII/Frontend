@@ -1,4 +1,4 @@
-import { getApiConfig, buildCleanPdfEmbedUrl, buildDirectPdfUrl } from "./config.js";
+import { getApiConfig, buildCleanPdfEmbedUrl } from "./config.js";
 
 const { API_BASE, FILE_BASE } = getApiConfig();
 
@@ -40,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const frame = document.getElementById("pdfFrame");
     const emptyBox = document.getElementById("emptyBox");
     const titleEl = document.getElementById("docTitle");
-    const openBtn = document.getElementById("openDirect");
 
     if (!file) {
         if (frame) frame.hidden = true;
@@ -66,13 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (titleEl) titleEl.textContent = displayTitle || "PDF Document";
     document.title = `${displayTitle || "PDF Document"} | TU Sathi`;
 
-    const directUrl = buildDirectPdfUrl(decoded, FILE_BASE);
     const embedUrl = buildCleanPdfEmbedUrl(decoded, API_BASE, FILE_BASE);
-
-    if (openBtn && directUrl) {
-        openBtn.href = directUrl;
-        openBtn.hidden = false;
-    }
 
     if (frame) {
         frame.src = embedUrl;
