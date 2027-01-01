@@ -60,9 +60,28 @@ function SubjectDetailContent() {
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState("chapters");
     const [activeChapterIdx, setActiveChapterIdx] = useState(0);
+    const [selectedBankIdx, setSelectedBankIdx] = useState(0);
+    const [practicedMap, setPracticedMap] = useState({});
     const [resources, setResources] = useState([]);
     const [selectedResIdx, setSelectedResIdx] = useState(0);
     const [loadingRes, setLoadingRes] = useState(false);
+
+    useEffect(() => {
+        try {
+            const saved = localStorage.getItem("tu_practiced_qb");
+            if (saved) setPracticedMap(JSON.parse(saved));
+        } catch (_) {}
+    }, []);
+
+    function togglePracticed(key) {
+        setPracticedMap(prev => {
+            const next = { ...prev, [key]: !prev[key] };
+            try {
+                localStorage.setItem("tu_practiced_qb", JSON.stringify(next));
+            } catch (_) {}
+            return next;
+        });
+    }
 
     useEffect(() => {
         const reqTab = searchParams.get("tab");
@@ -106,7 +125,7 @@ function SubjectDetailContent() {
     }, [courseSlug, subjectSlug]);
 
     useEffect(() => {
-        if (!subject || activeTab === "chapters") return;
+        if (!subject || activeTab === "chapters" || activeTab === "question_banks") return;
         let active = true;
         setLoadingRes(true);
         setSelectedResIdx(0);
@@ -114,23 +133,12 @@ function SubjectDetailContent() {
         const cId = course?._id || (typeof subject.courseId === "object" ? subject.courseId?._id : subject.courseId);
         const sId = subject._id;
 
-        const fetchPromise =
-            activeTab === "question_banks"
-                ? Promise.all([
-                      api.getResources({ courseId: cId, subjectId: sId, level: subject.level, type: "old_questions" }).catch(() => []),
-                      api.getResources({ courseId: cId, subjectId: sId, level: subject.level, type: "papers" }).catch(() => [])
-                  ]).then(([oldQs, papers]) => [
-                      ...oldQs.map(item => ({ ...item, _bankKind: "Old Question" })),
-                      ...papers.map(item => ({ ...item, _bankKind: "Board Paper" }))
-                  ])
-                : api.getResources({
-                      courseId: cId,
-                      subjectId: sId,
-                      level: subject.level,
-                      type: activeTab
-                  });
-
-        fetchPromise
+        api.getResources({
+            courseId: cId,
+            subjectId: sId,
+            level: subject.level,
+            type: activeTab
+        })
             .then(list => {
                 if (active) setResources(list);
             })
@@ -216,6 +224,9 @@ function SubjectDetailContent() {
         syllabusData.labWorks ||
         syllabusData.textBooks
     );
+
+    const questionBanks = Array.isArray(subject?.questionBanks) ? subject.questionBanks : [];
+    const selectedBank = questionBanks[selectedBankIdx] || questionBanks[0] || null;
 
     return (
         <main className="subject-page-shell">
@@ -494,7 +505,7 @@ function SubjectDetailContent() {
                         )}
                     </article>
 
-                    {resources.length > 0 && (
+                    {/* {resources.length > 0 && (
                         <section className="viewer-grid" style={{ marginTop: "24px", marginBottom: 0 }}>
                             <aside className="note-list panel">
                                 <div className="sidebar-head">
@@ -520,6 +531,111 @@ function SubjectDetailContent() {
                                 contributeHref={contributeHref}
                             />
                         </section>
+                    )} */}
+                </div>
+            ) : activeTab === "question_banks" ? (
+                <div className="container subject-resources-wrap">
+                    {questionBanks.length > 0 && selectedBank ? (
+                        <section className="qbank-layout">
+                            <aside className="qbank-sidebar panel" aria-label="Exam Year">
+                                <div className="qbank-sidebar-head">
+                                    <h3>Exam Year</h3>
+                                    <span className="count-pill">{questionBanks.length}</span>
+                                </div>
+                                <div className="qbank-year-list">
+                                    {questionBanks.map((bank, idx) => (
+                                        <button
+                                            key={bank._id || idx}
+                                            type="button"
+                                            className={`qbank-year-btn${idx === selectedBankIdx ? " active" : ""}`}
+                                            onClick={() => setSelectedBankIdx(idx)}
+                                        >
+                                            {bank.title}
+                                        </button>
+                                    ))}
+                                </div>
+                            </aside>
+
+                            <article className="qbank-paper panel">
+                                <header className="qbank-header">
+                                    <p className="qbank-uni">{selectedBank.university || "Tribhuvan University"}</p>
+                                    {selectedBank.faculty && <p className="qbank-faculty">{selectedBank.faculty}</p>}
+                                    <p className="qbank-exam-title">
+                                        {selectedBank.examTitle || selectedBank.year || selectedBank.title}
+                                    </p>
+                                </header>
+
+                                <div className="qbank-meta-grid">
+                                    <div className="qbank-meta-col">
+                                        <p>{selectedBank.levelInfo || `Bachelor Level / ${lvlLabel}`}</p>
+                                        <p>
+                                            {selectedBank.programInfo ||
+                                                `${course?.subtitle || courseName}${subject.code ? `( ${subject.code} )` : ""}`}
+                                        </p>
+                                        <p>{selectedBank.subjectTitle || subject.name}</p>
+                                    </div>
+                                    <div className="qbank-meta-col qbank-meta-right">
+                                        {selectedBank.fullMarks && <p>Full Marks: {selectedBank.fullMarks}</p>}
+                                        {selectedBank.passMarks && <p>Pass Marks: {selectedBank.passMarks}</p>}
+                                        {selectedBank.time && <p>Time: {selectedBank.time}</p>}
+                                    </div>
+                                </div>
+
+                                {selectedBank.instructions && (
+                                    <div className="qbank-instructions">{selectedBank.instructions}</div>
+                                )}
+
+                                <div className="qbank-sections">
+                                    {(selectedBank.sections || []).map((sec, secIdx) => (
+                                        <section key={sec._id || secIdx} className="qbank-section">
+                                            {sec.title && <h2 className="qbank-section-title">{sec.title}</h2>}
+                                            {sec.instruction && (
+                                                <p className="qbank-section-instruction">{sec.instruction}</p>
+                                            )}
+                                            <div className="qbank-question-list">
+                                                {(sec.questions || []).map((q, qIdx) => {
+                                                    const qKey = `${selectedBank._id || selectedBankIdx}_${sec._id || secIdx}_${q._id || qIdx}`;
+                                                    const isPracticed = Boolean(practicedMap[qKey]);
+                                                    return (
+                                                        <div
+                                                            key={q._id || qIdx}
+                                                            className={`qbank-question-row${isPracticed ? " practiced" : ""}`}
+                                                        >
+                                                            <span className="qbank-num-badge">{q.number || qIdx + 1}</span>
+                                                            <div className="qbank-question-body">
+                                                                <p className="qbank-question-text">{q.text}</p>
+                                                                {q.marks && (
+                                                                    <span className="qbank-marks-tag">[{q.marks}]</span>
+                                                                )}
+                                                            </div>
+                                                            <button
+                                                                type="button"
+                                                                className={`qbank-check-btn${isPracticed ? " checked" : ""}`}
+                                                                onClick={() => togglePracticed(qKey)}
+                                                                title={isPracticed ? "Marked as practiced" : "Mark as practiced"}
+                                                                aria-label={isPracticed ? "Marked as practiced" : "Mark as practiced"}
+                                                            >
+                                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                                    <circle cx="12" cy="12" r="9" />
+                                                                    <polyline points="8.5 12.5 11 15 15.5 9.5" />
+                                                                </svg>
+                                                            </button>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </section>
+                                    ))}
+                                </div>
+                            </article>
+                        </section>
+                    ) : (
+                        <div className="panel qbank-empty">
+                            <h3>Question Banks Coming Soon</h3>
+                            <p>
+                                No question banks have been added yet for <strong>{subject.name}</strong>.
+                            </p>
+                        </div>
                     )}
                 </div>
             ) : (

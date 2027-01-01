@@ -1139,3 +1139,258 @@ html.dark .subject-tab-btn.active {
         padding: 24px 20px 40px;
     }
 }
+
+/* =====================================================================
+   STRUCTURED QUESTION BANKS (Exam Year Sidebar + Question Paper Sheet)
+   ===================================================================== */
+.qbank-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.qbank-sidebar {
+    padding: 0;
+    overflow: hidden;
+    position: sticky;
+    top: calc(var(--nav-h) + 18px);
+}
+
+.qbank-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 18px;
+    background: var(--surface-elevated);
+    border-bottom: 1px solid var(--line);
+}
+
+.qbank-sidebar-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.qbank-year-list {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+}
+
+.qbank-year-btn {
+    width: 100%;
+    text-align: left;
+    padding: 11px 18px;
+    border: none;
+    border-left: 3px solid transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.qbank-year-btn:hover {
+    background: var(--surface-elevated);
+    color: var(--ink);
+}
+
+.qbank-year-btn.active {
+    background: var(--primary-soft);
+    border-left-color: var(--primary);
+    color: var(--primary-ink);
+    font-weight: 700;
+}
+
+.qbank-paper {
+    padding: 34px 40px;
+    color: var(--ink);
+}
+
+.qbank-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.qbank-uni {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.qbank-faculty {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.qbank-exam-title {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-ink);
+}
+
+.qbank-meta-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+}
+
+.qbank-meta-col p {
+    margin: 0;
+}
+
+.qbank-meta-right {
+    text-align: left;
+}
+
+.qbank-instructions {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    white-space: pre-line;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.qbank-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin-top: 22px;
+}
+
+.qbank-section-title {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.qbank-section-instruction {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.qbank-question-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.qbank-question-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line);
+}
+
+.qbank-question-row:last-child {
+    border-bottom: none;
+}
+
+.qbank-num-badge {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background: var(--accent, #10b981);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.qbank-question-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.qbank-question-text {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    white-space: pre-line;
+}
+
+.qbank-question-row.practiced .qbank-question-text {
+    color: var(--muted);
+}
+
+.qbank-marks-tag {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.qbank-check-btn {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease, transform 0.15s ease;
+    margin-top: 2px;
+}
+
+.qbank-check-btn:hover {
+    color: var(--accent, #10b981);
+}
+
+.qbank-check-btn.checked {
+    color: var(--accent, #10b981);
+}
+
+.qbank-empty {
+    padding: 56px 24px;
+    text-align: center;
+}
+
+.qbank-empty h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+}
+
+.qbank-empty p {
+    margin: 0;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .qbank-layout {
+        grid-template-columns: 1fr;
+    }
+    .qbank-sidebar {
+        position: static;
+    }
+    .qbank-paper {
+        padding: 24px 20px;
+    }
+}
